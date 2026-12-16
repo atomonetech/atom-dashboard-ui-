@@ -4,13 +4,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import { User, Edit, Save, Camera, Check, Upload, X } from "lucide-react";
 import Sidebar from "./Sidebar";
 import { useUser } from "../../src/context/UserContext";
-
+import { useTheme } from "./ThemeProvider";
 // =================================================================================
 // THEME VARIABLES
 // =================================================================================
 const THEME_VARS = `
   /* LIGHT — Premium White & Blue (Strictly avoiding green/orange) */
-  [data-theme="light"] {
+  .profile-page[data-theme="light"] {
     --bg-main: #f3f4f6;
     --bg-card: #ffffff;
     --bg-input: #f8fafc;
@@ -43,7 +43,7 @@ const THEME_VARS = `
   }
 
   /* DARK — Original AtomOne Palette (Untouched) */
-  [data-theme="dark"] {
+  .profile-page[data-theme="dark"] {
     --bg-main: #0f172a;
     --bg-card: #1e293b;
     --bg-input: #0f172a;
@@ -78,10 +78,7 @@ const THEME_VARS = `
 
 export default function Profile({ onLogout }) {
   // Sync theme with global layout
-  const [theme, setTheme] = useState(() => {
-    if (typeof window === "undefined") return "light";
-    return window.localStorage.getItem("atomone-theme") || "light";
-  });
+  const { theme, setTheme } = useTheme();
 
   useEffect(() => {
     const observer = new MutationObserver((mutations) => {
@@ -126,10 +123,10 @@ export default function Profile({ onLogout }) {
 
   const cleanUserName = userName
     ? userName
-        .split("@")[0]
-        .replace(/\./g, " ")
-        .toLowerCase()
-        .replace(/\b\w/g, (char) => char.toUpperCase())
+      .split("@")[0]
+      .replace(/\./g, " ")
+      .toLowerCase()
+      .replace(/\b\w/g, (char) => char.toUpperCase())
     : "User";
 
   const [profileData, setProfileData] = useState({
@@ -383,7 +380,7 @@ export default function Profile({ onLogout }) {
   return (
     <div
       data-theme={theme}
-      className="min-h-screen bg-[var(--bg-main)] flex relative overflow-hidden transition-colors duration-300"
+      className="profile-page min-h-screen bg-[var(--bg-main)] flex relative overflow-hidden transition-colors duration-300"
     >
       <style>{THEME_VARS}</style>
 
@@ -495,11 +492,10 @@ export default function Profile({ onLogout }) {
                         }}
                       >
                         <div
-                          className={`w-full h-full ${
-                            currentAvatar.type === "custom"
+                          className={`w-full h-full ${currentAvatar.type === "custom"
                               ? "bg-[var(--custom-avatar-bg)]"
                               : currentAvatar.bgColor
-                          } flex items-center justify-center`}
+                            } flex items-center justify-center`}
                         >
                           {currentAvatar.type === "custom" ? (
                             <img
@@ -624,12 +620,12 @@ export default function Profile({ onLogout }) {
                                   style={{
                                     border:
                                       selectedAvatar === avatar.id &&
-                                      !customImage
+                                        !customImage
                                         ? "2px solid var(--accent-primary)"
                                         : "2px solid var(--border-main)",
                                     boxShadow:
                                       selectedAvatar === avatar.id &&
-                                      !customImage
+                                        !customImage
                                         ? "0 10px 15px -3px var(--accent-tint)"
                                         : "none",
                                   }}
@@ -705,11 +701,10 @@ export default function Profile({ onLogout }) {
                     onClick={() =>
                       isEditing ? handleSave() : setIsEditing(true)
                     }
-                    className={`w-full py-3 px-4 rounded-xl font-semibold text-white transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                      isEditing
+                    className={`w-full py-3 px-4 rounded-xl font-semibold text-white transition-all flex items-center justify-center gap-2 cursor-pointer ${isEditing
                         ? "bg-green-500 hover:bg-green-600 shadow-lg shadow-green-500/30"
                         : "bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] shadow-lg shadow-[var(--accent-tint)]"
-                    }`}
+                      }`}
                   >
                     {isEditing ? (
                       <>

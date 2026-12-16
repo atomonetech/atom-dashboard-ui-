@@ -39,41 +39,83 @@ const ToolMonthlyReport = () => {
     ];
 
     return (
-        <div className="maintenance-page-wrapper">
+        <div className="maintenance-page-wrapper theme-tool-monthly-report">
             <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
             <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
 
             <style>{`
-                .maintenance-page-wrapper {
+                .theme-tool-monthly-report {
+                    --mr-bg: var(--app-bg, #f1f5f9);
+                    --mr-card: var(--app-card, #ffffff);
+                    --mr-text: var(--app-text, #0f172a);
+                    --mr-muted: var(--app-text-muted, #64748b);
+                    --mr-accent: var(--app-primary, #2563eb);
+                    --mr-accent-hover: #1d4ed8;
+                    --mr-border: var(--app-border, #cbd5e1);
+                    --mr-soft: var(--app-hover, #e2e8f0);
+                    --mr-icon-bg: var(--app-info-soft, #eff6ff);
+                    --mr-input: var(--app-input, #f8fafc);
+                    --mr-hover: var(--app-hover, #e2e8f0);
+                    --mr-success-bg: var(--app-success-soft, #ecfdf5);
+                    --mr-success: var(--app-success, #15803d);
+                    --mr-success-border: #86efac;
+                    --mr-dev-border: var(--app-border, #cbd5e1);
+                    --mr-shadow: rgba(15,23,42,.08);
+                    --mr-hover-shadow: rgba(37,99,235,.12);
+                    --mr-overlay: var(--app-modal-overlay, rgba(15,23,42,.55));
+                }
+
+                html[data-theme="dark"] .theme-tool-monthly-report {
+                    --mr-bg: #0f172a;
+                    --mr-card: #182338;
+                    --mr-text: #f8fafc;
+                    --mr-muted: #94a3b8;
+                    --mr-accent: #22d3ee;
+                    --mr-accent-hover: #67e8f9;
+                    --mr-border: #263750;
+                    --mr-soft: #202d43;
+                    --mr-icon-bg: #10293a;
+                    --mr-input: #111c2f;
+                    --mr-hover: #16243a;
+                    --mr-success-bg: #0f2f25;
+                    --mr-success: #4ade80;
+                    --mr-success-border: #166534;
+                    --mr-dev-border: #3b4b63;
+                    --mr-shadow: rgba(0,0,0,.18);
+                    --mr-hover-shadow: rgba(34,211,238,.10);
+                    --mr-overlay: rgba(2,6,23,.78);
+                }
+
+                .theme-tool-monthly-report {
                     min-height: 100vh;
-                    background: #0f172a;
+                    background: var(--mr-bg);
                     font-family: 'Inter', sans-serif;
                     overflow-x: hidden;
-                    color: #f8fafc;
+                    color: var(--mr-text);
                 }
 
-                .maintenance-page-wrapper .text-muted {
-                    color: #94a3b8 !important;
+                .theme-tool-monthly-report .text-muted {
+                    color: var(--mr-muted) !important;
                 }
 
-                .hub-main-navbar {
+                .theme-tool-monthly-report .hub-main-navbar {
                     position: fixed;
                     top: 0;
                     width: 100%;
                     height: 75px;
-                    background: #0f172a;
+                    background: var(--mr-bg);
                     display: flex;
                     align-items: center;
                     justify-content: space-between;
                     padding: 0 20px;
-                    border-bottom: 1px solid #263750;
+                    border-bottom: 1px solid var(--mr-border);
                     z-index: 10000;
-                    box-shadow: 0 2px 10px rgba(0,0,0,.18);
+                    box-shadow: 0 2px 10px var(--mr-shadow);
                 }
 
-                .nav-brand-section {
+                .theme-tool-monthly-report .nav-brand-section {
                     font-weight: 800;
-                    color: #22d3ee;
+                    color: var(--mr-accent);
                     font-size: 1.2rem;
                     display: flex;
                     align-items: center;
@@ -82,37 +124,37 @@ const ToolMonthlyReport = () => {
                     z-index: 2;
                 }
 
-                .nav-brand-section:hover {
-                    color: #67e8f9;
+                .theme-tool-monthly-report .nav-brand-section:hover {
+                    color: var(--mr-accent-hover);
                 }
 
-                .main-content-area {
+                .theme-tool-monthly-report .main-content-area {
                     padding: 100px 15px 80px;
                     max-width: 1536px;
                     margin: 0 auto;
                 }
 
-                .report-card-ui {
-                    background: #182338;
+                .theme-tool-monthly-report .report-card-ui {
+                    background: var(--mr-card);
                     border-radius: 24px;
                     padding: 30px 25px;
-                    border: 1px solid #263750;
+                    border: 1px solid var(--mr-border);
                     transition: .3s;
                     cursor: pointer;
                     height: 100%;
                     position: relative;
                     display: flex;
                     flex-direction: column;
-                    box-shadow: 0 4px 10px rgba(0,0,0,.18);
+                    box-shadow: 0 4px 10px var(--mr-shadow);
                 }
 
-                .report-card-ui:hover {
+                .theme-tool-monthly-report .report-card-ui:hover {
                     transform: translateY(-8px);
-                    border-color: #22d3ee;
-                    box-shadow: 0 20px 40px rgba(34,211,238,.10);
+                    border-color: var(--mr-accent);
+                    box-shadow: 0 20px 40px var(--mr-hover-shadow);
                 }
 
-                .card-header-line {
+                .theme-tool-monthly-report .card-header-line {
                     position: absolute;
                     top: 0;
                     left: 0;
@@ -121,11 +163,11 @@ const ToolMonthlyReport = () => {
                     border-radius: 24px 24px 0 0;
                 }
 
-                .icon-box-wrapper {
+                .theme-tool-monthly-report .icon-box-wrapper {
                     width: 55px;
                     height: 55px;
                     border-radius: 15px;
-                    background: #10293a !important;
+                    background: var(--mr-icon-bg) !important;
                     display: flex;
                     align-items: center;
                     justify-content: center;
@@ -133,35 +175,35 @@ const ToolMonthlyReport = () => {
                     margin-bottom: 25px;
                 }
 
-                .card-main-title {
+                .theme-tool-monthly-report .card-main-title {
                     font-weight: 800;
-                    color: #f8fafc !important;
+                    color: var(--mr-text) !important;
                     font-size: 1.4rem;
                     margin-bottom: 25px;
                     min-height: 70px;
                     padding-right: 120px;
                 }
 
-                .meta-pill-ui {
+                .theme-tool-monthly-report .meta-pill-ui {
                     display: flex;
                     align-items: center;
                     justify-content: space-between;
-                    background: #202d43;
+                    background: var(--mr-soft);
                     padding: 10px 16px;
                     border-radius: 12px;
-                    border: 1px solid #263750;
+                    border: 1px solid var(--mr-border);
                     font-size: .85rem;
-                    color: #94a3b8;
+                    color: var(--mr-muted);
                     font-weight: 600;
                     margin-bottom: 10px;
                 }
 
-                .meta-pill-ui b {
-                    color: #f8fafc;
+                .theme-tool-monthly-report .meta-pill-ui b {
+                    color: var(--mr-text);
                     font-weight: 800;
                 }
 
-                .status-badge {
+                .theme-tool-monthly-report .status-badge {
                     position: absolute;
                     top: 16px;
                     right: 16px;
@@ -176,34 +218,34 @@ const ToolMonthlyReport = () => {
                     gap: 6px;
                 }
 
-                .status-live {
-                    background: #0f2f25;
-                    color: #4ade80;
-                    border: 1px solid #166534;
+                .theme-tool-monthly-report .status-live {
+                    background: var(--mr-success-bg);
+                    color: var(--mr-success);
+                    border: 1px solid var(--mr-success-border);
                 }
 
-                .status-dev {
-                    background: #202d43;
-                    color: #94a3b8;
-                    border: 1px solid #3b4b63;
+                .theme-tool-monthly-report .status-dev {
+                    background: var(--mr-soft);
+                    color: var(--mr-muted);
+                    border: 1px solid var(--mr-dev-border);
                 }
 
-                .pulse-icon { animation: pulseAnim 2s infinite; }
-                .spin-icon { animation: spinAnim 4s linear infinite; }
+                .theme-tool-monthly-report .pulse-icon { animation: theme-tool-monthly-report-pulseAnim 2s infinite; }
+                .theme-tool-monthly-report .spin-icon { animation: theme-tool-monthly-report-spinAnim 4s linear infinite; }
 
-                @keyframes pulseAnim {
+                @keyframes theme-tool-monthly-report-pulseAnim {
                     0%,100% { opacity: 1; transform: scale(1); }
                     50% { opacity: .5; transform: scale(.8); }
                 }
 
-                @keyframes spinAnim {
+                @keyframes theme-tool-monthly-report-spinAnim {
                     100% { transform: rotate(360deg); }
                 }
 
-                .modal-overlay-ui {
+                .theme-tool-monthly-report .modal-overlay-ui {
                     position: fixed;
                     inset: 0;
-                    background: rgba(2,6,23,.78);
+                    background: var(--mr-overlay);
                     display: flex;
                     align-items: center;
                     justify-content: center;
@@ -211,9 +253,9 @@ const ToolMonthlyReport = () => {
                     backdrop-filter: blur(4px);
                 }
 
-                .modal-box {
-                    background: #182338;
-                    border: 1px solid #263750;
+                .theme-tool-monthly-report .modal-box {
+                    background: var(--mr-card);
+                    border: 1px solid var(--mr-border);
                     border-radius: 12px;
                     padding: 2rem;
                     width: 100%;
@@ -221,51 +263,51 @@ const ToolMonthlyReport = () => {
                     position: relative;
                 }
 
-                .modal-close-btn {
+                .theme-tool-monthly-report .modal-close-btn {
                     position: absolute;
                     top: 14px;
                     right: 16px;
                     width: 32px;
                     height: 32px;
-                    background: #202d43;
-                    color: #94a3b8;
-                    border: 1px solid #263750;
+                    background: var(--mr-soft);
+                    color: var(--mr-muted);
+                    border: 1px solid var(--mr-border);
                     border-radius: 4px;
                     cursor: pointer;
                 }
 
-                .modal-action-btn {
+                .theme-tool-monthly-report .modal-action-btn {
                     width: 100%;
                     display: flex;
                     align-items: center;
                     gap: 14px;
                     padding: 14px 16px;
                     margin-bottom: 10px;
-                    background: #111c2f;
-                    color: #f8fafc;
-                    border: 1px solid #263750;
+                    background: var(--mr-input);
+                    color: var(--mr-text);
+                    border: 1px solid var(--mr-border);
                     border-radius: 8px;
                     cursor: pointer;
                     text-align: left;
                     transition: .2s;
                 }
 
-                .modal-action-btn:hover {
+                .theme-tool-monthly-report .modal-action-btn:hover {
                     transform: translateY(-2px);
-                    background: #16243a;
-                    border-color: #22d3ee;
+                    background: var(--mr-hover);
+                    border-color: var(--mr-accent);
                 }
 
-                .modal-action-btn:last-child {
+                .theme-tool-monthly-report .modal-action-btn:last-child {
                     margin-bottom: 0;
                 }
 
-                .modal-btn-icon {
+                .theme-tool-monthly-report .modal-btn-icon {
                     width: 42px;
                     height: 42px;
                     border-radius: 6px;
-                    background: #202d43;
-                    color: #22d3ee;
+                    background: var(--mr-soft);
+                    color: var(--mr-accent);
                     display: flex;
                     align-items: center;
                     justify-content: center;
@@ -274,9 +316,9 @@ const ToolMonthlyReport = () => {
                 }
 
                 @media (max-width: 600px) {
-                    .hub-main-navbar { padding: 0 16px; }
-                    .main-content-area { padding: 100px 8px 60px; }
-                    .card-main-title { padding-right: 90px; }
+                    .theme-tool-monthly-report .hub-main-navbar { padding: 0 16px; }
+                    .theme-tool-monthly-report .main-content-area { padding: 100px 8px 60px; }
+                    .theme-tool-monthly-report .card-main-title { padding-right: 90px; }
                 }
             `}</style>
 
@@ -298,7 +340,7 @@ const ToolMonthlyReport = () => {
                 >
                     <h1 style={{
                         fontWeight: 900,
-                        color: '#22d3ee',
+                        color: 'var(--mr-accent)',
                         fontSize: 'clamp(1.2rem,3vw,1.8rem)',
                         margin: '0 0 4px'
                     }}>
@@ -373,7 +415,7 @@ const ToolMonthlyReport = () => {
                                 width: 46,
                                 height: 46,
                                 borderRadius: 8,
-                                background: '#10293a',
+                                background: 'var(--mr-icon-bg)',
                                 color: selectedCard.color,
                                 display: 'flex',
                                 alignItems: 'center',
@@ -384,20 +426,20 @@ const ToolMonthlyReport = () => {
                             </div>
 
                             <div>
-                                <p style={{ fontWeight: 800, fontSize: '.95rem', margin: 0, color: '#f8fafc' }}>
+                                <p style={{ fontWeight: 800, fontSize: '.95rem', margin: 0, color: 'var(--mr-text)' }}>
                                     {selectedCard.title}
                                 </p>
-                                <p style={{ fontSize: '.75rem', color: '#94a3b8', margin: 0 }}>
+                                <p style={{ fontSize: '.75rem', color: 'var(--mr-muted)', margin: 0 }}>
                                     Form: {selectedCard.formNo || 'N/A'}
                                 </p>
                             </div>
                         </div>
 
-                        <div style={{ borderTop: '1px solid #263750', margin: '16px 0' }} />
+                        <div style={{ borderTop: '1px solid var(--mr-border)', margin: '16px 0' }} />
 
                         <p style={{
                             fontSize: '.78rem',
-                            color: '#94a3b8',
+                            color: 'var(--mr-muted)',
                             fontWeight: 600,
                             marginBottom: 14,
                             textTransform: 'uppercase',
@@ -417,10 +459,10 @@ const ToolMonthlyReport = () => {
                                 </div>
 
                                 <div>
-                                    <p style={{ fontWeight: 700, fontSize: '.9rem', margin: 0, color: '#f8fafc' }}>
+                                    <p style={{ fontWeight: 700, fontSize: '.9rem', margin: 0, color: 'var(--mr-text)' }}>
                                         {title}
                                     </p>
-                                    <p style={{ fontSize: '.75rem', color: '#94a3b8', margin: 0 }}>
+                                    <p style={{ fontSize: '.75rem', color: 'var(--mr-muted)', margin: 0 }}>
                                         {desc}
                                     </p>
                                 </div>

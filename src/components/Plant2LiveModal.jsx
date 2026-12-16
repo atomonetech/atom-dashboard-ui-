@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import './Plant2LiveModal.css';
+import './PlantLiveModal.css';
 
 function Plant2LiveModal({ machine, onClose }) {
     const [changes, setChanges] = useState([]);
@@ -18,7 +18,7 @@ function Plant2LiveModal({ machine, onClose }) {
                 `${API_BASE}/api/machine-changes/?machine_no=${machine.machine_no}`
             );
             const data = await response.json();
-            
+
             if (data.success) {
                 setChanges(data.changes);
             }
@@ -32,7 +32,10 @@ function Plant2LiveModal({ machine, onClose }) {
     if (!machine) return null;
 
     return (
-        <div className="modal-overlay" onClick={onClose}>
+        <div
+            className="plant-live-modal modal-overlay plant2-modal"
+            onClick={onClose}
+        >
             <div className="modal-content" onClick={(e) => e.stopPropagation()}>
                 {/* Header */}
                 <div className="modal-header">
@@ -82,7 +85,7 @@ function Plant2LiveModal({ machine, onClose }) {
                 {/* Changes Section */}
                 <div className="changes-section">
                     <h3>📋 Today's Changes (Shift {machine.shift})</h3>
-                    
+
                     {loading ? (
                         <div className="loading">Loading changes...</div>
                     ) : changes.length === 0 ? (

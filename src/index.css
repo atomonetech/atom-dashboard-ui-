@@ -2,6 +2,96 @@
 @tailwind components;
 @tailwind utilities;
 
+
+/* ==========================================
+   GLOBAL THEME CONFIGURATION
+========================================== */
+
+/* Light Mode */
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --app-bg: #f1f5f9;
+  --app-card: #ffffff;
+  --app-sidebar: #ffffff;
+  --app-input: #f8fafc;
+
+  --app-text: #0f172a;
+  --app-text-secondary: #475569;
+  --app-text-muted: #64748b;
+
+  --app-border: #cbd5e1;
+  --app-hover: #e2e8f0;
+
+  --app-primary: #2563eb;
+  --app-success: #15803d;
+  --app-warning: #a16207;
+  --app-danger: #dc2626;
+
+  --app-card-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+
+  /* Modal-specific colors */
+  --app-modal-overlay: rgba(15, 23, 42, 0.55);
+  --app-modal-header: #ffffff;
+
+  --app-success-soft: #ecfdf5;
+  --app-warning-soft: #fff7ed;
+  --app-info-soft: #eff6ff;
+  --app-danger-soft: #fef2f2;
+
+  --app-modal-shadow: 0 10px 40px rgba(15, 23, 42, 0.15);
+}
+
+/* Dark Mode */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --app-bg: #0f172a;
+  --app-card: #1e293b;
+  --app-sidebar: #0f172a;
+  --app-input: #0f172a;
+
+  --app-text: #f1f5f9;
+  --app-text-secondary: #cbd5e1;
+  --app-text-muted: #94a3b8;
+
+  --app-border: #334155;
+  --app-hover: #334155;
+
+  --app-primary: #22d3ee;
+  --app-success: #4ade80;
+  --app-warning: #facc15;
+  --app-danger: #f87171;
+
+  --app-card-shadow: none;
+  /* Modal-specific colors */
+  --app-modal-overlay: rgba(0, 0, 0, 0.75);
+  --app-modal-header: #1e293b;
+
+  --app-success-soft: rgba(16, 185, 129, 0.12);
+  --app-warning-soft: rgba(245, 158, 11, 0.12);
+  --app-info-soft: rgba(6, 182, 212, 0.10);
+  --app-danger-soft: rgba(239, 68, 68, 0.12);
+
+  --app-modal-shadow: 0 10px 40px rgba(0, 0, 0, 0.40);
+}
+
+/* Global application background */
+html,
+body,
+#root {
+  min-height: 100vh;
+  background-color: var(--app-bg);
+  color: var(--app-text);
+}
+
+body {
+  transition: background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+
 /* Custom animations */
 .animation-delay-200 {
   animation-delay: 200ms;
@@ -37,4 +127,10 @@ body {
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
+}
+
+/* Dashboard metric values */
+
+.atom-dashboard .dashboard-metric-value {
+  color: var(--app-text);
 }

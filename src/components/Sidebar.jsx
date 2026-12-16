@@ -32,6 +32,7 @@ import {
 import { useUser } from "../../src/context/UserContext";
 import { toast } from "react-toastify";
 import { motion, AnimatePresence } from "framer-motion";
+import { useTheme } from "./ThemeProvider";
 
 const API_BASE = process.env.REACT_APP_API_URL || "http://localhost:8000";
 
@@ -40,10 +41,7 @@ export default function Sidebar({ onLogout }) {
   const location = useLocation();
   const { user } = useUser();
   // Theme sync logic
-  const [theme, setTheme] = useState(() => {
-    if (typeof window === "undefined") return "light";
-    return window.localStorage.getItem("atomone-theme") || "light";
-  });
+  const { theme } = useTheme();
 
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -67,34 +65,6 @@ export default function Sidebar({ onLogout }) {
   const [openDropdown, setOpenDropdown] = useState("");
   const [openSubDropdown, setOpenSubDropdown] = useState("");
   const previousCount = useRef(0);
-
-  // Theme Sync Observer
-  useEffect(() => {
-    const observer = new MutationObserver((mutations) => {
-      mutations.forEach((mutation) => {
-        if (mutation.attributeName === "data-theme") {
-          setTheme(
-            document.documentElement.getAttribute("data-theme") || "light",
-          );
-        }
-      });
-    });
-
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-theme"],
-    });
-
-    const handleStorage = () => {
-      setTheme(window.localStorage.getItem("atomone-theme") || "light");
-    };
-    window.addEventListener("storage", handleStorage);
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("storage", handleStorage);
-    };
-  }, []);
 
   // Notifications Logic
   // ============================================================
@@ -490,13 +460,13 @@ export default function Sidebar({ onLogout }) {
     //   color: "indigo",
     //   badge: null,
     // },
-    {
-      label: "Idle Case",
-      icon: CircleAlert,
-      path: "/idle-case",
-      color: "yellow",
-      badge: idleCasePendingCount > 0 ? idleCasePendingCount : null,
-    },
+    // {
+    //   label: "Idle Case",
+    //   icon: CircleAlert,
+    //   path: "/idle-case",
+    //   color: "yellow",
+    //   badge: idleCasePendingCount > 0 ? idleCasePendingCount : null,
+    // },
     // {
     //   label: "QMS",
     //   icon: ShieldCheck,
@@ -564,7 +534,7 @@ export default function Sidebar({ onLogout }) {
           label: "Incoming Materials", icon: PackagePlus, path: "/store-hub/incoming-materials",
           subItems: [
             { label: "Inventory", icon: Package, path: "/store-hub/incoming-materials/inventory" },
-            { label: "PR/Bar Code", icon: ClipboardCheck, path: "/store-hub/incoming-materials/pr-bar-code" },
+            { label: "QR/Bar Code", icon: ClipboardCheck, path: "/store-hub/incoming-materials/pr-bar-code" },
             { label: "Material Request Slip", icon: ClipboardList, path: "/store-hub/incoming-materials/materials" },
           ]
         },
@@ -680,7 +650,7 @@ export default function Sidebar({ onLogout }) {
         badge: "bg-blue-100 text-blue-700 border-blue-200",
         glow: "bg-blue-100/50",
         hoverGlow: "bg-blue-50/50",
-        inactiveText: "text-slate-600 hover:text-blue-600 hover:bg-slate-50/50",
+        inactiveText: "text-slate-700 hover:text-blue-600 hover:bg-slate-100",
         iconFilter: "filter drop-shadow-[0_0_2px_rgba(37,99,235,0.3)]",
       };
     } else {
@@ -761,7 +731,7 @@ export default function Sidebar({ onLogout }) {
         }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
         className={`
-          fixed left-0 top-0 h-screen z-50 flex flex-col overflow-hidden
+          atom-sidebar fixed left-0 top-0 h-screen z-50 flex flex-col overflow-hidden
           ${theme === "light" ? "bg-white border-r border-slate-200 shadow-xl" : "bg-gradient-to-b from-[#1e293b] to-[#0f172a] border-r border-indigo-500/20 shadow-2xl"}
         `}
         style={{ minWidth: getSidebarWidth(), maxWidth: getSidebarWidth() }}
@@ -885,7 +855,12 @@ export default function Sidebar({ onLogout }) {
 
                   <AnimatePresence>
                     {showLabel && (
-                      <motion.span initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -10 }} className="relative text-xs z-10 flex-1 text-left font-medium whitespace-nowrap overflow-hidden text-ellipsis">
+                      <motion.span
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: -10 }}
+                        className="relative text-xs z-10 flex-1 text-left font-medium whitespace-nowrap overflow-hidden text-ellipsis text-inherit"
+                      >
                         {item.label}
                       </motion.span>
                     )}
@@ -967,7 +942,9 @@ export default function Sidebar({ onLogout }) {
                                 <SubIcon className="w-4 h-4 flex-shrink-0" />
                               )}
 
-                              <span className="flex-1">{sub.label}</span>
+                              <span className="flex-1 text-inherit">
+                                {sub.label}
+                              </span>
 
                               {/* Nested Dropdown Arrow */}
                               {hasNestedItems && (

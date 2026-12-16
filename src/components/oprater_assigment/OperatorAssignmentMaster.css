@@ -1,17 +1,25 @@
-/* Main Layout wrapper to hold Sidebar and Content side-by-side */
+/* Main Layout */
 .operator-layout-wrapper {
   display: flex;
   width: 100%;
   min-height: 100vh;
-  background-color: #f4f7fe; /* Light background for the content area */
+
+  background-color: var(--app-bg);
+  color: var(--app-text);
+
+  transition: background-color 0.3s ease,
+              color 0.3s ease;
 }
 
-/* Container for the right side particular page content */
+/* Content Area */
 .operator-module-container {
   flex: 1;
   display: flex;
   flex-direction: column;
-  min-width: 0; /* Prevents flex from expanding past screen width */
+  min-width: 0;
   overflow-y: auto;
-  padding: 30px; /* Outer spacing for the page content */
+  padding: 30px;
+
+  background-color: var(--app-bg);
+  color: var(--app-text);
 }
