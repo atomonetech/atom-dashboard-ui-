@@ -47,40 +47,80 @@ const MachineDailyReport = () => {
     };
 
     return (
-        <div className="maintenance-page-wrapper">
+        <div className="maintenance-page-wrapper machine-daily-report-theme">
             <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
             <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
 
             <style>{`
-    .maintenance-page-wrapper { 
+    .machine-daily-report-theme {
+        --mdr-bg: var(--app-bg, #f1f5f9);
+        --mdr-text: var(--app-text, #0f172a);
+        --mdr-muted: var(--app-text-muted, #64748b);
+        --mdr-primary: var(--app-primary, #2563eb);
+        --mdr-border: var(--app-border, #cbd5e1);
+        --mdr-card: var(--app-card, #ffffff);
+        --mdr-surface: var(--app-input, #f8fafc);
+        --mdr-success-bg: var(--app-success-soft, #ecfdf5);
+        --mdr-success: var(--app-success, #15803d);
+        --mdr-success-border: var(--app-success, #15803d);
+        --mdr-dev-border: var(--app-border, #cbd5e1);
+        --mdr-input: var(--app-input, #f8fafc);
+        --mdr-hover: var(--app-hover, #e2e8f0);
+        --mdr-overlay: var(--app-modal-overlay, rgba(15,23,42,0.55));
+        --mdr-card-shadow: var(--app-card-shadow, 0 4px 12px rgba(15,23,42,0.06));
+        --mdr-card-hover-shadow: 0 12px 24px rgba(37,99,235,0.12);
+        --mdr-action-shadow: 0 6px 18px rgba(15,23,42,0.10);
+    }
+
+    html[data-theme="dark"] .machine-daily-report-theme {
+        --mdr-bg: #0f172a;
+        --mdr-text: #f8fafc;
+        --mdr-muted: #94a3b8;
+        --mdr-primary: #22d3ee;
+        --mdr-border: #263750;
+        --mdr-card: #182338;
+        --mdr-surface: #202d43;
+        --mdr-success-bg: #0f2f25;
+        --mdr-success: #4ade80;
+        --mdr-success-border: #166534;
+        --mdr-dev-border: #3b4b63;
+        --mdr-input: #111c2f;
+        --mdr-hover: #16243a;
+        --mdr-overlay: rgba(2,6,23,0.78);
+        --mdr-card-shadow: 0 4px 10px rgba(0,0,0,0.18);
+        --mdr-card-hover-shadow: 0 20px 40px rgba(34,211,238,0.10);
+        --mdr-action-shadow: 0 6px 18px rgba(0,0,0,0.22);
+    }
+
+    .machine-daily-report-theme { 
         position: relative; 
         min-height: 100vh; 
-        background-color: #0f172a; 
+        background-color: var(--mdr-bg); 
         font-family: 'Inter', sans-serif; 
-        color: #f8fafc;
+        color: var(--mdr-text);
     }
 
-    .maintenance-page-wrapper .text-muted {
-        color: #94a3b8 !important;
+    .machine-daily-report-theme .text-muted {
+        color: var(--mdr-muted) !important;
     }
 
-    .hub-main-navbar { 
+    .machine-daily-report-theme .hub-main-navbar { 
         position: sticky; 
         top: 0; 
-        background: #0f172a; 
+        background: var(--mdr-bg); 
         min-height: 100px; 
         display: flex; 
         justify-content: space-between; 
         align-items: center; 
         padding: 0 2rem; 
-        box-shadow: 0 1px 0 #263750; 
+        box-shadow: 0 1px 0 var(--mdr-border); 
         z-index: 1000; 
         gap: 15px;
     }
 
-    .nav-brand-section { 
+    .machine-daily-report-theme .nav-brand-section { 
         font-weight: 800; 
-        color: #22d3ee; 
+        color: var(--mdr-primary); 
         font-size: 1.25rem; 
         display: flex; 
         align-items: center; 
@@ -89,16 +129,16 @@ const MachineDailyReport = () => {
     }
 
     /* 🔥 Increased max-width so 4 cards fit beautifully on laptops */
-    .main-content-area { 
+    .machine-daily-report-theme .main-content-area { 
         padding: 50px 24px 80px; 
         width: 100%; 
         max-width: 1760px; 
         margin-left: 30px; 
     }
     
-    .back-link { 
+    .machine-daily-report-theme .back-link { 
         cursor: pointer; 
-        color: #94a3b8; 
+        color: var(--mdr-muted); 
         font-weight: 700; 
         margin-bottom: 1.5rem; 
         display: inline-flex; 
@@ -107,31 +147,31 @@ const MachineDailyReport = () => {
         transition: 0.2s; 
     }
 
-    .back-link:hover { 
-        color: #22d3ee; 
+    .machine-daily-report-theme .back-link:hover { 
+        color: var(--mdr-primary); 
     }
 
-    .report-card-ui { 
-        background: #182338; 
+    .machine-daily-report-theme .report-card-ui { 
+        background: var(--mdr-card); 
         border-radius: 20px; 
         padding: 30px 25px; 
         text-align: left; 
-        border: 1px solid #263750; 
+        border: 1px solid var(--mdr-border); 
         transition: 0.3s; 
         cursor: pointer; 
         height: 100%; 
         position: relative; 
-        box-shadow: 0 4px 10px rgba(0,0,0,0.18); 
+        box-shadow: var(--mdr-card-shadow); 
         overflow: hidden; 
     }
 
-    .report-card-ui:hover { 
+    .machine-daily-report-theme .report-card-ui:hover { 
         transform: translateY(-8px); 
-        border-color: #22d3ee;
-        box-shadow: 0 20px 40px rgba(34,211,238,0.10); 
+        border-color: var(--mdr-primary);
+        box-shadow: var(--mdr-card-hover-shadow); 
     }
 
-    .card-header-line { 
+    .machine-daily-report-theme .card-header-line { 
         position: absolute; 
         top: 0; 
         left: 0; 
@@ -140,7 +180,7 @@ const MachineDailyReport = () => {
         border-radius: 20px 20px 0 0; 
     }
 
-    .icon-box-wrapper { 
+    .machine-daily-report-theme .icon-box-wrapper { 
         width: 50px; 
         height: 50px; 
         border-radius: 12px; 
@@ -151,35 +191,35 @@ const MachineDailyReport = () => {
         margin-bottom: 25px; 
     }
 
-    .card-main-title { 
+    .machine-daily-report-theme .card-main-title { 
         font-weight: 800; 
-        color: #f8fafc; 
+        color: var(--mdr-text); 
         font-size: 1.25rem; 
         margin-bottom: 20px; 
         padding-right: 140px; 
     }
 
-    .meta-pill-ui { 
+    .machine-daily-report-theme .meta-pill-ui { 
         display: flex; 
         align-items: center; 
         gap: 10px; 
-        background: #202d43; 
+        background: var(--mdr-surface); 
         padding: 8px 14px; 
         border-radius: 10px; 
-        border: 1px solid #263750; 
+        border: 1px solid var(--mdr-border); 
         font-size: 0.8rem; 
-        color: #94a3b8; 
+        color: var(--mdr-muted); 
         font-weight: 600; 
         width: fit-content; 
         margin-bottom: 8px; 
     }
 
-    .meta-pill-ui b { 
-        color: #f8fafc; 
+    .machine-daily-report-theme .meta-pill-ui b { 
+        color: var(--mdr-text); 
     }
 
     /* ✅ Live / Under Development Badges - matched with Dashboard */
-    .status-badge {
+    .machine-daily-report-theme .status-badge {
         position: absolute; 
         top: 16px; 
         right: 16px;
@@ -194,21 +234,21 @@ const MachineDailyReport = () => {
         gap: 6px;
     }
 
-    .status-live { 
-        background: #0f2f25; 
-        color: #4ade80; 
-        border: 1px solid #166534; 
+    .machine-daily-report-theme .status-live { 
+        background: var(--mdr-success-bg); 
+        color: var(--mdr-success); 
+        border: 1px solid var(--mdr-success-border); 
     }
 
-    .status-dev  { 
-        background: #202d43; 
-        color: #94a3b8; 
-        border: 1px solid #3b4b63; 
+    .machine-daily-report-theme .status-dev  { 
+        background: var(--mdr-surface); 
+        color: var(--mdr-muted); 
+        border: 1px solid var(--mdr-dev-border); 
     }
 
     
     /* 🔥 Bulletproof Grid System - Explicitly 4 columns */
-    .reports-grid { 
+    .machine-daily-report-theme .reports-grid { 
         display: grid; 
         grid-template-columns: repeat(4, 1fr); /* Forces exactly 4 cards in a row */
         gap: 24px;
@@ -219,65 +259,65 @@ const MachineDailyReport = () => {
 
     /* 🔥 Responsive Media Queries to adjust column count cleanly */
     @media (max-width: 1400px) {
-        .reports-grid {
+        .machine-daily-report-theme .reports-grid {
             grid-template-columns: repeat(3, 1fr); /* 3 cards on smaller laptops/tablets */
         }
     }
 
     @media (max-width: 900px) {
-        .reports-grid {
+        .machine-daily-report-theme .reports-grid {
             grid-template-columns: repeat(2, 1fr); /* 2 cards on standard tablets */
         }
     }
 
     @media (max-width: 600px) {
-        .reports-grid {
+        .machine-daily-report-theme .reports-grid {
             grid-template-columns: repeat(1, 1fr); /* 1 card on mobile phones */
         }
     }
 
 
     /* Icon Animations */
-    .pulse-icon { 
-        animation: pulseAnim 2s infinite; 
+    .machine-daily-report-theme .pulse-icon { 
+        animation: mdrPulseAnim 2s infinite; 
         font-size: 0.8rem; 
     }
 
-    @keyframes pulseAnim {
+    @keyframes mdrPulseAnim {
         0%   { opacity: 1; transform: scale(1); }
         50%  { opacity: 0.5; transform: scale(0.8); }
         100% { opacity: 1; transform: scale(1); }
     }
 
-    .spin-icon { 
-        animation: spinAnim 4s linear infinite; 
+    .machine-daily-report-theme .spin-icon { 
+        animation: mdrSpinAnim 4s linear infinite; 
         font-size: 0.8rem; 
     }
 
-    @keyframes spinAnim { 
+    @keyframes mdrSpinAnim { 
         100% { transform: rotate(360deg); } 
     }
 
 
     /* Modal */
-    .modal-overlay-ui { 
+    .machine-daily-report-theme .modal-overlay-ui { 
         position: fixed; 
         inset: 0; 
-        background: rgba(2,6,23,0.78); 
+        background: var(--mdr-overlay); 
         display: flex; 
         align-items: center; 
         justify-content: center; 
         z-index: 20000; 
         backdrop-filter: blur(4px); 
-        animation: fadeIn 0.15s ease; 
+        animation: mdrFadeIn 0.15s ease; 
     }
 
-    @keyframes fadeIn { 
+    @keyframes mdrFadeIn { 
         from { opacity: 0; } 
         to { opacity: 1; } 
     }
 
-    @keyframes slideUp { 
+    @keyframes mdrSlideUp { 
         from { 
             transform: translateY(24px); 
             opacity: 0; 
@@ -288,35 +328,35 @@ const MachineDailyReport = () => {
         } 
     }
 
-    .modal-action-btn { 
+    .machine-daily-report-theme .modal-action-btn { 
         display: flex; 
         align-items: center; 
         gap: 14px; 
         padding: 14px 16px; 
         border-radius: 8px; 
-        border: 1.5px solid #263750; 
-        background: #111c2f; 
+        border: 1.5px solid var(--mdr-border); 
+        background: var(--mdr-input); 
         cursor: pointer; 
         text-align: left; 
         width: 100%; 
         transition: all 0.2s; 
         margin-bottom: 10px; 
         font-family: 'Inter', sans-serif; 
-        color: #f8fafc;
+        color: var(--mdr-text);
     }
 
-    .modal-action-btn:hover { 
+    .machine-daily-report-theme .modal-action-btn:hover { 
         transform: translateY(-2px); 
-        box-shadow: 0 6px 18px rgba(0,0,0,0.22); 
-        border-color: #22d3ee; 
-        background: #16243a;
+        box-shadow: var(--mdr-action-shadow); 
+        border-color: var(--mdr-primary); 
+        background: var(--mdr-hover);
     }
 
-    .modal-action-btn:last-child { 
+    .machine-daily-report-theme .modal-action-btn:last-child { 
         margin-bottom: 0; 
     }
 
-    .modal-btn-icon { 
+    .machine-daily-report-theme .modal-btn-icon { 
         width: 42px; 
         height: 42px; 
         border-radius: 6px; 
@@ -343,7 +383,7 @@ const MachineDailyReport = () => {
                 }}>
                     <h1 style={{
                         fontWeight: 900,
-                        color: '#22d3ee',
+                        color: 'var(--mdr-primary)',
                         fontSize: 'clamp(1.2rem, 3vw, 1.8rem)',
                         margin: '0 0 4px 0'
                     }}>
@@ -427,14 +467,14 @@ const MachineDailyReport = () => {
 
                     <div
                         style={{
-                            background: '#182338',
-                            border: '1px solid #263750',
+                            background: 'var(--mdr-card)',
+                            border: '1px solid var(--mdr-border)',
                             borderRadius: '12px',
                             padding: '2rem',
                             width: '100%',
                             maxWidth: '400px',
                             position: 'relative',
-                            animation: 'slideUp 0.2s ease'
+                            animation: 'mdrSlideUp 0.2s ease'
                         }}
                         onClick={(e) => e.stopPropagation()}
                     >
@@ -444,13 +484,13 @@ const MachineDailyReport = () => {
                                 position: 'absolute',
                                 top: '14px',
                                 right: '16px',
-                                background: '#202d43',
-                                border: '1px solid #263750',
+                                background: 'var(--mdr-surface)',
+                                border: '1px solid var(--mdr-border)',
                                 borderRadius: '4px',
                                 width: '32px',
                                 height: '32px',
                                 cursor: 'pointer',
-                                color: '#94a3b8'
+                                color: 'var(--mdr-muted)'
                             }}
                             onClick={closeModal}
                         >
@@ -483,14 +523,14 @@ const MachineDailyReport = () => {
                                     fontWeight: 800,
                                     fontSize: '0.95rem',
                                     margin: 0,
-                                    color: '#f8fafc'
+                                    color: 'var(--mdr-text)'
                                 }}>
                                     {selectedCard.title}
                                 </p>
 
                                 <p style={{
                                     fontSize: '0.75rem',
-                                    color: '#94a3b8',
+                                    color: 'var(--mdr-muted)',
                                     margin: 0
                                 }}>
                                     Form: {selectedCard.formNo || "N/A"}
@@ -500,13 +540,13 @@ const MachineDailyReport = () => {
 
 
                         <div style={{
-                            borderTop: '1px solid #263750',
+                            borderTop: '1px solid var(--mdr-border)',
                             margin: '16px 0'
                         }}></div>
 
                         <p style={{
                             fontSize: '0.78rem',
-                            color: '#94a3b8',
+                            color: 'var(--mdr-muted)',
                             fontWeight: 600,
                             marginBottom: 14,
                             textTransform: 'uppercase',
@@ -524,8 +564,8 @@ const MachineDailyReport = () => {
                             <div
                                 className="modal-btn-icon"
                                 style={{
-                                    background: '#202d43',
-                                    color: '#22d3ee'
+                                    background: 'var(--mdr-surface)',
+                                    color: 'var(--mdr-primary)'
                                 }}
                             >
                                 <i className="bi bi-pencil-square"></i>
@@ -536,14 +576,14 @@ const MachineDailyReport = () => {
                                     fontWeight: 700,
                                     fontSize: '0.9rem',
                                     margin: 0,
-                                    color: '#f8fafc'
+                                    color: 'var(--mdr-text)'
                                 }}>
                                     Fill Data
                                 </p>
 
                                 <p style={{
                                     fontSize: '0.75rem',
-                                    color: '#94a3b8',
+                                    color: 'var(--mdr-muted)',
                                     margin: 0
                                 }}>
                                     Enter new data into the form
@@ -561,8 +601,8 @@ const MachineDailyReport = () => {
                             <div
                                 className="modal-btn-icon"
                                 style={{
-                                    background: '#202d43',
-                                    color: '#22d3ee'
+                                    background: 'var(--mdr-surface)',
+                                    color: 'var(--mdr-primary)'
                                 }}
                             >
                                 <i className="bi bi-eye"></i>
@@ -573,14 +613,14 @@ const MachineDailyReport = () => {
                                     fontWeight: 700,
                                     fontSize: '0.9rem',
                                     margin: 0,
-                                    color: '#f8fafc'
+                                    color: 'var(--mdr-text)'
                                 }}>
                                     View Data
                                 </p>
 
                                 <p style={{
                                     fontSize: '0.75rem',
-                                    color: '#94a3b8',
+                                    color: 'var(--mdr-muted)',
                                     margin: 0
                                 }}>
                                     View saved records from the database
@@ -598,8 +638,8 @@ const MachineDailyReport = () => {
                             <div
                                 className="modal-btn-icon"
                                 style={{
-                                    background: '#202d43',
-                                    color: '#22d3ee'
+                                    background: 'var(--mdr-surface)',
+                                    color: 'var(--mdr-primary)'
                                 }}
                             >
                                 <i className="bi bi-printer"></i>
@@ -610,14 +650,14 @@ const MachineDailyReport = () => {
                                     fontWeight: 700,
                                     fontSize: '0.9rem',
                                     margin: 0,
-                                    color: '#f8fafc'
+                                    color: 'var(--mdr-text)'
                                 }}>
                                     Print Data
                                 </p>
 
                                 <p style={{
                                     fontSize: '0.75rem',
-                                    color: '#94a3b8',
+                                    color: 'var(--mdr-muted)',
                                     margin: 0
                                 }}>
                                     Print saved records

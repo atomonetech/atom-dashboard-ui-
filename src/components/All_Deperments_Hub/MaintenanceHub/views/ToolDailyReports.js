@@ -48,40 +48,82 @@ const ToolDailyReports = () => {
     ];
 
     return (
-        <div className="maintenance-page-wrapper">
+        <div className="maintenance-page-wrapper theme-tool-daily-reports">
             <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
             <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
 
             <style>{`
-                .maintenance-page-wrapper {
+                .theme-tool-daily-reports {
+                    --mr-bg: var(--app-bg, #f1f5f9);
+                    --mr-card: var(--app-card, #ffffff);
+                    --mr-text: var(--app-text, #0f172a);
+                    --mr-muted: var(--app-text-muted, #64748b);
+                    --mr-accent: var(--app-primary, #2563eb);
+                    --mr-accent-hover: #1d4ed8;
+                    --mr-border: var(--app-border, #cbd5e1);
+                    --mr-soft: var(--app-hover, #e2e8f0);
+                    --mr-icon-bg: var(--app-info-soft, #eff6ff);
+                    --mr-input: var(--app-input, #f8fafc);
+                    --mr-hover: var(--app-hover, #e2e8f0);
+                    --mr-success-bg: var(--app-success-soft, #ecfdf5);
+                    --mr-success: var(--app-success, #15803d);
+                    --mr-success-border: #86efac;
+                    --mr-dev-border: var(--app-border, #cbd5e1);
+                    --mr-shadow: rgba(15,23,42,.08);
+                    --mr-hover-shadow: rgba(37,99,235,.12);
+                    --mr-overlay: var(--app-modal-overlay, rgba(15,23,42,.55));
+                }
+
+                html[data-theme="dark"] .theme-tool-daily-reports {
+                    --mr-bg: #0f172a;
+                    --mr-card: #182338;
+                    --mr-text: #f8fafc;
+                    --mr-muted: #94a3b8;
+                    --mr-accent: #22d3ee;
+                    --mr-accent-hover: #67e8f9;
+                    --mr-border: #263750;
+                    --mr-soft: #202d43;
+                    --mr-icon-bg: #10293a;
+                    --mr-input: #111c2f;
+                    --mr-hover: #16243a;
+                    --mr-success-bg: #0f2f25;
+                    --mr-success: #4ade80;
+                    --mr-success-border: #166534;
+                    --mr-dev-border: #3b4b63;
+                    --mr-shadow: rgba(0,0,0,.18);
+                    --mr-hover-shadow: rgba(34,211,238,.10);
+                    --mr-overlay: rgba(2,6,23,.78);
+                }
+
+                .theme-tool-daily-reports {
                     min-height: 100vh;
-                    background: #0f172a;
+                    background: var(--mr-bg);
                     overflow-y: auto;
                     font-family: 'Inter', sans-serif;
-                    color: #f8fafc;
+                    color: var(--mr-text);
                 }
 
-                .maintenance-page-wrapper .text-muted {
-                    color: #94a3b8 !important;
+                .theme-tool-daily-reports .text-muted {
+                    color: var(--mr-muted) !important;
                 }
 
-                .hub-main-navbar {
+                .theme-tool-daily-reports .hub-main-navbar {
                     position: sticky;
                     top: 0;
                     min-height: 90px;
-                    background: #0f172a;
+                    background: var(--mr-bg);
                     display: flex;
                     align-items: center;
                     justify-content: space-between;
                     padding: 0 2.5rem;
-                    box-shadow: 0 1px 0 #263750;
+                    box-shadow: 0 1px 0 var(--mr-border);
                     z-index: 1000;
                     gap: 15px;
                 }
 
-                .nav-brand-section {
+                .theme-tool-daily-reports .nav-brand-section {
                     font-weight: 800;
-                    color: #22d3ee;
+                    color: var(--mr-accent);
                     font-size: 1.25rem;
                     display: flex;
                     align-items: center;
@@ -90,37 +132,37 @@ const ToolDailyReports = () => {
                     z-index: 2;
                 }
 
-                .nav-brand-section:hover {
-                    color: #67e8f9;
+                .theme-tool-daily-reports .nav-brand-section:hover {
+                    color: var(--mr-accent-hover);
                 }
 
-                .status-top {
+                .theme-tool-daily-reports .status-top {
                     z-index: 2;
-                    background: #0f2f25;
-                    color: #4ade80;
-                    border: 1px solid #166534;
+                    background: var(--mr-success-bg);
+                    color: var(--mr-success);
+                    border: 1px solid var(--mr-success-border);
                     padding: 7px 14px;
                     border-radius: 20px;
                     font-size: .75rem;
                     font-weight: 700;
                 }
 
-                .main-content-area {
+                .theme-tool-daily-reports .main-content-area {
                     padding: 40px 24px 80px;
                     max-width: 1536px;
                     margin: 0 auto;
                 }
 
-                .reports-grid {
+                .theme-tool-daily-reports .reports-grid {
                     display: grid;
                     grid-template-columns: repeat(4, 1fr);
                     gap: 24px;
                     width: 100%;
                 }
 
-                .module-card {
-                    background: #182338;
-                    border: 1px solid #263750;
+                .theme-tool-daily-reports .module-card {
+                    background: var(--mr-card);
+                    border: 1px solid var(--mr-border);
                     border-radius: 20px;
                     padding: 2.5rem 2rem;
                     cursor: pointer;
@@ -129,16 +171,16 @@ const ToolDailyReports = () => {
                     overflow: hidden;
                     height: 100%;
                     text-align: left;
-                    box-shadow: 0 4px 10px rgba(0,0,0,.18);
+                    box-shadow: 0 4px 10px var(--mr-shadow);
                 }
 
-                .module-card:hover {
+                .theme-tool-daily-reports .module-card:hover {
                     transform: translateY(-8px);
-                    border-color: #22d3ee;
-                    box-shadow: 0 20px 40px rgba(34,211,238,.10);
+                    border-color: var(--mr-accent);
+                    box-shadow: 0 20px 40px var(--mr-hover-shadow);
                 }
 
-                .card-accent-line {
+                .theme-tool-daily-reports .card-accent-line {
                     position: absolute;
                     top: 0;
                     left: 0;
@@ -146,7 +188,7 @@ const ToolDailyReports = () => {
                     height: 5px;
                 }
 
-                .icon-wrapper {
+                .theme-tool-daily-reports .icon-wrapper {
                     width: 55px;
                     height: 55px;
                     border-radius: 12px;
@@ -155,37 +197,37 @@ const ToolDailyReports = () => {
                     justify-content: center;
                     font-size: 1.6rem;
                     margin-bottom: 1.5rem;
-                    background: #10293a !important;
+                    background: var(--mr-icon-bg) !important;
                 }
 
-                .card-title-custom {
+                .theme-tool-daily-reports .card-title-custom {
                     font-weight: 800;
                     font-size: 1.25rem;
-                    color: #f8fafc;
+                    color: var(--mr-text);
                     margin-bottom: 1.2rem;
                     padding-right: 110px;
                 }
 
-                .meta-tag {
+                .theme-tool-daily-reports .meta-tag {
                     display: flex;
                     align-items: center;
                     gap: 10px;
                     font-size: .8rem;
-                    color: #94a3b8;
-                    background: #202d43;
+                    color: var(--mr-muted);
+                    background: var(--mr-soft);
                     padding: 7px 12px;
                     border-radius: 8px;
                     margin-bottom: 8px;
                     font-weight: 600;
-                    border: 1px solid #263750;
+                    border: 1px solid var(--mr-border);
                     width: fit-content;
                 }
 
-                .meta-tag b {
-                    color: #f8fafc;
+                .theme-tool-daily-reports .meta-tag b {
+                    color: var(--mr-text);
                 }
 
-                .status-badge {
+                .theme-tool-daily-reports .status-badge {
                     position: absolute;
                     top: 16px;
                     right: 16px;
@@ -200,34 +242,34 @@ const ToolDailyReports = () => {
                     gap: 6px;
                 }
 
-                .status-live {
-                    background: #0f2f25;
-                    color: #4ade80;
-                    border: 1px solid #166534;
+                .theme-tool-daily-reports .status-live {
+                    background: var(--mr-success-bg);
+                    color: var(--mr-success);
+                    border: 1px solid var(--mr-success-border);
                 }
 
-                .status-dev {
-                    background: #202d43;
-                    color: #94a3b8;
-                    border: 1px solid #3b4b63;
+                .theme-tool-daily-reports .status-dev {
+                    background: var(--mr-soft);
+                    color: var(--mr-muted);
+                    border: 1px solid var(--mr-dev-border);
                 }
 
-                .pulse-icon { animation: pulseAnim 2s infinite; }
-                .spin-icon { animation: spinAnim 4s linear infinite; }
+                .theme-tool-daily-reports .pulse-icon { animation: theme-tool-daily-reports-pulseAnim 2s infinite; }
+                .theme-tool-daily-reports .spin-icon { animation: theme-tool-daily-reports-spinAnim 4s linear infinite; }
 
-                @keyframes pulseAnim {
+                @keyframes theme-tool-daily-reports-pulseAnim {
                     0%,100% { opacity: 1; transform: scale(1); }
                     50% { opacity: .5; transform: scale(.8); }
                 }
 
-                @keyframes spinAnim {
+                @keyframes theme-tool-daily-reports-spinAnim {
                     100% { transform: rotate(360deg); }
                 }
 
-                .modal-overlay-ui {
+                .theme-tool-daily-reports .modal-overlay-ui {
                     position: fixed;
                     inset: 0;
-                    background: rgba(2,6,23,.78);
+                    background: var(--mr-overlay);
                     display: flex;
                     align-items: center;
                     justify-content: center;
@@ -235,9 +277,9 @@ const ToolDailyReports = () => {
                     backdrop-filter: blur(4px);
                 }
 
-                .modal-box {
-                    background: #182338;
-                    border: 1px solid #263750;
+                .theme-tool-daily-reports .modal-box {
+                    background: var(--mr-card);
+                    border: 1px solid var(--mr-border);
                     border-radius: 12px;
                     padding: 2rem;
                     width: 100%;
@@ -245,28 +287,28 @@ const ToolDailyReports = () => {
                     position: relative;
                 }
 
-                .modal-close-btn {
+                .theme-tool-daily-reports .modal-close-btn {
                     position: absolute;
                     top: 14px;
                     right: 16px;
                     width: 32px;
                     height: 32px;
-                    background: #202d43;
-                    color: #94a3b8;
-                    border: 1px solid #263750;
+                    background: var(--mr-soft);
+                    color: var(--mr-muted);
+                    border: 1px solid var(--mr-border);
                     border-radius: 4px;
                     cursor: pointer;
                 }
 
-                .modal-action-btn {
+                .theme-tool-daily-reports .modal-action-btn {
                     display: flex;
                     align-items: center;
                     gap: 14px;
                     padding: 14px 16px;
                     border-radius: 8px;
-                    border: 1px solid #263750;
-                    background: #111c2f;
-                    color: #f8fafc;
+                    border: 1px solid var(--mr-border);
+                    background: var(--mr-input);
+                    color: var(--mr-text);
                     cursor: pointer;
                     text-align: left;
                     width: 100%;
@@ -274,22 +316,22 @@ const ToolDailyReports = () => {
                     margin-bottom: 10px;
                 }
 
-                .modal-action-btn:hover {
+                .theme-tool-daily-reports .modal-action-btn:hover {
                     transform: translateY(-2px);
-                    background: #16243a;
-                    border-color: #22d3ee;
+                    background: var(--mr-hover);
+                    border-color: var(--mr-accent);
                 }
 
-                .modal-action-btn:last-child {
+                .theme-tool-daily-reports .modal-action-btn:last-child {
                     margin-bottom: 0;
                 }
 
-                .modal-btn-icon {
+                .theme-tool-daily-reports .modal-btn-icon {
                     width: 42px;
                     height: 42px;
                     border-radius: 6px;
-                    background: #202d43;
-                    color: #22d3ee;
+                    background: var(--mr-soft);
+                    color: var(--mr-accent);
                     display: flex;
                     align-items: center;
                     justify-content: center;
@@ -298,17 +340,17 @@ const ToolDailyReports = () => {
                 }
 
                 @media (max-width: 1200px) {
-                    .reports-grid { grid-template-columns: repeat(3, 1fr); }
+                    .theme-tool-daily-reports .reports-grid { grid-template-columns: repeat(3, 1fr); }
                 }
 
                 @media (max-width: 900px) {
-                    .reports-grid { grid-template-columns: repeat(2, 1fr); }
+                    .theme-tool-daily-reports .reports-grid { grid-template-columns: repeat(2, 1fr); }
                 }
 
                 @media (max-width: 600px) {
-                    .hub-main-navbar { padding: 0 16px; }
-                    .main-content-area { padding: 30px 16px 60px; }
-                    .reports-grid { grid-template-columns: 1fr; }
+                    .theme-tool-daily-reports .hub-main-navbar { padding: 0 16px; }
+                    .theme-tool-daily-reports .main-content-area { padding: 30px 16px 60px; }
+                    .theme-tool-daily-reports .reports-grid { grid-template-columns: 1fr; }
                 }
             `}</style>
 
@@ -328,7 +370,7 @@ const ToolDailyReports = () => {
                         pointerEvents: 'none'
                     }}
                 >
-                    <h1 style={{ fontWeight: 900, color: '#22d3ee', fontSize: 'clamp(1.2rem,3vw,1.8rem)', margin: '0 0 4px' }}>
+                    <h1 style={{ fontWeight: 900, color: 'var(--mr-accent)', fontSize: 'clamp(1.2rem,3vw,1.8rem)', margin: '0 0 4px' }}>
                         Tool Daily Reports
                     </h1>
 
@@ -400,7 +442,7 @@ const ToolDailyReports = () => {
                                     width: 46,
                                     height: 46,
                                     borderRadius: 8,
-                                    background: '#10293a',
+                                    background: 'var(--mr-icon-bg)',
                                     color: selectedCard.color,
                                     display: 'flex',
                                     alignItems: 'center',
@@ -412,20 +454,20 @@ const ToolDailyReports = () => {
                             </div>
 
                             <div>
-                                <p style={{ fontWeight: 800, fontSize: '.95rem', margin: 0, color: '#f8fafc' }}>
+                                <p style={{ fontWeight: 800, fontSize: '.95rem', margin: 0, color: 'var(--mr-text)' }}>
                                     {selectedCard.title}
                                 </p>
-                                <p style={{ fontSize: '.75rem', color: '#94a3b8', margin: 0 }}>
+                                <p style={{ fontSize: '.75rem', color: 'var(--mr-muted)', margin: 0 }}>
                                     Form: {selectedCard.formNo || 'N/A'}
                                 </p>
                             </div>
                         </div>
 
-                        <div style={{ borderTop: '1px solid #263750', margin: '16px 0' }} />
+                        <div style={{ borderTop: '1px solid var(--mr-border)', margin: '16px 0' }} />
 
                         <p style={{
                             fontSize: '.78rem',
-                            color: '#94a3b8',
+                            color: 'var(--mr-muted)',
                             fontWeight: 600,
                             marginBottom: 14,
                             textTransform: 'uppercase',
@@ -445,10 +487,10 @@ const ToolDailyReports = () => {
                                 </div>
 
                                 <div>
-                                    <p style={{ fontWeight: 700, fontSize: '.9rem', margin: 0, color: '#f8fafc' }}>
+                                    <p style={{ fontWeight: 700, fontSize: '.9rem', margin: 0, color: 'var(--mr-text)' }}>
                                         {title}
                                     </p>
-                                    <p style={{ fontSize: '.75rem', color: '#94a3b8', margin: 0 }}>
+                                    <p style={{ fontSize: '.75rem', color: 'var(--mr-muted)', margin: 0 }}>
                                         {desc}
                                     </p>
                                 </div>

@@ -1,6 +1,6 @@
 // src/components/Plant1LiveModal.js - COMPLETE PLANT 2 STYLE MODAL
 import React, { useState, useEffect } from 'react';
-import './Plant1LiveModal.css';
+import './PlantLiveModal.css';
 
 function Plant1LiveModal({ machine, onClose }) {
     const [changes, setChanges] = useState([]);
@@ -19,7 +19,7 @@ function Plant1LiveModal({ machine, onClose }) {
                 `${API_BASE}/api/machine-changes/?machine_no=${machine.machine_no}&plant=1`
             );
             const data = await response.json();
-            
+
             if (data.success) {
                 setChanges(data.changes);
             }
@@ -42,10 +42,13 @@ function Plant1LiveModal({ machine, onClose }) {
         return 'IDLE';
     };
 
-     if (!machine) return null;
+    if (!machine) return null;
 
     return (
-        <div className="modal-overlay" onClick={onClose}>
+        <div
+            className="plant-live-modal modal-overlay plant1-modal"
+            onClick={onClose}
+        >
             <div className="modal-content" onClick={(e) => e.stopPropagation()}>
                 {/* Header */}
                 <div className="modal-header">
@@ -95,7 +98,7 @@ function Plant1LiveModal({ machine, onClose }) {
                 {/* Changes Section */}
                 <div className="changes-section">
                     <h3>📋 Today's Changes (Shift {machine.shift})</h3>
-                    
+
                     {loading ? (
                         <div className="loading">Loading changes...</div>
                     ) : changes.length === 0 ? (

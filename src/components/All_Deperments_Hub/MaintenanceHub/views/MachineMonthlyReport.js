@@ -38,47 +38,88 @@ const MachineMonthlyReport = () => {
     };
 
     return (
-        <div className="maintenance-page-wrapper">
+        <div className="maintenance-page-wrapper machine-monthly-report-theme">
             <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
             <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
 
             <style>{`
-                .maintenance-page-wrapper { 
+    .machine-monthly-report-theme {
+        --mmr-bg: var(--app-bg, #f1f5f9);
+        --mmr-text: var(--app-text, #0f172a);
+        --mmr-muted: var(--app-text-muted, #64748b);
+        --mmr-primary: var(--app-primary, #2563eb);
+        --mmr-border: var(--app-border, #cbd5e1);
+        --mmr-card: var(--app-card, #ffffff);
+        --mmr-surface: var(--app-input, #f8fafc);
+        --mmr-success-bg: var(--app-success-soft, #ecfdf5);
+        --mmr-success: var(--app-success, #15803d);
+        --mmr-success-border: var(--app-success, #15803d);
+        --mmr-dev-border: var(--app-border, #cbd5e1);
+        --mmr-input: var(--app-input, #f8fafc);
+        --mmr-hover: var(--app-hover, #e2e8f0);
+        --mmr-overlay: var(--app-modal-overlay, rgba(15,23,42,0.55));
+        --mmr-card-shadow: var(--app-card-shadow, 0 4px 12px rgba(15,23,42,0.06));
+        --mmr-card-hover-shadow: 0 12px 24px rgba(37,99,235,0.12);
+        --mmr-action-shadow: 0 6px 18px rgba(15,23,42,0.10);
+    }
+
+    html[data-theme="dark"] .machine-monthly-report-theme {
+        --mmr-bg: #0f172a;
+        --mmr-text: #f8fafc;
+        --mmr-muted: #94a3b8;
+        --mmr-primary: #22d3ee;
+        --mmr-border: #263750;
+        --mmr-card: #182338;
+        --mmr-surface: #202d43;
+        --mmr-success-bg: #0f2f25;
+        --mmr-success: #4ade80;
+        --mmr-success-border: #166534;
+        --mmr-dev-border: #3b4b63;
+        --mmr-input: #111c2f;
+        --mmr-hover: #16243a;
+        --mmr-overlay: rgba(2,6,23,0.78);
+        --mmr-card-shadow: 0 4px 10px rgba(0,0,0,0.18);
+        --mmr-card-hover-shadow: 0 20px 40px rgba(34,211,238,0.10);
+        --mmr-action-shadow: 0 6px 18px rgba(0,0,0,0.22);
+    }
+
+
+                .machine-monthly-report-theme { 
                     position: relative; 
                     min-height: 100vh; 
-                    background-color: #0f172a; 
+                    background-color: var(--mmr-bg); 
                     font-family: 'Inter', sans-serif; 
                     overflow-x: hidden;
-                    color: #f8fafc;
+                    color: var(--mmr-text);
                 }
 
-                .maintenance-page-wrapper .text-muted {
-                    color: #94a3b8 !important;
+                .machine-monthly-report-theme .text-muted {
+                    color: var(--mmr-muted) !important;
                 }
 
-                .hub-main-navbar { 
+                .machine-monthly-report-theme .hub-main-navbar { 
                     position: sticky; 
                     top: 0; 
-                    background: #0f172a; 
+                    background: var(--mmr-bg); 
                     min-height: 100px; 
                     display: flex; 
                     justify-content: space-between; 
                     align-items: center; 
                     padding: 0 2rem; 
-                    box-shadow: 0 1px 0 #263750; 
+                    box-shadow: 0 1px 0 var(--mmr-border); 
                     z-index: 1000; 
                     gap: 15px;  
                 }
 
                 @media (min-width: 768px) { 
-                    .hub-main-navbar { 
+                    .machine-monthly-report-theme .hub-main-navbar { 
                         padding: 0 40px; 
                     } 
                 }
 
-                .nav-brand-section { 
+                .machine-monthly-report-theme .nav-brand-section { 
                     font-weight: 800; 
-                    color: #22d3ee; 
+                    color: var(--mmr-primary); 
                     font-size: 1.2rem; 
                     display: flex; 
                     align-items: center; 
@@ -86,15 +127,15 @@ const MachineMonthlyReport = () => {
                     cursor: pointer; 
                 }
 
-                .main-content-area { 
+                .machine-monthly-report-theme .main-content-area { 
                     padding: 50px 15px 80px; 
                     max-width: 1500px; 
                     margin-left: 20px; 
                 }
 
-                .back-link { 
+                .machine-monthly-report-theme .back-link { 
                     cursor: pointer; 
-                    color: #94a3b8; 
+                    color: var(--mmr-muted); 
                     font-weight: 700; 
                     margin-bottom: 2rem; 
                     display: inline-flex; 
@@ -104,31 +145,31 @@ const MachineMonthlyReport = () => {
                     font-size: 0.9rem; 
                 }
 
-                .back-link:hover {
-                    color: #22d3ee;
+                .machine-monthly-report-theme .back-link:hover {
+                    color: var(--mmr-primary);
                 }
 
-                .report-card-ui { 
-                    background: #182338; 
+                .machine-monthly-report-theme .report-card-ui { 
+                    background: var(--mmr-card); 
                     border-radius: 24px; 
                     padding: 30px 25px; 
-                    border: 1px solid #263750; 
+                    border: 1px solid var(--mmr-border); 
                     transition: 0.3s; 
                     cursor: pointer; 
                     height: 100%; 
                     position: relative; 
                     display: flex; 
                     flex-direction: column; 
-                    box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+                    box-shadow: var(--mmr-card-shadow);
                 }
 
-                .report-card-ui:hover { 
+                .machine-monthly-report-theme .report-card-ui:hover { 
                     transform: translateY(-8px); 
-                    box-shadow: 0 20px 40px rgba(34,211,238,0.10); 
-                    border-color: #22d3ee; 
+                    box-shadow: var(--mmr-card-hover-shadow); 
+                    border-color: var(--mmr-primary); 
                 }
 
-                .card-header-line { 
+                .machine-monthly-report-theme .card-header-line { 
                     position: absolute; 
                     top: 0; 
                     left: 0; 
@@ -137,7 +178,7 @@ const MachineMonthlyReport = () => {
                     border-radius: 24px 24px 0 0; 
                 }
 
-                .icon-box-wrapper { 
+                .machine-monthly-report-theme .icon-box-wrapper { 
                     width: 55px; 
                     height: 55px; 
                     border-radius: 15px; 
@@ -148,36 +189,36 @@ const MachineMonthlyReport = () => {
                     margin-bottom: 25px; 
                 }
 
-                .card-main-title { 
+                .machine-monthly-report-theme .card-main-title { 
                     font-weight: 800; 
-                    color: #f8fafc !important; 
+                    color: var(--mmr-text) !important; 
                     font-size: 1.4rem; 
                     margin-bottom: 25px; 
                     min-height: 70px; 
                     line-height: 1.3; 
                 }
 
-                .meta-pill-ui { 
+                .machine-monthly-report-theme .meta-pill-ui { 
                     display: flex; 
                     align-items: center; 
                     justify-content: space-between; 
-                    background: #202d43; 
+                    background: var(--mmr-surface); 
                     padding: 10px 16px; 
                     border-radius: 12px; 
-                    border: 1px solid #263750; 
+                    border: 1px solid var(--mmr-border); 
                     font-size: 0.85rem; 
-                    color: #94a3b8; 
+                    color: var(--mmr-muted); 
                     font-weight: 600; 
                     margin-bottom: 10px; 
                 }
 
-                .meta-pill-ui b { 
-                    color: #f8fafc; 
+                .machine-monthly-report-theme .meta-pill-ui b { 
+                    color: var(--mmr-text); 
                     font-weight: 800; 
                 }
 
                 /* ✅ Live / Under Development Badges */
-                .status-badge {
+                .machine-monthly-report-theme .status-badge {
                     position: absolute; 
                     top: 16px; 
                     right: 16px;
@@ -192,25 +233,25 @@ const MachineMonthlyReport = () => {
                     gap: 6px;
                 }
 
-                .status-live { 
-                    background: #0f2f25; 
-                    color: #4ade80; 
-                    border: 1px solid #166534; 
+                .machine-monthly-report-theme .status-live { 
+                    background: var(--mmr-success-bg); 
+                    color: var(--mmr-success); 
+                    border: 1px solid var(--mmr-success-border); 
                 }
 
-                .status-dev { 
-                    background: #202d43; 
-                    color: #94a3b8; 
-                    border: 1px solid #3b4b63; 
+                .machine-monthly-report-theme .status-dev { 
+                    background: var(--mmr-surface); 
+                    color: var(--mmr-muted); 
+                    border: 1px solid var(--mmr-dev-border); 
                 }
 
                 /* Icon Animations */
-                .pulse-icon { 
-                    animation: pulseAnim 2s infinite; 
+                .machine-monthly-report-theme .pulse-icon { 
+                    animation: machineMonthlyPulseAnim 2s infinite; 
                     font-size: 0.8rem; 
                 }
 
-                @keyframes pulseAnim { 
+                @keyframes machineMonthlyPulseAnim { 
                     0% { 
                         opacity: 1; 
                         transform: scale(1); 
@@ -227,36 +268,36 @@ const MachineMonthlyReport = () => {
                     } 
                 }
 
-                .spin-icon { 
-                    animation: spinAnim 4s linear infinite; 
+                .machine-monthly-report-theme .spin-icon { 
+                    animation: machineMonthlySpinAnim 4s linear infinite; 
                     font-size: 0.8rem; 
                 }
 
-                @keyframes spinAnim { 
+                @keyframes machineMonthlySpinAnim { 
                     100% { 
                         transform: rotate(360deg); 
                     } 
                 }
 
                 /* Modal Unified Styles */
-                .modal-overlay-ui { 
+                .machine-monthly-report-theme .modal-overlay-ui { 
                     position: fixed; 
                     inset: 0; 
-                    background: rgba(2,6,23,0.78); 
+                    background: var(--mmr-overlay); 
                     display: flex; 
                     align-items: center; 
                     justify-content: center; 
                     z-index: 100000; 
                     backdrop-filter: blur(4px); 
-                    animation: fadeIn 0.15s ease; 
+                    animation: machineMonthlyFadeIn 0.15s ease; 
                 }
 
-                @keyframes fadeIn { 
+                @keyframes machineMonthlyFadeIn { 
                     from { opacity: 0; } 
                     to { opacity: 1; } 
                 }
 
-                @keyframes slideUp { 
+                @keyframes machineMonthlySlideUp { 
                     from { 
                         transform: translateY(24px); 
                         opacity: 0; 
@@ -268,35 +309,35 @@ const MachineMonthlyReport = () => {
                     } 
                 }
 
-                .modal-action-btn { 
+                .machine-monthly-report-theme .modal-action-btn { 
                     display: flex; 
                     align-items: center; 
                     gap: 14px; 
                     padding: 14px 16px; 
                     border-radius: 8px; 
-                    border: 1.5px solid #263750; 
-                    background: #111c2f; 
+                    border: 1.5px solid var(--mmr-border); 
+                    background: var(--mmr-input); 
                     cursor: pointer; 
                     text-align: left; 
                     width: 100%; 
                     transition: all 0.2s; 
                     margin-bottom: 10px; 
                     font-family: 'Inter', sans-serif; 
-                    color: #f8fafc;
+                    color: var(--mmr-text);
                 }
 
-                .modal-action-btn:hover { 
+                .machine-monthly-report-theme .modal-action-btn:hover { 
                     transform: translateY(-2px); 
-                    box-shadow: 0 6px 18px rgba(0,0,0,0.22); 
-                    border-color: #22d3ee; 
-                    background: #16243a;
+                    box-shadow: var(--mmr-action-shadow); 
+                    border-color: var(--mmr-primary); 
+                    background: var(--mmr-hover);
                 }
 
-                .modal-action-btn:last-child { 
+                .machine-monthly-report-theme .modal-action-btn:last-child { 
                     margin-bottom: 0; 
                 }
 
-                .modal-btn-icon { 
+                .machine-monthly-report-theme .modal-btn-icon { 
                     width: 42px; 
                     height: 42px; 
                     border-radius: 6px; 
@@ -329,7 +370,7 @@ const MachineMonthlyReport = () => {
                 }}>
                     <h1 style={{
                         fontWeight: 900,
-                        color: '#22d3ee',
+                        color: 'var(--mmr-primary)',
                         fontSize: 'clamp(1.2rem, 3vw, 1.8rem)',
                         margin: '0 0 4px 0'
                     }}>
@@ -423,14 +464,14 @@ const MachineMonthlyReport = () => {
                 <div className="modal-overlay-ui" onClick={closeModal}>
                     <div
                         style={{
-                            background: '#182338',
-                            border: '1px solid #263750',
+                            background: 'var(--mmr-card)',
+                            border: '1px solid var(--mmr-border)',
                             borderRadius: '12px',
                             padding: '2rem',
                             width: '100%',
                             maxWidth: '400px',
                             position: 'relative',
-                            animation: 'slideUp 0.2s ease'
+                            animation: 'machineMonthlySlideUp 0.2s ease'
                         }}
                         onClick={(e) => e.stopPropagation()}
                     >
@@ -440,13 +481,13 @@ const MachineMonthlyReport = () => {
                                 position: 'absolute',
                                 top: '14px',
                                 right: '16px',
-                                background: '#202d43',
-                                border: '1px solid #263750',
+                                background: 'var(--mmr-surface)',
+                                border: '1px solid var(--mmr-border)',
                                 borderRadius: '4px',
                                 width: '32px',
                                 height: '32px',
                                 cursor: 'pointer',
-                                color: '#94a3b8'
+                                color: 'var(--mmr-muted)'
                             }}
                             onClick={closeModal}
                         >
@@ -478,14 +519,14 @@ const MachineMonthlyReport = () => {
                                     fontWeight: 800,
                                     fontSize: '0.95rem',
                                     margin: 0,
-                                    color: '#f8fafc'
+                                    color: 'var(--mmr-text)'
                                 }}>
                                     {selectedCard.title}
                                 </p>
 
                                 <p style={{
                                     fontSize: '0.75rem',
-                                    color: '#94a3b8',
+                                    color: 'var(--mmr-muted)',
                                     margin: 0
                                 }}>
                                     Form: {selectedCard.formNo || "N/A"}
@@ -494,13 +535,13 @@ const MachineMonthlyReport = () => {
                         </div>
 
                         <div style={{
-                            borderTop: '1px solid #263750',
+                            borderTop: '1px solid var(--mmr-border)',
                             margin: '16px 0'
                         }}></div>
 
                         <p style={{
                             fontSize: '0.78rem',
-                            color: '#94a3b8',
+                            color: 'var(--mmr-muted)',
                             fontWeight: 600,
                             marginBottom: 14,
                             textTransform: 'uppercase',
@@ -517,8 +558,8 @@ const MachineMonthlyReport = () => {
                             <div
                                 className="modal-btn-icon"
                                 style={{
-                                    background: '#202d43',
-                                    color: '#22d3ee'
+                                    background: 'var(--mmr-surface)',
+                                    color: 'var(--mmr-primary)'
                                 }}
                             >
                                 <i className="bi bi-pencil-square"></i>
@@ -529,14 +570,14 @@ const MachineMonthlyReport = () => {
                                     fontWeight: 700,
                                     fontSize: '0.9rem',
                                     margin: 0,
-                                    color: '#f8fafc'
+                                    color: 'var(--mmr-text)'
                                 }}>
                                     Fill Data
                                 </p>
 
                                 <p style={{
                                     fontSize: '0.75rem',
-                                    color: '#94a3b8',
+                                    color: 'var(--mmr-muted)',
                                     margin: 0
                                 }}>
                                     Enter new data into the form
@@ -553,8 +594,8 @@ const MachineMonthlyReport = () => {
                             <div
                                 className="modal-btn-icon"
                                 style={{
-                                    background: '#202d43',
-                                    color: '#22d3ee'
+                                    background: 'var(--mmr-surface)',
+                                    color: 'var(--mmr-primary)'
                                 }}
                             >
                                 <i className="bi bi-eye"></i>
@@ -565,14 +606,14 @@ const MachineMonthlyReport = () => {
                                     fontWeight: 700,
                                     fontSize: '0.9rem',
                                     margin: 0,
-                                    color: '#f8fafc'
+                                    color: 'var(--mmr-text)'
                                 }}>
                                     View Data
                                 </p>
 
                                 <p style={{
                                     fontSize: '0.75rem',
-                                    color: '#94a3b8',
+                                    color: 'var(--mmr-muted)',
                                     margin: 0
                                 }}>
                                     View saved records from the database
@@ -589,8 +630,8 @@ const MachineMonthlyReport = () => {
                             <div
                                 className="modal-btn-icon"
                                 style={{
-                                    background: '#202d43',
-                                    color: '#22d3ee'
+                                    background: 'var(--mmr-surface)',
+                                    color: 'var(--mmr-primary)'
                                 }}
                             >
                                 <i className="bi bi-printer"></i>
@@ -601,14 +642,14 @@ const MachineMonthlyReport = () => {
                                     fontWeight: 700,
                                     fontSize: '0.9rem',
                                     margin: 0,
-                                    color: '#f8fafc'
+                                    color: 'var(--mmr-text)'
                                 }}>
                                     Print Data
                                 </p>
 
                                 <p style={{
                                     fontSize: '0.75rem',
-                                    color: '#94a3b8',
+                                    color: 'var(--mmr-muted)',
                                     margin: 0
                                 }}>
                                     Print saved records

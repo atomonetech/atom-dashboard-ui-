@@ -290,53 +290,53 @@ const ProductionView = () => {
         : `${rows.length} Records`;
 
     return (
-        <div className="vp-wrap">
+        <div className="vp-wrap productionview-theme">
             <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
             <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
             <style>{`
-    .vp-wrap { 
+    .productionview-theme.vp-wrap { 
         position: fixed; 
         inset: 0; 
-        background: #0f172a; 
+        background: light-dark(#f1f5f9, #0f172a); 
         z-index: 9999; 
         display: flex; 
         flex-direction: column; 
         font-family: 'Inter', sans-serif; 
         overflow: hidden; 
-        color: #f8fafc;
+        color: light-dark(#0f172a, #f8fafc);
     }
 
-    *, *::before, *::after { 
+    .productionview-theme, .productionview-theme *, .productionview-theme *::before, .productionview-theme *::after { 
         box-sizing: border-box; 
         margin: 0; 
         padding: 0; 
     }
 
-    .vp-nav { 
-        background: #0f172a; 
+    .productionview-theme .vp-nav { 
+        background: light-dark(#f1f5f9, #0f172a); 
         height: 64px; 
         display: flex; 
         align-items: center; 
         justify-content: space-between; 
         padding: 0 24px; 
-        box-shadow: 0 1px 0 #263750; 
+        box-shadow: 0 1px 0 light-dark(#cbd5e1, #263750); 
         flex-shrink: 0; 
     }
 
-    .vp-nav-left { 
+    .productionview-theme .vp-nav-left { 
         display: flex; 
         align-items: center; 
         gap: 12px; 
     }
 
-    .vp-back-btn { 
-        background: #182338; 
-        border: 1px solid #263750; 
+    .productionview-theme .vp-back-btn { 
+        background: light-dark(#ffffff, #182338); 
+        border: 1px solid light-dark(#cbd5e1, #263750); 
         border-radius: 8px; 
         padding: 0 16px; 
         font-size: 0.85rem; 
         font-weight: 700; 
-        color: #22d3ee; 
+        color: light-dark(#2563eb, #22d3ee); 
         cursor: pointer; 
         display: flex; 
         align-items: center; 
@@ -346,17 +346,17 @@ const ProductionView = () => {
         height: 38px; 
     }
 
-    .vp-back-btn:hover { 
-        background: #22314a; 
+    .productionview-theme .vp-back-btn:hover { 
+        background: light-dark(#dbeafe, #22314a); 
     }
 
-    .vp-form-badge { 
+    .productionview-theme .vp-form-badge { 
         display: flex; 
         align-items: center; 
         gap: 10px; 
     }
 
-    .vp-icon-box { 
+    .productionview-theme .vp-icon-box { 
         width: 38px; 
         height: 38px; 
         border-radius: 10px; 
@@ -366,32 +366,32 @@ const ProductionView = () => {
         font-size: 1.1rem; 
     }
 
-    .vp-form-name { 
+    .productionview-theme .vp-form-name { 
         font-weight: 800; 
         font-size: 1rem; 
-        color: #f8fafc; 
+        color: light-dark(#0f172a, #f8fafc); 
     }
 
-    .vp-form-no { 
+    .productionview-theme .vp-form-no { 
         font-size: 0.73rem; 
-        color: #94a3b8; 
+        color: light-dark(#475569, #94a3b8); 
         font-weight: 600; 
     }
 
-    .vp-nav-right { 
+    .productionview-theme .vp-nav-right { 
         display: flex; 
         align-items: center; 
         gap: 10px; 
     }
 
     .vp-wrap .text-secondary,
-    .vp-wrap .text-muted { 
-        color: #94a3b8 !important; 
+    .productionview-theme.vp-wrap .text-muted { 
+        color: light-dark(#475569, #94a3b8) !important; 
     }
 
-    .filter-box { 
-        background: #182338; 
-        border: 1px solid #263750; 
+    .productionview-theme .filter-box { 
+        background: light-dark(#ffffff, #182338); 
+        border: 1px solid light-dark(#cbd5e1, #263750); 
         border-radius: 8px; 
         display: flex; 
         align-items: center; 
@@ -399,34 +399,34 @@ const ProductionView = () => {
         gap: 6px; 
     }
 
-    .filter-select { 
+    .productionview-theme .filter-select { 
         background: transparent; 
         border: none; 
         font-size: 0.8rem; 
         font-weight: 700; 
-        color: #f8fafc; 
+        color: light-dark(#0f172a, #f8fafc); 
         outline: none; 
         cursor: pointer; 
     }
 
-    .filter-select option { 
-        background: #182338; 
-        color: #f8fafc; 
+    .productionview-theme .filter-select option { 
+        background: light-dark(#ffffff, #182338); 
+        color: light-dark(#0f172a, #f8fafc); 
     }
 
-    .filter-date-input { 
-        background: #111c2f; 
-        border: 1px solid #263750; 
+    .productionview-theme .filter-date-input { 
+        background: light-dark(#f8fafc, #111c2f); 
+        border: 1px solid light-dark(#cbd5e1, #263750); 
         border-radius: 6px; 
         padding: 2px 6px; 
         font-size: 0.75rem; 
         font-weight: 700; 
-        color: #22d3ee; 
+        color: light-dark(#2563eb, #22d3ee); 
         outline: none; 
     }
 
-    .export-btn { 
-        background: #0891b2; 
+    .productionview-theme .export-btn { 
+        background: light-dark(#0e7490, #0891b2); 
         color: #fff; 
         border: none; 
         border-radius: 8px; 
@@ -439,90 +439,90 @@ const ProductionView = () => {
         gap: 6px; 
     }
 
-    .export-btn:hover { 
-        background: #0e7490; 
+    .productionview-theme .export-btn:hover { 
+        background: light-dark(#155e75, #0e7490); 
     }
 
-    .rec-badge { 
-        background: #182338; 
-        border: 1px solid #263750; 
+    .productionview-theme .rec-badge { 
+        background: light-dark(#ffffff, #182338); 
+        border: 1px solid light-dark(#cbd5e1, #263750); 
         border-radius: 20px; 
         padding: 6px 14px; 
         font-size: 0.78rem; 
         font-weight: 700; 
-        color: #94a3b8; 
+        color: light-dark(#475569, #94a3b8); 
     }
 
-    .vp-content { 
+    .productionview-theme .vp-content { 
         flex: 1; 
         overflow: auto; 
         padding: 24px; 
     }
 
-    .excel-wrap { 
-        background: #182338; 
+    .productionview-theme .excel-wrap { 
+        background: light-dark(#ffffff, #182338); 
         border-radius: 14px; 
-        border: 1px solid #263750; 
+        border: 1px solid light-dark(#cbd5e1, #263750); 
         overflow: auto; 
         box-shadow: 0 4px 16px rgba(0,0,0,0.18); 
     }
 
-    .excel-table { 
+    .productionview-theme .excel-table { 
         border-collapse: collapse; 
         width: 100%; 
         min-width: max-content; 
         font-size: 0.8rem; 
     }
 
-    .excel-table thead { 
+    .productionview-theme .excel-table thead { 
         position: sticky; 
         top: 0; 
         z-index: 10; 
     }
 
-    .excel-table thead th { 
-        background: #202d43; 
+    .productionview-theme .excel-table thead th { 
+        background: light-dark(#e2e8f0, #202d43); 
         padding: 10px 14px; 
         text-align: center; 
         font-weight: 700; 
-        color: #e2e8f0; 
-        border-right: 1px solid #263750; 
-        border-bottom: 2px solid #334155; 
+        color: light-dark(#334155, #e2e8f0); 
+        border-right: 1px solid light-dark(#cbd5e1, #263750); 
+        border-bottom: 2px solid light-dark(#cbd5e1, #334155); 
         white-space: nowrap; 
         font-size: 0.75rem; 
         text-transform: uppercase; 
         letter-spacing: 0.04em; 
     }
 
-    .excel-table thead th.sr-col { 
-        background: #1b2940; 
-        color: #94a3b8; 
+    .productionview-theme .excel-table thead th.sr-col { 
+        background: light-dark(#e2e8f0, #1b2940); 
+        color: light-dark(#475569, #94a3b8); 
         width: 52px; 
         text-align: center; 
-        border-right: 2px solid #334155; 
+        border-right: 2px solid light-dark(#cbd5e1, #334155); 
     }
 
-    .excel-table tbody tr { 
+    .productionview-theme .excel-table tbody tr { 
         transition: background 0.12s; 
     }
 
-    .excel-table tbody tr:hover td { 
-        background: #22314a !important; 
+    .productionview-theme .excel-table tbody tr:hover td { 
+        background: light-dark(#dbeafe, #22314a) !important; 
     }
 
-    .excel-table tbody tr:nth-child(even) td { 
-        background: #182338; 
+    .productionview-theme .excel-table tbody tr:nth-child(even) td { 
+        background: light-dark(#ffffff, #182338); 
     }
 
-    .excel-table tbody tr:nth-child(odd) td { 
-        background: #162033; 
+    .productionview-theme .excel-table tbody tr:nth-child(odd) td { 
+        background: light-dark(#f8fafc, #162033); 
     }
 
-    .excel-table td { 
+    .productionview-theme .excel-table td { 
         padding: 9px 14px; 
-        border-right: 1px solid #263750; 
-        border-bottom: 1px solid #263750; 
-        color: #e2e8f0; 
+        border-right: 1px solid light-dark(#cbd5e1, #263750); 
+        border-bottom: 1px solid light-dark(#cbd5e1, #263750); 
+        color: light-dark(#334155, #e2e8f0); 
         white-space: nowrap; 
         max-width: 200px; 
         overflow: hidden; 
@@ -530,33 +530,33 @@ const ProductionView = () => {
         text-align: center; 
     }
 
-    .excel-table td.sr-td { 
+    .productionview-theme .excel-table td.sr-td { 
         text-align: center; 
-        color: #94a3b8; 
+        color: light-dark(#475569, #94a3b8); 
         font-weight: 700; 
         font-size: 0.72rem; 
-        background: #1b2940 !important; 
-        border-right: 2px solid #334155; 
+        background: light-dark(#e2e8f0, #1b2940) !important; 
+        border-right: 2px solid light-dark(#cbd5e1, #334155); 
     }
 
-    .null-val { 
+    .productionview-theme .null-val { 
         color: #64748b; 
         font-style: italic; 
     }
 
-    .master-row { 
+    .productionview-theme .master-row { 
         cursor: pointer; 
     }
 
-    .master-row:hover td { 
-        background: #22314a !important; 
+    .productionview-theme .master-row:hover td { 
+        background: light-dark(#dbeafe, #22314a) !important; 
     }
 
-    .view-detail-btn { 
+    .productionview-theme .view-detail-btn { 
         display: inline-flex; 
         align-items: center; 
         gap: 5px; 
-        background: #0891b2; 
+        background: light-dark(#0e7490, #0891b2); 
         color: #fff; 
         border: none; 
         border-radius: 6px; 
@@ -568,15 +568,15 @@ const ProductionView = () => {
         transition: background 0.15s; 
     }
 
-    .view-detail-btn:hover { 
-        background: #0e7490; 
+    .productionview-theme .view-detail-btn:hover { 
+        background: light-dark(#155e75, #0e7490); 
     }
     
-    .update-btn { 
+    .productionview-theme .update-btn { 
         display: inline-flex; 
         align-items: center; 
         gap: 5px; 
-        background: #f59e0b; 
+        background: light-dark(#a16207, #f59e0b); 
         color: #fff; 
         border: none; 
         border-radius: 6px; 
@@ -588,17 +588,17 @@ const ProductionView = () => {
         transition: background 0.15s; 
     }
 
-    .update-btn:hover { 
-        background: #d97706; 
+    .productionview-theme .update-btn:hover { 
+        background: light-dark(#854d0e, #d97706); 
     }
 
-    .updated-badge { 
+    .productionview-theme .updated-badge { 
         display: inline-flex; 
         align-items: center; 
         gap: 5px; 
-        background: #0f2f25; 
-        color: #4ade80; 
-        border: 1.5px solid #166534; 
+        background: light-dark(#dcfce7, #0f2f25); 
+        color: light-dark(#166534, #4ade80); 
+        border: 1.5px solid light-dark(#86efac, #166534); 
         border-radius: 6px; 
         padding: 4px 10px; 
         font-size: 0.73rem; 
@@ -607,34 +607,34 @@ const ProductionView = () => {
         cursor: default; 
     }
 
-    .row-updated td { 
-        background: #102b27 !important; 
+    .productionview-theme .row-updated td { 
+        background: light-dark(#ecfdf5, #102b27) !important; 
     }
 
-    .row-updated:hover td { 
-        background: #153b34 !important; 
+    .productionview-theme .row-updated:hover td { 
+        background: light-dark(#dcfce7, #153b34) !important; 
     }
 
-    .detail-overlay { 
+    .productionview-theme .detail-overlay { 
         position: fixed; 
         inset: 0; 
-        background: rgba(2,6,23,0.78); 
+        background: light-dark(rgba(15,23,42,0.55), rgba(2,6,23,0.78)); 
         z-index: 99999; 
         display: flex; 
         align-items: center; 
         justify-content: center; 
         padding: 24px; 
-        animation: fadeIn 0.15s ease; 
+        animation: ProductionViewfadeIn 0.15s ease; 
     }
 
-    @keyframes fadeIn { 
+    @keyframes ProductionViewfadeIn { 
         from { opacity: 0; } 
         to { opacity: 1; } 
     }
 
-    .detail-modal { 
-        background: #182338; 
-        border: 1px solid #263750; 
+    .productionview-theme .detail-modal { 
+        background: light-dark(#ffffff, #182338); 
+        border: 1px solid light-dark(#cbd5e1, #263750); 
         border-radius: 18px; 
         width: 100%; 
         max-width: 1100px; 
@@ -642,11 +642,11 @@ const ProductionView = () => {
         display: flex; 
         flex-direction: column; 
         box-shadow: 0 24px 60px rgba(0,0,0,0.35); 
-        animation: slideUp 0.18s ease; 
+        animation: ProductionViewslideUp 0.18s ease; 
         overflow: hidden; 
     }
 
-    @keyframes slideUp { 
+    @keyframes ProductionViewslideUp { 
         from { 
             transform: translateY(30px); 
             opacity: 0; 
@@ -657,30 +657,30 @@ const ProductionView = () => {
         } 
     }
 
-    .detail-header { 
+    .productionview-theme .detail-header { 
         padding: 18px 24px; 
-        border-bottom: 1px solid #263750; 
+        border-bottom: 1px solid light-dark(#cbd5e1, #263750); 
         display: flex; 
         justify-content: space-between; 
         align-items: flex-start; 
         flex-shrink: 0; 
     }
 
-    .detail-header-title { 
+    .productionview-theme .detail-header-title { 
         font-weight: 800; 
         font-size: 1rem; 
-        color: #f8fafc; 
+        color: light-dark(#0f172a, #f8fafc); 
     }
 
-    .detail-header-sub { 
+    .productionview-theme .detail-header-sub { 
         font-size: 0.78rem; 
-        color: #94a3b8; 
+        color: light-dark(#475569, #94a3b8); 
         margin-top: 3px; 
     }
 
-    .detail-close-btn { 
-        background: #202d43; 
-        border: 1px solid #263750; 
+    .productionview-theme .detail-close-btn { 
+        background: light-dark(#e2e8f0, #202d43); 
+        border: 1px solid light-dark(#cbd5e1, #263750); 
         border-radius: 8px; 
         width: 36px; 
         height: 36px; 
@@ -688,97 +688,97 @@ const ProductionView = () => {
         display: flex; 
         align-items: center; 
         justify-content: center; 
-        color: #94a3b8; 
+        color: light-dark(#475569, #94a3b8); 
         font-size: 1rem; 
         transition: background 0.2s; 
         flex-shrink: 0; 
     }
 
-    .detail-close-btn:hover { 
-        background: #3b161c; 
-        color: #f87171; 
+    .productionview-theme .detail-close-btn:hover { 
+        background: light-dark(#fef2f2, #3b161c); 
+        color: light-dark(#b91c1c, #f87171); 
     }
 
-    .master-info-strip { 
+    .productionview-theme .master-info-strip { 
         padding: 12px 24px; 
-        background: #111c2f; 
-        border-bottom: 1px solid #263750; 
+        background: light-dark(#f8fafc, #111c2f); 
+        border-bottom: 1px solid light-dark(#cbd5e1, #263750); 
         display: flex; 
         flex-wrap: wrap; 
         gap: 18px; 
         flex-shrink: 0; 
     }
 
-    .minfo-item { 
+    .productionview-theme .minfo-item { 
         display: flex; 
         flex-direction: column; 
         gap: 1px; 
     }
 
-    .minfo-label { 
+    .productionview-theme .minfo-label { 
         font-size: 0.65rem; 
         font-weight: 700; 
-        color: #94a3b8; 
+        color: light-dark(#475569, #94a3b8); 
         text-transform: uppercase; 
         letter-spacing: 0.06em; 
     }
 
-    .minfo-value { 
+    .productionview-theme .minfo-value { 
         font-size: 0.82rem; 
         font-weight: 700; 
-        color: #f8fafc; 
+        color: light-dark(#0f172a, #f8fafc); 
     }
 
-    .detail-body { 
+    .productionview-theme .detail-body { 
         flex: 1; 
         overflow: auto; 
         padding: 20px 24px; 
     }
 
-    .loading-box { 
+    .productionview-theme .loading-box { 
         display: flex; 
         flex-direction: column; 
         align-items: center; 
         justify-content: center; 
         height: 300px; 
         gap: 14px; 
-        color: #94a3b8; 
+        color: light-dark(#475569, #94a3b8); 
         font-weight: 600; 
     }
 
-    .error-box { 
-        background: #3b161c; 
-        border: 1px solid #7f1d1d; 
+    .productionview-theme .error-box { 
+        background: light-dark(#fef2f2, #3b161c); 
+        border: 1px solid light-dark(#fecaca, #7f1d1d); 
         border-radius: 12px; 
         padding: 20px 24px; 
-        color: #f87171; 
+        color: light-dark(#b91c1c, #f87171); 
         font-weight: 600; 
         display: flex; 
         align-items: center; 
         gap: 10px; 
     }
 
-    .empty-box { 
+    .productionview-theme .empty-box { 
         display: flex; 
         flex-direction: column; 
         align-items: center; 
         justify-content: center; 
         padding: 80px; 
-        color: #94a3b8; 
+        color: light-dark(#475569, #94a3b8); 
         gap: 10px; 
     }
 
-    .empty-box i { 
+    .productionview-theme .empty-box i { 
         font-size: 2.5rem; 
     }
 
-    .empty-box p { 
+    .productionview-theme .empty-box p { 
         font-weight: 600; 
         font-size: 0.9rem; 
     }
 
     .detail-modal .excel-table th, 
-    .detail-modal .excel-table td {
+    .productionview-theme .detail-modal .excel-table td {
         white-space: normal !important;
         max-width: none !important;
         overflow: visible !important;
@@ -788,10 +788,15 @@ const ProductionView = () => {
     }
     
     .detail-modal .excel-table th.sr-col, 
-    .detail-modal .excel-table td.sr-td {
+    .productionview-theme .detail-modal .excel-table td.sr-td {
         text-align: center !important;
         width: 60px !important;
     }
+
+    html[data-theme="light"] .productionview-theme { color-scheme: light; }
+    html[data-theme="dark"] .productionview-theme { color-scheme: dark; }
+    .productionview-theme .text-muted, .productionview-theme .text-secondary { color: var(--app-text-muted, light-dark(#475569, #94a3b8)) !important; }
+    .productionview-theme { --bs-body-color: var(--app-text); --bs-body-bg: var(--app-bg); --bs-border-color: var(--app-border); }
 `}</style>
 
             <nav className="vp-nav">
@@ -799,9 +804,9 @@ const ProductionView = () => {
                     <button className="vp-back-btn" onClick={handleCustomBack}>
                         <i className="bi bi-arrow-left"></i> Back
                     </button>
-                    <div style={{ width: '1px', height: '32px', background: '#263750' }}></div>
+                    <div style={{ width: '1px', height: '32px', background: 'light-dark(#cbd5e1, #263750)' }}></div>
                     <div className="vp-form-badge">
-                        <div className="vp-icon-box" style={{ background: '#10293a', color: config.color }}>
+                        <div className="vp-icon-box" style={{ background: 'light-dark(#eff6ff, #10293a)', color: config.color }}>
                             <i className={config.icon}></i>
                         </div>
                         <div>
@@ -950,7 +955,7 @@ const ProductionView = () => {
                             <div className="detail-header">
                                 <div>
                                     <div className="detail-header-title">
-                                        <i className="bi bi-clipboard-data me-2" style={{ color: '#06b6d4' }}></i>
+                                        <i className="bi bi-clipboard-data me-2" style={{ color: 'light-dark(#0e7490, #06b6d4)' }}></i>
                                         {config.label} - Detail View
                                     </div>
                                     <div className="detail-header-sub">

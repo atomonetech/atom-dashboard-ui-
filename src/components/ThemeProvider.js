@@ -1,36 +1,77 @@
+import {
+  createContext,
+  useContext,
+  useState,
+  useLayoutEffect,
+  useEffect,
+} from "react";
 
-
-import { createContext, useState, useContext, useEffect } from 'react';
-
-const ThemeContext = createContext();
+const ThemeContext = createContext(null);
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState('light');
-  const [mounted, setMounted] = useState(false);
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem("atomone-theme") === "dark"
+      ? "dark"
+      : "light";
+  });
+
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+
+    root.setAttribute("data-theme", theme);
+
+    root.classList.toggle("dark", theme === "dark");
+
+    root.style.colorScheme = theme;
+
+    localStorage.setItem("atomone-theme", theme);
+  }, [theme]);
 
   useEffect(() => {
-    setMounted(true);
-    const savedTheme = localStorage.getItem('theme') || 'light';
-    setTheme(savedTheme);
-    document.documentElement.classList.toggle('dark', savedTheme === 'dark');
+    const handleStorage = (event) => {
+      if (event.key === "atomone-theme") {
+        setTheme(event.newValue === "dark" ? "dark" : "light");
+      }
+    };
+
+    window.addEventListener("storage", handleStorage);
+
+    return () => {
+      window.removeEventListener("storage", handleStorage);
+    };
   }, []);
 
   const toggleTheme = () => {
-    const newTheme = theme === 'light' ? 'dark' : 'light';
-    setTheme(newTheme);
-    localStorage.setItem('theme', newTheme);
-    document.documentElement.classList.toggle('dark', newTheme === 'dark');
+    setTheme((prev) =>
+      prev === "light" ? "dark" : "light"
+    );
   };
 
-  if (!mounted) return children;
-
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+    <ThemeContext.Provider
+      value={{
+        theme,
+        setTheme,
+        toggleTheme,
+        isLight: theme === "light",
+        isDark: theme === "dark",
+      }}
+    >
       {children}
     </ThemeContext.Provider>
   );
 }
 
 export function useTheme() {
-  return useContext(ThemeContext);
+  const context = useContext(ThemeContext);
+
+  if (!context) {
+    throw new Error(
+      "useTheme must be used inside ThemeProvider"
+    );
+  }
+
+  return context;
 }
+
+export default ThemeProvider;

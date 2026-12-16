@@ -11,25 +11,25 @@ import Sidebar from './Sidebar';
 // Palette: deep navy-void bg, electric cyan primary, ice-white text
 // No violet, no rose, no pink — clean, industrial-tech feel
 const T = {
-  void:    '#060a12',      // page background — deep navy void
-  panel:   '#0b1120',      // card backgrounds
-  surface: '#0f1628',      // secondary surfaces
-  rim:     '#1a2540',      // default borders
-  rimHot:  '#1e3a5f',      // hover/active borders
-  cyan:    '#06b6d4',      // primary accent — electric cyan
-  cyanDim: '#0e7490',      // accent dimmed
+  void:    'light-dark(#f1f5f9, #060a12)',      // page background — deep navy void
+  panel:   'light-dark(#ffffff, #0b1120)',      // card backgrounds
+  surface: 'light-dark(#f8fafc, #0f1628)',      // secondary surfaces
+  rim:     'light-dark(#cbd5e1, #1a2540)',      // default borders
+  rimHot:  'light-dark(#94a3b8, #1e3a5f)',      // hover/active borders
+  cyan:    'light-dark(#0e7490, #06b6d4)',      // primary accent — electric cyan
+  cyanDim: 'light-dark(#155e75, #0e7490)',      // accent dimmed
   cyanGlow:'rgba(6,182,212,0.18)',
-  blue:    '#3b82f6',      // secondary accent — electric blue
-  emerald: '#10b981',      // success / operational green
-  amber:   '#f59e0b',      // warning / medium priority
-  crimson: '#ef4444',      // high priority
+  blue:    'light-dark(#1d4ed8, #3b82f6)',      // secondary accent — electric blue
+  emerald: 'light-dark(#15803d, #10b981)',      // success / operational green
+  amber:   'light-dark(#a16207, #f59e0b)',      // warning / medium priority
+  crimson: 'light-dark(#b91c1c, #ef4444)',      // high priority
   // TEXT — clear 3-level hierarchy
-  hi:      '#e8f4f8',      // primary text — near white with cool tint
-  mid:     '#7aa3be',      // secondary text — blue-grey
-  lo:      '#354f6b',      // muted / disabled text
+  hi:      'light-dark(#0f172a, #e8f4f8)',      // primary text — near white with cool tint
+  mid:     'light-dark(#334155, #7aa3be)',      // secondary text — blue-grey
+  lo:      'light-dark(#64748b, #94a3b8)',      // muted / disabled text
   // SURFACES
-  ghost:   '#0d1829',      // input backgrounds
-  hover:   '#111f35',      // hover state surface
+  ghost:   'light-dark(#f8fafc, #0d1829)',      // input backgrounds
+  hover:   'light-dark(#e2e8f0, #111f35)',      // hover state surface
 };
 
 // ─── ANIMATED MESH CANVAS ─────────────────────────────────────────────────────
@@ -346,13 +346,13 @@ export default function Support({ onLogout }) {
                     display:'flex', alignItems:'center', gap:18,
                     transition:'background 0.18s', cursor: href?'pointer':'default',
                   }}
-                  onMouseEnter={e=>{ e.currentTarget.style.background='rgba(255,255,255,0.018)'; }}
+                  onMouseEnter={e=>{ e.currentTarget.style.background='light-dark(rgba(15,23,42,0.04), rgba(255,255,255,0.018))'; }}
                   onMouseLeave={e=>{ e.currentTarget.style.background='transparent'; }}
                   onClick={()=>href&&window.open(href)}
                 >
                   <div style={{
                     width:42, height:42, borderRadius:11, flexShrink:0,
-                    background:`${accent}16`, border:`1px solid ${accent}28`,
+                    background:`color-mix(in srgb, ${accent} 9%, transparent)`, border:`1px solid color-mix(in srgb, ${accent} 16%, transparent)`,
                     display:'flex', alignItems:'center', justifyContent:'center',
                   }}>
                     <Icon size={17} color={accent}/>

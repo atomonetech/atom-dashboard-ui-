@@ -47,54 +47,99 @@ const MachineWeeklyReports = () => {
     };
 
     return (
-        <div className="maintenance-page-wrapper">
+        <div className="maintenance-page-wrapper machine-weekly-reports">
             <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
             <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
 
             <style>{`
-                .maintenance-page-wrapper {
+                /* Local palette: preserve original dark colors; inherit global light theme. */
+                .machine-weekly-reports {
+                    --mwr-bg: #0f172a;
+                    --mwr-text: #f8fafc;
+                    --mwr-muted: #94a3b8;
+                    --mwr-border: #263750;
+                    --mwr-primary: #22d3ee;
+                    --mwr-primary-hover: #67e8f9;
+                    --mwr-card: #182338;
+                    --mwr-icon-bg: #10293a;
+                    --mwr-pill: #202d43;
+                    --mwr-arrow-hover: #0891b2;
+                    --mwr-success-bg: #0f2f25;
+                    --mwr-success: #4ade80;
+                    --mwr-success-border: #166534;
+                    --mwr-dev-border: #3b4b63;
+                    --mwr-input: #111c2f;
+                    --mwr-hover: #16243a;
+                    --mwr-shadow: rgba(0,0,0,0.18);
+                    --mwr-hover-shadow: rgba(34,211,238,0.10);
+                    --mwr-overlay: rgba(2,6,23,.78);
+                }
+
+                html[data-theme="light"] .machine-weekly-reports {
+                    --mwr-bg: var(--app-bg, #f1f5f9);
+                    --mwr-text: var(--app-text, #0f172a);
+                    --mwr-muted: var(--app-text-muted, #64748b);
+                    --mwr-border: var(--app-border, #cbd5e1);
+                    --mwr-primary: var(--app-primary, #2563eb);
+                    --mwr-primary-hover: #1d4ed8;
+                    --mwr-card: var(--app-card, #ffffff);
+                    --mwr-icon-bg: var(--app-info-soft, #eff6ff);
+                    --mwr-pill: var(--app-hover, #e2e8f0);
+                    --mwr-arrow-hover: #2563eb;
+                    --mwr-success-bg: var(--app-success-soft, #ecfdf5);
+                    --mwr-success: var(--app-success, #15803d);
+                    --mwr-success-border: #86efac;
+                    --mwr-dev-border: var(--app-border, #cbd5e1);
+                    --mwr-input: var(--app-input, #f8fafc);
+                    --mwr-hover: var(--app-hover, #e2e8f0);
+                    --mwr-shadow: rgba(15,23,42,0.08);
+                    --mwr-hover-shadow: rgba(37,99,235,0.12);
+                    --mwr-overlay: var(--app-modal-overlay, rgba(15,23,42,.55));
+                }
+
+                .machine-weekly-reports {
                     min-height: 100vh;
-                    background: #0f172a;
+                    background: var(--mwr-bg);
                     font-family: 'Plus Jakarta Sans', sans-serif;
-                    color: #f8fafc;
+                    color: var(--mwr-text);
                 }
 
-                .maintenance-page-wrapper .text-muted {
-                    color: #94a3b8 !important;
+                .machine-weekly-reports .text-muted {
+                    color: var(--mwr-muted) !important;
                 }
 
-                .hub-simple-navbar {
+                .machine-weekly-reports .hub-simple-navbar {
                     position: sticky;
                     top: 0;
                     min-height: 100px;
-                    background: #0f172a;
+                    background: var(--mwr-bg);
                     display: flex;
                     align-items: center;
                     justify-content: space-between;
                     padding: 0 2rem;
-                    box-shadow: 0 1px 0 #263750;
+                    box-shadow: 0 1px 0 var(--mwr-border);
                     z-index: 1000;
                 }
 
-                .nav-left-group {
+                .machine-weekly-reports .nav-left-group {
                     display: flex;
                     align-items: center;
                     gap: 12px;
                     z-index: 2;
                 }
 
-                .nav-back-btn {
+                .machine-weekly-reports .nav-back-btn {
                     background: transparent;
                     border: none;
-                    color: #22d3ee;
+                    color: var(--mwr-primary);
                     font-size: 1.4rem;
                     cursor: pointer;
                     padding: 0;
                 }
 
-                .nav-text-brand {
+                .machine-weekly-reports .nav-text-brand {
                     font-weight: 800;
-                    color: #22d3ee;
+                    color: var(--mwr-primary);
                     font-size: 1.25rem;
                     display: flex;
                     align-items: center;
@@ -102,24 +147,24 @@ const MachineWeeklyReports = () => {
                     cursor: pointer;
                 }
 
-                .nav-text-brand:hover,
-                .nav-back-btn:hover {
-                    color: #67e8f9;
+                .machine-weekly-reports .nav-text-brand:hover,
+                .machine-weekly-reports .nav-back-btn:hover {
+                    color: var(--mwr-primary-hover);
                 }
 
-                .main-content-area {
+                .machine-weekly-reports .main-content-area {
                     padding: 50px 24px 80px;
                     max-width: 1700px;
                     margin: 0 auto;
                 }
 
-                .page-header h1 {
-                    color: #22d3ee;
+                .machine-weekly-reports .page-header h1 {
+                    color: var(--mwr-primary);
                 }
 
-                .premium-card {
-                    background: #182338;
-                    border: 1px solid #263750;
+                .machine-weekly-reports .premium-card {
+                    background: var(--mwr-card);
+                    border: 1px solid var(--mwr-border);
                     border-radius: 24px;
                     padding: 32px 26px;
                     cursor: pointer;
@@ -128,16 +173,16 @@ const MachineWeeklyReports = () => {
                     display: flex;
                     flex-direction: column;
                     transition: 0.3s;
-                    box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+                    box-shadow: 0 4px 10px var(--mwr-shadow);
                 }
 
-                .premium-card:hover {
+                .machine-weekly-reports .premium-card:hover {
                     transform: translateY(-8px);
-                    border-color: #22d3ee;
-                    box-shadow: 0 18px 36px rgba(34,211,238,0.10);
+                    border-color: var(--mwr-primary);
+                    box-shadow: 0 18px 36px var(--mwr-hover-shadow);
                 }
 
-                .card-accent {
+                .machine-weekly-reports .card-accent {
                     position: absolute;
                     top: 0;
                     left: 26px;
@@ -147,13 +192,13 @@ const MachineWeeklyReports = () => {
                     transition: 0.3s;
                 }
 
-                .premium-card:hover .card-accent {
+                .machine-weekly-reports .premium-card:hover .card-accent {
                     left: 0;
                     right: 0;
                     border-radius: 24px 24px 0 0;
                 }
 
-                .icon-circle {
+                .machine-weekly-reports .icon-circle {
                     width: 60px;
                     height: 60px;
                     border-radius: 18px;
@@ -162,57 +207,57 @@ const MachineWeeklyReports = () => {
                     justify-content: center;
                     font-size: 1.7rem;
                     margin-bottom: 26px;
-                    background: #10293a !important;
+                    background: var(--mwr-icon-bg) !important;
                 }
 
-                .machine-title {
+                .machine-weekly-reports .machine-title {
                     font-weight: 800;
-                    color: #f8fafc;
+                    color: var(--mwr-text);
                     font-size: 1.35rem;
                     margin-bottom: 24px;
                     padding-right: 110px;
                 }
 
-                .status-pill {
+                .machine-weekly-reports .status-pill {
                     display: flex;
                     align-items: center;
                     gap: 10px;
-                    background: #202d43;
-                    border: 1px solid #263750;
+                    background: var(--mwr-pill);
+                    border: 1px solid var(--mwr-border);
                     padding: 9px 14px;
                     border-radius: 10px;
                     font-size: 0.82rem;
-                    color: #94a3b8;
+                    color: var(--mwr-muted);
                     font-weight: 700;
                     width: fit-content;
                     margin-bottom: 10px;
                 }
 
-                .status-pill b {
-                    color: #f8fafc;
+                .machine-weekly-reports .status-pill b {
+                    color: var(--mwr-text);
                 }
 
-                .arrow-circle {
+                .machine-weekly-reports .arrow-circle {
                     margin-top: auto;
                     width: 42px;
                     height: 42px;
                     border-radius: 50%;
-                    background: #202d43;
+                    background: var(--mwr-pill);
                     display: flex;
                     align-items: center;
                     justify-content: center;
                     align-self: flex-end;
-                    color: #22d3ee;
+                    color: var(--mwr-primary);
                     transition: 0.3s;
                 }
 
-                .premium-card:hover .arrow-circle {
-                    background: #0891b2;
+                .machine-weekly-reports .premium-card:hover .arrow-circle {
+                    background: var(--mwr-arrow-hover);
                     color: #fff;
                     transform: scale(1.08);
                 }
 
-                .status-badge {
+                .machine-weekly-reports .status-badge {
                     position: absolute;
                     top: 20px;
                     right: 20px;
@@ -227,39 +272,39 @@ const MachineWeeklyReports = () => {
                     gap: 6px;
                 }
 
-                .status-live {
-                    background: #0f2f25;
-                    color: #4ade80;
-                    border: 1px solid #166534;
+                .machine-weekly-reports .status-live {
+                    background: var(--mwr-success-bg);
+                    color: var(--mwr-success);
+                    border: 1px solid var(--mwr-success-border);
                 }
 
-                .status-dev {
-                    background: #202d43;
-                    color: #94a3b8;
-                    border: 1px solid #3b4b63;
+                .machine-weekly-reports .status-dev {
+                    background: var(--mwr-pill);
+                    color: var(--mwr-muted);
+                    border: 1px solid var(--mwr-dev-border);
                 }
 
-                .pulse-icon {
-                    animation: pulseAnim 2s infinite;
+                .machine-weekly-reports .pulse-icon {
+                    animation: machineWeeklyPulseAnim 2s infinite;
                 }
 
-                @keyframes pulseAnim {
+                @keyframes machineWeeklyPulseAnim {
                     0%,100% { opacity: 1; transform: scale(1); }
                     50% { opacity: .5; transform: scale(.8); }
                 }
 
-                .spin-icon {
-                    animation: spinAnim 4s linear infinite;
+                .machine-weekly-reports .spin-icon {
+                    animation: machineWeeklySpinAnim 4s linear infinite;
                 }
 
-                @keyframes spinAnim {
+                @keyframes machineWeeklySpinAnim {
                     100% { transform: rotate(360deg); }
                 }
 
-                .modal-overlay-ui {
+                .machine-weekly-reports .modal-overlay-ui {
                     position: fixed;
                     inset: 0;
-                    background: rgba(2,6,23,.78);
+                    background: var(--mwr-overlay);
                     display: flex;
                     align-items: center;
                     justify-content: center;
@@ -267,9 +312,9 @@ const MachineWeeklyReports = () => {
                     backdrop-filter: blur(4px);
                 }
 
-                .modal-box {
-                    background: #182338;
-                    border: 1px solid #263750;
+                .machine-weekly-reports .modal-box {
+                    background: var(--mwr-card);
+                    border: 1px solid var(--mwr-border);
                     border-radius: 12px;
                     padding: 2rem;
                     width: 100%;
@@ -277,28 +322,28 @@ const MachineWeeklyReports = () => {
                     position: relative;
                 }
 
-                .modal-close-btn {
+                .machine-weekly-reports .modal-close-btn {
                     position: absolute;
                     top: 14px;
                     right: 16px;
                     width: 32px;
                     height: 32px;
-                    background: #202d43;
-                    color: #94a3b8;
-                    border: 1px solid #263750;
+                    background: var(--mwr-pill);
+                    color: var(--mwr-muted);
+                    border: 1px solid var(--mwr-border);
                     border-radius: 4px;
                     cursor: pointer;
                 }
 
-                .modal-action-btn {
+                .machine-weekly-reports .modal-action-btn {
                     display: flex;
                     align-items: center;
                     gap: 14px;
                     padding: 14px 16px;
                     border-radius: 8px;
-                    border: 1px solid #263750;
-                    background: #111c2f;
-                    color: #f8fafc;
+                    border: 1px solid var(--mwr-border);
+                    background: var(--mwr-input);
+                    color: var(--mwr-text);
                     cursor: pointer;
                     text-align: left;
                     width: 100%;
@@ -306,13 +351,13 @@ const MachineWeeklyReports = () => {
                     margin-bottom: 10px;
                 }
 
-                .modal-action-btn:hover {
+                .machine-weekly-reports .modal-action-btn:hover {
                     transform: translateY(-2px);
-                    border-color: #22d3ee;
-                    background: #16243a;
+                    border-color: var(--mwr-primary);
+                    background: var(--mwr-hover);
                 }
 
-                .modal-btn-icon {
+                .machine-weekly-reports .modal-btn-icon {
                     width: 42px;
                     height: 42px;
                     border-radius: 6px;
@@ -321,13 +366,13 @@ const MachineWeeklyReports = () => {
                     justify-content: center;
                     font-size: 1.2rem;
                     flex-shrink: 0;
-                    background: #202d43;
-                    color: #22d3ee;
+                    background: var(--mwr-pill);
+                    color: var(--mwr-primary);
                 }
 
                 @media (max-width: 768px) {
-                    .main-content-area { padding: 30px 16px 60px; }
-                    .machine-title { padding-right: 80px; }
+                    .machine-weekly-reports .main-content-area { padding: 30px 16px 60px; }
+                    .machine-weekly-reports .machine-title { padding-right: 80px; }
                 }
             `}</style>
 
@@ -411,7 +456,7 @@ const MachineWeeklyReports = () => {
                         <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 16 }}>
                             <div style={{
                                 width: 46, height: 46, borderRadius: 8,
-                                background: '#10293a', color: selectedCard.color,
+                                background: 'var(--mwr-icon-bg)', color: selectedCard.color,
                                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                                 fontSize: '1.4rem'
                             }}>
@@ -419,25 +464,25 @@ const MachineWeeklyReports = () => {
                             </div>
 
                             <div>
-                                <p style={{ fontWeight: 800, fontSize: '0.95rem', margin: 0, color: '#f8fafc' }}>
+                                <p style={{ fontWeight: 800, fontSize: '0.95rem', margin: 0, color: 'var(--mwr-text)' }}>
                                     {selectedCard.title}
                                 </p>
-                                <p style={{ fontSize: '0.75rem', color: '#94a3b8', margin: 0 }}>
+                                <p style={{ fontSize: '0.75rem', color: 'var(--mwr-muted)', margin: 0 }}>
                                     Form: {selectedCard.formNo || "N/A"}
                                 </p>
                             </div>
                         </div>
 
-                        <div style={{ borderTop: '1px solid #263750', margin: '16px 0' }} />
+                        <div style={{ borderTop: '1px solid var(--mwr-border)', margin: '16px 0' }} />
 
                         <p style={{
-                            fontSize: '0.78rem', color: '#94a3b8', fontWeight: 600,
+                            fontSize: '0.78rem', color: 'var(--mwr-muted)', fontWeight: 600,
                             marginBottom: 14, textTransform: 'uppercase',
                             letterSpacing: '0.06em'
                         }}>
                             What would you like to do?
                         </p>
-
+         
                         {[
                             ['fill', 'bi-pencil-square', 'Fill Data', 'Enter new data into the form'],
                             ['view', 'bi-eye', 'View Data', 'View saved records from the database'],
@@ -449,10 +494,10 @@ const MachineWeeklyReports = () => {
                                 </div>
 
                                 <div>
-                                    <p style={{ fontWeight: 700, fontSize: '0.9rem', margin: 0, color: '#f8fafc' }}>
+                                    <p style={{ fontWeight: 700, fontSize: '0.9rem', margin: 0, color: 'var(--mwr-text)' }}>
                                         {title}
                                     </p>
-                                    <p style={{ fontSize: '0.75rem', color: '#94a3b8', margin: 0 }}>
+                                    <p style={{ fontSize: '0.75rem', color: 'var(--mwr-muted)', margin: 0 }}>
                                         {desc}
                                     </p>
                                 </div>

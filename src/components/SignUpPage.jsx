@@ -3,10 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { Factory, Zap, Mail, Lock, User, Phone, Building, Eye, EyeOff } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Button } from './ui/button';
-
+import { useTheme } from "./ThemeProvider";
 const THEME_VARS = `
   /* LIGHT — premium white + blue only (per instructor's spec) */
-  [data-theme="light"] {
+  .signup-page[data-theme="light"] {
     --bg: #ffffff;
     --bg-soft: #f8fafc;
     --bg-soft-2: #eef4ff;
@@ -39,7 +39,7 @@ const THEME_VARS = `
   }
 
   /* DARK — original AtomOne palette, unchanged: navy bg, cyan + gold + green */
-  [data-theme="dark"] {
+  .signup-page[data-theme="dark"] {
     --bg: #0f172a;
     --bg-soft: #1e293b;
     --bg-soft-2: #172554;
@@ -78,10 +78,7 @@ export default function SignUpPage({ onLogin }) {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   
   // Initialize theme from localStorage to match landing page exactly
-  const [theme] = useState(() => {
-    if (typeof window === "undefined") return "light";
-    return window.localStorage.getItem("atomone-theme") || "light";
-  });
+  const { theme } = useTheme();
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -108,7 +105,7 @@ export default function SignUpPage({ onLogin }) {
   };
 
   return (
-    <div data-theme={theme} className="min-h-screen bg-[var(--bg)] relative overflow-hidden flex flex-col lg:flex-row transition-colors duration-300">
+    <div data-theme={theme} className="signup-page min-h-screen bg-[var(--bg)] relative overflow-hidden flex flex-col lg:flex-row transition-colors duration-300">
       <style>{THEME_VARS}</style>
 
       {/* Animated Background Bubbles */}

@@ -5,6 +5,7 @@ import Sidebar from "./Sidebar";
 import { Card } from "./ui/card";
 import { Button } from "./ui/button";
 import { useNavigate } from "react-router-dom";
+import { useTheme } from "./ThemeProvider";
 
 const API_BASE = process.env.REACT_APP_API_URL || "http://localhost:8000";
 
@@ -13,7 +14,7 @@ const API_BASE = process.env.REACT_APP_API_URL || "http://localhost:8000";
 // =================================================================================
 const THEME_VARS = `
   /* LIGHT — Perfected Contrast & Hierarchy */
-  [data-theme="light"] {
+.notifications-page[data-theme="light"] { 
     --bg-main: #f3f4f6; /* Deepened canvas slightly so white cards pop more */
     --card-bg: #ffffff;
     --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); /* Added elevation */
@@ -53,7 +54,7 @@ const THEME_VARS = `
   }
 
   /* DARK — Original AtomOne Palette (100% Untouched) */
-  [data-theme="dark"] {
+  .notifications-page[data-theme="dark"] {
     --bg-main: #0f172a;
     --card-bg: #111827;
     --card-shadow: none;
@@ -276,10 +277,8 @@ export default function Notifications() {
   const [machineNotifications, setMachineNotifications] = useState([]);
   const [nowTick, setNowTick] = useState(Date.now());
   // Sync theme with global layout
-  const [theme, setTheme] = useState(() => {
-    if (typeof window === "undefined") return "light";
-    return window.localStorage.getItem("atomone-theme") || "light";
-  });
+  // const { theme } = useTheme();
+  const { theme , setTheme} = useTheme();
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -634,7 +633,7 @@ export default function Notifications() {
 
         idealEventId:
           notif.ideal_event_id || notif.id,
-          
+
         eventKey: notif.event_key,
 
         plant:
@@ -658,7 +657,7 @@ export default function Notifications() {
   };
 
   return (
-    <div data-theme={theme} className="min-h-screen bg-[var(--bg-main)] flex relative overflow-hidden transition-colors duration-300">
+    <div data-theme={theme} className="notifications-page min-h-screen bg-[var(--bg-main)] flex relative overflow-hidden transition-colors duration-300">
       <style>{THEME_VARS}</style>
       <BackgroundBubbles />
 

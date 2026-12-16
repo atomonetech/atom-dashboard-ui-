@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { motion } from 'framer-motion';
+import { useTheme } from "./ThemeProvider";
 import {
   ArrowLeft,
 } from 'lucide-react';
@@ -169,9 +170,14 @@ const CustomDropdown = ({ value, onChange, options, placeholder, icon }) => {
           width: "100%",
           padding: "14px 18px",
           borderRadius: "12px",
-          background: "#1e293b",
-          color: value ? "#f8fafc" : "#94a3b8",
-          border: `1px solid ${isOpen ? "#fcd34d" : "rgba(245, 158, 11, 0.4)"}`,
+          background: "var(--app-input)",
+          color: value
+            ? "var(--app-text)"
+            : "var(--app-text-muted)",
+          border: `1px solid ${isOpen
+            ? "var(--app-primary)"
+            : "var(--app-border)"
+            }`,
           boxShadow: isOpen
             ? "0 0 0 3px rgba(245, 158, 11, 0.15)"
             : "0 4px 15px rgba(0,0,0,0.2)",
@@ -190,7 +196,7 @@ const CustomDropdown = ({ value, onChange, options, placeholder, icon }) => {
           {value && icon && CATEGORY_ICONS[value] && (
             <i
               className={CATEGORY_ICONS[value]}
-              style={{ color: "#fcd34d" }}
+              style={{ color: "var(--app-warning)" }}
             ></i>
           )}
           <span>{value || placeholder}</span>
@@ -199,7 +205,7 @@ const CustomDropdown = ({ value, onChange, options, placeholder, icon }) => {
           style={{
             transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
             transition: "transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
-            color: isOpen ? "#fcd34d" : "#94a3b8",
+            color: isOpen ? "var(--app-warning)" : "var(--app-text-muted)",
             display: "flex",
             alignItems: "center",
           }}
@@ -216,10 +222,10 @@ const CustomDropdown = ({ value, onChange, options, placeholder, icon }) => {
             left: 0,
             right: 0,
             marginTop: "8px",
-            background: "#0f172a",
-            border: "1px solid rgba(255,255,255,0.1)",
+            background: "var(--app-card)",
+            border: "1px solid var(--app-border)",
             borderRadius: "12px",
-            boxShadow: "0 10px 30px rgba(0,0,0,0.8)",
+            boxShadow: "var(--app-modal-shadow)",
             maxHeight: "250px",
             overflowY: "auto",
             zIndex: 9999,
@@ -236,14 +242,26 @@ const CustomDropdown = ({ value, onChange, options, placeholder, icon }) => {
                 setIsOpen(false);
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.background = "rgba(245, 158, 11, 0.15)";
-                e.currentTarget.style.color = "#fbbf24";
+                e.currentTarget.style.background =
+                  "var(--app-info-soft)";
+
+                e.currentTarget.style.color =
+                  "var(--app-primary)";
+
                 e.currentTarget.style.paddingLeft = "24px";
               }}
+
               onMouseLeave={(e) => {
-                e.currentTarget.style.background = "transparent";
+                e.currentTarget.style.background =
+                  value === opt
+                    ? "var(--app-info-soft)"
+                    : "transparent";
+
                 e.currentTarget.style.color =
-                  value === opt ? "#fbbf24" : "#f8fafc";
+                  value === opt
+                    ? "var(--app-primary)"
+                    : "var(--app-text)";
+
                 e.currentTarget.style.paddingLeft = "18px";
               }}
               style={{
@@ -251,12 +269,18 @@ const CustomDropdown = ({ value, onChange, options, placeholder, icon }) => {
                 cursor: "pointer",
                 fontSize: "14px",
                 fontWeight: "500",
-                color: value === opt ? "#fbbf24" : "#f8fafc",
+                color:
+                  value === opt
+                    ? "var(--app-primary)"
+                    : "var(--app-text)",
+
                 background:
-                  value === opt ? "rgba(245, 158, 11, 0.08)" : "transparent",
+                  value === opt
+                    ? "var(--app-info-soft)"
+                    : "transparent",
                 borderBottom:
                   idx !== options.length - 1
-                    ? "1px solid rgba(255,255,255,0.05)"
+                    ? "1px solid var(--app-border)"
                     : "none",
                 transition: "all 0.2s ease",
                 display: "flex",
@@ -283,7 +307,7 @@ export default function Plant1Live() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [isDark, setIsDark] = useState(true);
+  const { isDark } = useTheme();
   const [machines, setMachines] = useState([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -475,8 +499,8 @@ export default function Plant1Live() {
 
   const getMachineColor = (machine) => {
     if (!machine.machine_on) return "#475569";
-    if (machine.is_producing) return "#10b981";
-    return "#f59e0b";
+    if (machine.is_producing) return isDark ? "#10b981" : "#15803d";
+    return isDark ? "#f59e0b" : "#a16207";
   };
 
   const getMachineGlow = (machine) => {
@@ -1299,8 +1323,8 @@ export default function Plant1Live() {
           justifyContent: "center",
           alignItems: "center",
           minHeight: "100vh",
-          backgroundColor: "#020617",
-          color: "#10b981",
+          backgroundColor: "var(--app-bg)",
+          color: isDark ? "#10b981" : "var(--app-success)",
           fontSize: "24px",
           fontWeight: "bold",
         }}
@@ -1309,7 +1333,7 @@ export default function Plant1Live() {
           className="loader"
           style={{
             marginBottom: "20px",
-            border: "4px solid #1e293b",
+            border: "4px solid var(--app-border)",
             borderTop: "4px solid #10b981",
             borderRadius: "50%",
             width: "50px",
@@ -1325,12 +1349,16 @@ export default function Plant1Live() {
 
   return (
     <div
+      className="plant-live-page"
       style={{
         minHeight: "100vh",
-        background: "radial-gradient(circle at top, #1e293b 0%, #020617 100%)",
+        background: isDark
+          ? "radial-gradient(circle at top, #1e293b 0%, #020617 100%)"
+          : "var(--app-bg)",
         padding: "20px",
-        color: "#f8fafc",
+        color: "var(--app-text)",
         fontFamily: "'Inter', 'Segoe UI', sans-serif",
+        transition: "background 0.3s ease, color 0.3s ease",
       }}
     >
       <style>{`
@@ -1339,11 +1367,11 @@ export default function Plant1Live() {
         @keyframes alertTextPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(1.02); } }
         @keyframes lunchBannerPulse { 0%, 100% { background-color: rgba(59, 130, 246, 0.15); border-color: rgba(96, 165, 250, 0.4); } 50% { background-color: rgba(59, 130, 246, 0.3); border-color: rgba(96, 165, 250, 0.8); box-shadow: 0 0 15px rgba(59, 130, 246, 0.3); } }
         @keyframes slideDownDropdown { from { opacity: 0; transform: scaleY(0.95); } to { opacity: 1; transform: scaleY(1); } }
-        .card-hover:hover { transform: translateY(-6px); box-shadow: 0 12px 24px rgba(0,0,0,0.5) !important; }
-        ::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-track { background: #0f172a; } ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
-        .timeline-container { position: relative; padding: 20px 0; } .timeline-line { position: absolute; left: 24px; top: 0; bottom: 0; width: 2px; background: rgba(255,255,255,0.1); }
-        .timeline-item { position: relative; padding-left: 60px; margin-bottom: 30px; } .timeline-icon { position: absolute; left: 12px; top: 0; width: 26px; height: 26px; border-radius: 50%; background: #1e293b; border: 2px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 12px; z-index: 2; }
-        .timeline-content { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); padding: 15px; border-radius: 12px; }
+        .plant-live-page .card-hover:hover { transform: translateY(-6px); box-shadow: var(--app-card-shadow) !important; }
+        .plant-live-page ::-webkit-scrollbar { width: 8px; } .plant-live-page ::-webkit-scrollbar-track { background: var(--app-bg); } .plant-live-page ::-webkit-scrollbar-thumb { background: var(--app-border); border-radius: 4px; }
+        .plant-live-page .timeline-container { position: relative; padding: 20px 0; } .plant-live-page .timeline-line { position: absolute; left: 24px; top: 0; bottom: 0; width: 2px; background: var(--app-border); }
+        .plant-live-page .timeline-item { position: relative; padding-left: 60px; margin-bottom: 30px; } .plant-live-page .timeline-icon { position: absolute; left: 12px; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--app-card); border: 2px solid var(--app-border); display: flex; align-items: center; justify-content: center; font-size: 12px; z-index: 2; }
+        .plant-live-page .timeline-content { background: var(--app-input); border: 1px solid var(--app-border); padding: 15px; border-radius: 12px; }
             `}</style>
 
       {/* Back Button */}
@@ -1371,10 +1399,14 @@ export default function Plant1Live() {
           gap: "20px",
           marginBottom: "30px",
           padding: "24px",
-          background: "rgba(30, 41, 59, 0.7)",
+          background: isDark
+            ? "rgba(30, 41, 59, 0.7)"
+            : "var(--app-card)",
           borderRadius: "20px",
-          border: "1px solid rgba(255,255,255,0.05)",
-          boxShadow: "0 8px 32px rgba(0, 0, 0, 0.3)",
+          border: "1px solid var(--app-border)",
+          boxShadow: isDark
+            ? "0 8px 32px rgba(0, 0, 0, 0.3)"
+            : "var(--app-card-shadow)",
         }}
       >
         <div
@@ -1400,11 +1432,11 @@ export default function Plant1Live() {
               style={{
                 margin: 0,
                 fontSize: "32px",
-                color: "#f8fafc",
+                color: "var(--app-text)",
                 fontWeight: "800",
               }}
             >
-              Plant 1 <span style={{ color: "#10b981" }}>Live Status</span>
+              Plant 1 <span style={{ color: "var(--app-success)" }}>Live Status</span>
             </h1>
           </div>
           <div
@@ -1418,10 +1450,10 @@ export default function Plant1Live() {
             <div
               style={{
                 padding: "8px 16px",
-                background: "rgba(16, 185, 129, 0.1)",
+                background: "var(--app-input)",
                 border: "1px solid rgba(16, 185, 129, 0.2)",
                 borderRadius: "10px",
-                color: "#34d399",
+                color: isDark ? "#34d399" : "var(--app-success)",
               }}
             >
               Shift: {currentShift}
@@ -1429,9 +1461,9 @@ export default function Plant1Live() {
             <div
               style={{
                 padding: "8px 16px",
-                background: "rgba(15, 23, 42, 0.6)",
+                background: "var(--app-input)",
                 borderRadius: "10px",
-                border: "1px solid rgba(255,255,255,0.05)",
+                border: "1px solid var(--app-border)",
               }}
             >
               Hour: {currentHour.toString().padStart(2, "0")}:xx
@@ -1449,31 +1481,31 @@ export default function Plant1Live() {
             {
               label: "ON MACHINES",
               value: onMachines,
-              color: "#34d399",
+              color: isDark ? "#34d399" : "#15803d",
               bg: "rgba(16, 185, 129, 0.05)",
             },
             {
               label: "RUNNING",
               value: runningMachines,
-              color: "#10b981",
+              color: isDark ? "#10b981" : "#15803d",
               bg: "rgba(16, 185, 129, 0.1)",
             },
             {
               label: "IDLE",
               value: idleMachines,
-              color: "#f59e0b",
+              color: isDark ? "#f59e0b" : "#a16207",
               bg: "rgba(245, 158, 11, 0.1)",
             },
             {
               label: "OFFLINE",
               value: offlineMachines,
-              color: "#64748b",
+              color: isDark ? "#64748b" : "#64748b",
               bg: "rgba(100, 116, 139, 0.1)",
             },
             {
               label: "TOTAL",
               value: totalMachines,
-              color: "#3b82f6",
+              color: isDark ? "#3b82f6" : "#2563eb",
               bg: "rgba(59, 130, 246, 0.1)",
             },
           ].map((stat, i) => (
@@ -1500,7 +1532,7 @@ export default function Plant1Live() {
               <div
                 style={{
                   fontSize: "11px",
-                  color: "#94a3b8",
+                 color: "var(--app-text-muted)", 
                   textTransform: "uppercase",
                   marginTop: "8px",
                   fontWeight: "700",
@@ -1542,16 +1574,25 @@ export default function Plant1Live() {
               onClick={() => handleMachineClick(machine)}
               style={{
                 position: "relative",
-                background: "linear-gradient(145deg, #1e293b, #0f172a)",
-                border: `1px solid rgba(255,255,255,0.05)`,
+
+                background: isDark
+                  ? "linear-gradient(145deg, #1e293b, #0f172a)"
+                  : "var(--app-card)",
+
+                border: "1px solid var(--app-border)",
                 borderTop: `4px solid ${statusColor}`,
                 borderRadius: "20px",
                 padding: "20px",
                 cursor: "pointer",
+
                 transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
-                boxShadow: `0 8px 20px rgba(0,0,0,0.4), ${getMachineGlow(
-                  machine,
-                )}`,
+
+                boxShadow: isDark
+                  ? `0 8px 20px rgba(0,0,0,0.4)${getMachineGlow(machine) === "none"
+                    ? ""
+                    : `, ${getMachineGlow(machine)}`
+                  }`
+                  : "var(--app-card-shadow)",
               }}
             >
               <div
@@ -1567,7 +1608,7 @@ export default function Plant1Live() {
                   style={{
                     fontSize: "24px",
                     fontWeight: "900",
-                    color: "#f8fafc",
+                    color: "var(--app-text)",
                     display: "flex",
                     alignItems: "center",
                     gap: "8px",
@@ -1577,10 +1618,10 @@ export default function Plant1Live() {
                   <span
                     style={{
                       fontSize: "12px",
-                      color: "#fbbf24",
+                      color: "var(--app-warning)",
                       fontWeight: "800",
                       padding: "4px 8px",
-                      background: "rgba(245, 158, 11, 0.1)",
+                      background: "var(--app-input)",
                       border: "1px solid rgba(245, 158, 11, 0.3)",
                       borderRadius: "6px",
                       marginLeft: "6px",
@@ -1611,7 +1652,7 @@ export default function Plant1Live() {
                     alignItems: "center",
                     justifyContent: "center",
                     gap: "10px",
-                    color: "#94a3b8",
+                    color: "var(--app-text-muted)",
                     fontWeight: "700",
                     letterSpacing: "2px",
                     fontSize: "11px",
@@ -1623,7 +1664,7 @@ export default function Plant1Live() {
                     style={{
                       flex: 1,
                       height: "1px",
-                      borderTop: "1px dashed #475569",
+                      borderTop: "1px dashed var(--app-border)",
                     }}
                   ></span>
                   Recently Offline
@@ -1631,7 +1672,7 @@ export default function Plant1Live() {
                     style={{
                       flex: 1,
                       height: "1px",
-                      borderTop: "1px dashed #475569",
+                      borderTop: "1px dashed var(--app-border)",
                     }}
                   ></span>
                 </div>
@@ -1642,7 +1683,7 @@ export default function Plant1Live() {
                   style={{
                     background: "rgba(59, 130, 246, 0.15)",
                     border: "1px solid rgba(96, 165, 250, 0.4)",
-                    color: "#93c5fd",
+                    color: isDark ? "#93c5fd" : "var(--app-primary)",
                     padding: "10px",
                     borderRadius: "12px",
                     textAlign: "center",
@@ -1667,16 +1708,20 @@ export default function Plant1Live() {
                 style={{
                   textAlign: "center",
                   padding: "24px 10px",
-                  background: "rgba(2, 6, 23, 0.4)",
+
+                  background: isDark
+                    ? "rgba(2, 6, 23, 0.4)"
+                    : "var(--app-input)",
+
                   borderRadius: "16px",
                   marginBottom: "16px",
-                  border: "1px solid rgba(255,255,255,0.02)",
+                  border: "1px solid var(--app-border)",
                 }}
               >
                 <div
                   style={{
                     fontSize: "11px",
-                    color: "#94a3b8",
+                    color: "var(--app-text-muted)",
                     textTransform: "uppercase",
                     fontWeight: "700",
                     marginBottom: "10px",
@@ -1712,14 +1757,14 @@ export default function Plant1Live() {
                     borderRadius: "12px",
                   }}
                 >
-                  <div style={{ fontSize: "11px", color: "#94a3b8" }}>
+                  <div style={{ fontSize: "11px", color: "var(--app-text-muted)" }}>
                     Machine ON at
                   </div>
                   <div
                     style={{
                       fontSize: "16px",
                       fontWeight: "bold",
-                      color: "#34d399",
+                      color: isDark ? "#34d399" : "var(--app-success)",
                     }}
                   >
                     {machine.on_since || "--:--"}
@@ -1732,20 +1777,20 @@ export default function Plant1Live() {
                     borderRadius: "12px",
                   }}
                 >
-                  <div style={{ fontSize: "11px", color: "#94a3b8" }}>
+                  <div style={{ fontSize: "11px", color: "var(--app-text-muted)" }}>
                     Start Production at
                   </div>
                   <div
                     style={{
                       fontSize: "16px",
                       fontWeight: "bold",
-                      color: "#60a5fa",
+                      color: isDark ? "#60a5fa" : "var(--app-primary)",
                     }}
                   >
                     {machine.first_count_at || "--:--"}
                   </div>
                   <div
-                    style={{ fontSize: "11px", color: "#60a5fa", opacity: 0.8 }}
+                    style={{ fontSize: "11px", color: isDark ? "#60a5fa" : "var(--app-primary)", opacity: 0.8 }}
                   >
                     Idle: {machine.time_to_first_count || 0} min
                   </div>
@@ -1770,7 +1815,7 @@ export default function Plant1Live() {
                   <div
                     style={{
                       fontSize: "11px",
-                      color: isOffline ? "#94a3b8" : "#fed7aa",
+                      color: isOffline ? "var(--app-text-muted)" : "#fed7aa",
                       fontWeight: "700",
                       marginBottom: "8px",
                     }}
@@ -1781,7 +1826,7 @@ export default function Plant1Live() {
                     style={{
                       fontSize: "32px",
                       fontWeight: "900",
-                      color: "#fff",
+                      color: isOffline ? "var(--app-text)" : "#fff",
                       lineHeight: "1",
                     }}
                   >
@@ -1791,13 +1836,13 @@ export default function Plant1Live() {
                     <div
                       style={{
                         fontSize: "12px",
-                        color: "#cbd5e1",
+                        color: "var(--app-text-secondary)",
                         marginTop: "8px",
                         fontWeight: "600",
                       }}
                     >
                       Offline Since:{" "}
-                      <span style={{ color: "#fff" }}>
+                      <span style={{ color: "var(--app-text)" }}>
                         {machine.offline_since || "Shift Start"}
                       </span>
                     </div>
@@ -1812,7 +1857,7 @@ export default function Plant1Live() {
                         fontSize: "11px",
                         fontWeight: "bold",
                         letterSpacing: "0.5px",
-                        color: isOffline ? "#f8fafc" : "#ef4444",
+                        color: isOffline ? "var(--app-text)" : "#fecaca",
                         background: isOffline
                           ? "rgba(255,255,255,0.1)"
                           : "rgba(239, 68, 68, 0.15)",
@@ -1833,7 +1878,7 @@ export default function Plant1Live() {
                         fontSize: "11px",
                         fontWeight: "bold",
                         letterSpacing: "0.5px",
-                        color: "#f59e0b",
+                        color: isDark ? "#f59e0b" : "var(--app-warning)",
                         background: "rgba(245, 158, 11, 0.1)",
                         border: "1px solid rgba(245, 158, 11, 0.3)",
                       }}
@@ -1854,14 +1899,14 @@ export default function Plant1Live() {
                 <div
                   style={{
                     padding: "12px",
-                    background: "rgba(15, 23, 42, 0.5)",
+                    background: "var(--app-input)",
                     borderRadius: "12px",
                   }}
                 >
                   <div
                     style={{
                       fontSize: "10px",
-                      color: "#94a3b8",
+                      color: "var(--app-text-muted)",
                       marginBottom: "4px",
                     }}
                   >
@@ -1871,7 +1916,7 @@ export default function Plant1Live() {
                     style={{
                       fontSize: "16px",
                       fontWeight: "800",
-                      color: "#fbbf24",
+                      color: "var(--app-warning)",
                     }}
                   >
                     {getVisibleIdealDisplay(machine, liveIdle)}
@@ -1880,14 +1925,14 @@ export default function Plant1Live() {
                 <div
                   style={{
                     padding: "12px",
-                    background: "rgba(15, 23, 42, 0.5)",
+                    background: "var(--app-input)",
                     borderRadius: "12px",
                   }}
                 >
                   <div
                     style={{
                       fontSize: "10px",
-                      color: "#94a3b8",
+                      color: "var(--app-text-muted)",
                       marginBottom: "4px",
                     }}
                   >
@@ -1897,7 +1942,7 @@ export default function Plant1Live() {
                     style={{
                       fontSize: "16px",
                       fontWeight: "800",
-                      color: "#f8fafc",
+                      color: "var(--app-text)",
                     }}
                   >
                     {formatShutHeightDisplay(machine.shut_height)}
@@ -1906,14 +1951,14 @@ export default function Plant1Live() {
                 <div
                   style={{
                     padding: "12px",
-                    background: "rgba(15, 23, 42, 0.5)",
+                    background: "var(--app-input)",
                     borderRadius: "12px",
                   }}
                 >
                   <div
                     style={{
                       fontSize: "10px",
-                      color: "#94a3b8",
+                      color: "var(--app-text-muted)",
                       marginBottom: "4px",
                     }}
                   >
@@ -1923,7 +1968,7 @@ export default function Plant1Live() {
                     style={{
                       fontSize: "16px",
                       fontWeight: "800",
-                      color: "#94a3b8",
+                      color: "var(--app-text-muted)",
                     }}
                   >
                     {machine.last_hour_count || 0}
@@ -1932,14 +1977,14 @@ export default function Plant1Live() {
                 <div
                   style={{
                     padding: "12px",
-                    background: "rgba(15, 23, 42, 0.5)",
+                    background: "var(--app-input)",
                     borderRadius: "12px",
                   }}
                 >
                   <div
                     style={{
                       fontSize: "10px",
-                      color: "#94a3b8",
+                      color: "var(--app-text-muted)",
                       marginBottom: "4px",
                     }}
                   >
@@ -1949,7 +1994,7 @@ export default function Plant1Live() {
                     style={{
                       fontSize: "16px",
                       fontWeight: "800",
-                      color: "#10b981",
+                      color: isDark ? "#10b981" : "var(--app-success)",
                     }}
                   >
                     {machine.cumulative_count || 0}
@@ -1963,8 +2008,8 @@ export default function Plant1Live() {
 
       {/* MODAL POPUP - ENTIRELY REPLACED WITH TXT RESPONSIVE COMPONENT */}
       {selectedMachine && (
-        <div onClick={closeModal} style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(2, 6, 23, 0.85)', backdropFilter: 'blur(8px)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000, padding: 'clamp(10px, 2vw, 20px)' }}>
-          <div onClick={(e) => e.stopPropagation()} style={{ backgroundColor: '#0f172a', borderRadius: '20px', padding: 0, maxWidth: '800px', width: '100%', maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.8)', border: `1px solid rgba(255,255,255,0.1)` }}>
+        <div onClick={closeModal} style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'var(--app-modal-overlay)', backdropFilter: 'blur(8px)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000, padding: 'clamp(10px, 2vw, 20px)' }}>
+          <div onClick={(e) => e.stopPropagation()} style={{ backgroundColor: isDark ? '#0f172a' : 'var(--app-card)', borderRadius: '20px', padding: 0, maxWidth: '800px', width: '100%', maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.8)', border: "1px solid var(--app-border)" }}>
             <div style={{ padding: 'clamp(14px, 3vw, 30px)', background: `linear-gradient(135deg, ${getMachineColor(selectedMachine)} 0%, #0f172a 150%)`, borderTopLeftRadius: '20px', borderTopRightRadius: '20px' }}>
 
               {/* FIXED RESPONSIVE HEADER START */}
@@ -1976,7 +2021,7 @@ export default function Plant1Live() {
                   </div>
 
                   {!showHistoryView && <div style={{ padding: 'clamp(4px, 1vw, 8px) clamp(10px, 2vw, 20px)', fontSize: 'clamp(10px, 2.5vw, 14px)', backgroundColor: 'rgba(0,0,0,0.3)', color: 'white', borderRadius: '30px', fontWeight: '800', whiteSpace: 'nowrap' }}>{getMachineStatus(selectedMachine)}</div>}
-                  <div title={showHistoryView ? "Back to Dashboard" : "View Timeline History"} style={{ position: 'relative', cursor: 'pointer', padding: 'clamp(4px, 1vw, 10px) clamp(10px, 2vw, 15px)', fontSize: 'clamp(10px, 2.5vw, 14px)', backgroundColor: showHistoryView ? '#10b981' : 'rgba(0,0,0,0.3)', color: 'white', borderRadius: '30px', fontWeight: '700', border: '1px solid rgba(255,255,255,0.1)', transition: 'all 0.2s', display: 'flex', gap: '6px', alignItems: 'center', whiteSpace: 'nowrap' }} onClick={toggleHistoryView}>
+                  <div title={showHistoryView ? "Back to Dashboard" : "View Timeline History"} style={{ position: 'relative', cursor: 'pointer', padding: 'clamp(4px, 1vw, 10px) clamp(10px, 2vw, 15px)', fontSize: 'clamp(10px, 2.5vw, 14px)', backgroundColor: showHistoryView ? '#10b981' : 'rgba(0,0,0,0.3)', color: 'white', borderRadius: '30px', fontWeight: '700', border: '1px solid var(--app-border)', transition: 'all 0.2s', display: 'flex', gap: '6px', alignItems: 'center', whiteSpace: 'nowrap' }} onClick={toggleHistoryView}>
                     <span style={{ display: 'flex', alignItems: 'center' }}>
                       {showHistoryView ? (
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5" /><path d="M12 19l-7-7 7-7" /></svg>
@@ -1997,48 +2042,48 @@ export default function Plant1Live() {
               <div style={{ padding: 'clamp(14px, 3vw, 30px)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'clamp(12px, 3vw, 24px)', gap: '12px', flexWrap: 'wrap' }}>
                   <div>
-                    <h2 style={{ margin: 0, color: '#f8fafc', fontSize: 'clamp(15px, 4vw, 24px)' }}>Shift Wise History</h2>
-                    <div style={{ fontSize: 'clamp(9px, 2vw, 12px)', color: '#94a3b8', marginTop: '4px' }}>Lunch: 12:15 PM - 12:45 PM | Shift A End: 08:00 PM</div>
+                    <h2 style={{ margin: 0, color: isDark ? '#f8fafc' : 'var(--app-text)', fontSize: 'clamp(15px, 4vw, 24px)' }}>Shift Wise History</h2>
+                    <div style={{ fontSize: 'clamp(9px, 2vw, 12px)', color: isDark ? '#94a3b8' : 'var(--app-text-muted)', marginTop: '4px' }}>Lunch: 12:15 PM - 12:45 PM | Shift A End: 08:00 PM</div>
                   </div>
                   <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
-                    <select value={historyShift} onChange={(e) => { setHistoryShift(e.target.value); fetchMachineHistory(selectedMachine.machine_no, historyDate, e.target.value); }} style={{ padding: 'clamp(6px, 1.5vw, 10px) clamp(8px, 2vw, 15px)', fontSize: 'clamp(11px, 2.5vw, 14px)', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.2)', background: '#1e293b', color: 'white', fontFamily: 'inherit', fontWeight: 'bold' }}>
+                    <select value={historyShift} onChange={(e) => { setHistoryShift(e.target.value); fetchMachineHistory(selectedMachine.machine_no, historyDate, e.target.value); }} style={{ padding: 'clamp(6px, 1.5vw, 10px) clamp(8px, 2vw, 15px)', fontSize: 'clamp(11px, 2.5vw, 14px)', borderRadius: '8px', border: '1px solid var(--app-border)', background: isDark ? '#1e293b' : 'var(--app-input)', color: 'var(--app-text)', fontFamily: 'inherit', fontWeight: 'bold' }}>
                       <option value="A">Shift A</option>
                       <option value="B">Shift B</option>
                       <option value="ALL">Full Day</option>
                     </select>
-                    <input type="date" value={historyDate} onChange={(e) => { setHistoryDate(e.target.value); fetchMachineHistory(selectedMachine.machine_no, e.target.value, historyShift); }} style={{ padding: 'clamp(6px, 1.5vw, 10px) clamp(8px, 2vw, 15px)', fontSize: 'clamp(11px, 2.5vw, 14px)', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.2)', background: '#1e293b', color: 'white', fontFamily: 'inherit', fontWeight: 'bold' }} />
+                    <input type="date" value={historyDate} onChange={(e) => { setHistoryDate(e.target.value); fetchMachineHistory(selectedMachine.machine_no, e.target.value, historyShift); }} style={{ padding: 'clamp(6px, 1.5vw, 10px) clamp(8px, 2vw, 15px)', fontSize: 'clamp(11px, 2.5vw, 14px)', borderRadius: '8px', border: '1px solid var(--app-border)', background: isDark ? '#1e293b' : 'var(--app-input)', color: 'var(--app-text)', fontFamily: 'inherit', fontWeight: 'bold' }} />
                   </div>
                 </div>
                 {historyError ? (
-                  <div style={{ textAlign: 'center', padding: 'clamp(20px, 5vw, 50px)', background: 'rgba(239, 68, 68, 0.1)', borderRadius: '16px', border: '1px dashed rgba(239, 68, 68, 0.3)' }}><div style={{ fontSize: 'clamp(24px, 6vw, 40px)', marginBottom: '10px' }}>⚠️</div><h3 style={{ color: '#ef4444', margin: 0, fontSize: 'clamp(14px, 3vw, 18px)' }}>API Connection Error</h3><p style={{ color: '#fca5a5', fontSize: 'clamp(11px, 2.5vw, 14px)' }}>{historyError}</p></div>
+                  <div style={{ textAlign: 'center', padding: 'clamp(20px, 5vw, 50px)', background: 'rgba(239, 68, 68, 0.1)', borderRadius: '16px', border: '1px dashed rgba(239, 68, 68, 0.3)' }}><div style={{ fontSize: 'clamp(24px, 6vw, 40px)', marginBottom: '10px' }}>⚠️</div><h3 style={{ color: isDark ? '#ef4444' : 'var(--app-danger)', margin: 0, fontSize: 'clamp(14px, 3vw, 18px)' }}>API Connection Error</h3><p style={{ color: isDark ? '#fca5a5' : 'var(--app-danger)', fontSize: 'clamp(11px, 2.5vw, 14px)' }}>{historyError}</p></div>
                 ) : historyLoading ? (
-                  <div style={{ textAlign: 'center', padding: 'clamp(20px, 5vw, 50px)', color: '#94a3b8', fontSize: 'clamp(12px, 3vw, 14px)' }}><div className="loader" style={{ margin: '0 auto 15px', border: '3px solid rgba(255,255,255,0.1)', borderTop: '3px solid #10b981', borderRadius: '50%', width: 'clamp(24px, 5vw, 40px)', height: 'clamp(24px, 5vw, 40px)', animation: 'spin 1s linear infinite' }}></div>Loading Shift History...</div>
+                  <div style={{ textAlign: 'center', padding: 'clamp(20px, 5vw, 50px)', color: isDark ? '#94a3b8' : 'var(--app-text-muted)', fontSize: 'clamp(12px, 3vw, 14px)' }}><div className="loader" style={{ margin: '0 auto 15px', border: '3px solid var(--app-border)', borderTop: '3px solid #10b981', borderRadius: '50%', width: 'clamp(24px, 5vw, 40px)', height: 'clamp(24px, 5vw, 40px)', animation: 'spin 1s linear infinite' }}></div>Loading Shift History...</div>
                 ) : historyData.length === 0 && historyHourlySummary.length === 0 ? (
-                  <div style={{ textAlign: 'center', padding: 'clamp(20px, 5vw, 50px)', background: 'rgba(255,255,255,0.02)', borderRadius: '16px', border: '1px dashed rgba(255,255,255,0.05)' }}><div style={{ fontSize: 'clamp(24px, 6vw, 40px)', marginBottom: '10px' }}>📭</div><h3 style={{ color: '#94a3b8', margin: 0, fontSize: 'clamp(14px, 3vw, 18px)' }}>No Events Found</h3><p style={{ color: '#64748b', fontSize: 'clamp(11px, 2.5vw, 14px)' }}>There are no recorded events for this machine on {historyDate}</p></div>
+                  <div style={{ textAlign: 'center', padding: 'clamp(20px, 5vw, 50px)', background: isDark ? 'rgba(255,255,255,0.02)' : 'var(--app-input)', borderRadius: '16px', border: '1px dashed var(--app-border)' }}><div style={{ fontSize: 'clamp(24px, 6vw, 40px)', marginBottom: '10px' }}>📭</div><h3 style={{ color: isDark ? '#94a3b8' : 'var(--app-text-muted)', margin: 0, fontSize: 'clamp(14px, 3vw, 18px)' }}>No Events Found</h3><p style={{ color: isDark ? '#64748b' : 'var(--app-text-muted)', fontSize: 'clamp(11px, 2.5vw, 14px)' }}>There are no recorded events for this machine on {historyDate}</p></div>
                 ) : (
                   <>
                     {historySummary && (
                       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: 'clamp(8px, 2vw, 12px)', marginBottom: 'clamp(15px, 3vw, 20px)' }}>
-                        <div style={{ padding: 'clamp(8px, 2vw, 14px)', background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.2)', borderRadius: '10px', textAlign: 'center' }}><div style={{ fontSize: 'clamp(8px, 2vw, 10px)', color: '#94a3b8', textTransform: 'uppercase' }}>Production</div><div style={{ fontSize: 'clamp(16px, 4vw, 24px)', color: '#10b981', fontWeight: '900' }}>{historySummary.production?.total_count || 0}</div></div>
-                        <div style={{ padding: 'clamp(8px, 2vw, 14px)', background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.2)', borderRadius: '10px', textAlign: 'center' }}><div style={{ fontSize: 'clamp(8px, 2vw, 10px)', color: '#94a3b8', textTransform: 'uppercase' }}>Online Ideal</div><div style={{ fontSize: 'clamp(12px, 3vw, 16px)', color: '#f59e0b', fontWeight: '900' }}>{historySummary.ideal?.online_ideal_display || '0 sec'}</div></div>
-                        <div style={{ padding: 'clamp(8px, 2vw, 14px)', background: 'rgba(100,116,139,0.12)', border: '1px solid rgba(100,116,139,0.25)', borderRadius: '10px', textAlign: 'center' }}><div style={{ fontSize: 'clamp(8px, 2vw, 10px)', color: '#94a3b8', textTransform: 'uppercase' }}>Offline Ideal</div><div style={{ fontSize: 'clamp(12px, 3vw, 16px)', color: '#cbd5e1', fontWeight: '900' }}>{historySummary.ideal?.offline_ideal_display || '0 sec'}</div></div>
-                        <div style={{ padding: 'clamp(8px, 2vw, 14px)', background: 'rgba(59,130,246,0.08)', border: '1px solid rgba(59,130,246,0.2)', borderRadius: '10px', textAlign: 'center' }}><div style={{ fontSize: 'clamp(8px, 2vw, 10px)', color: '#94a3b8', textTransform: 'uppercase' }}>Total Ideal</div><div style={{ fontSize: 'clamp(12px, 3vw, 16px)', color: '#60a5fa', fontWeight: '900' }}>{historySummary.ideal?.total_ideal_display || '0 sec'}</div></div>
+                        <div style={{ padding: 'clamp(8px, 2vw, 14px)', background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.2)', borderRadius: '10px', textAlign: 'center' }}><div style={{ fontSize: 'clamp(8px, 2vw, 10px)', color: isDark ? '#94a3b8' : 'var(--app-text-muted)', textTransform: 'uppercase' }}>Production</div><div style={{ fontSize: 'clamp(16px, 4vw, 24px)', color: isDark ? '#10b981' : 'var(--app-success)', fontWeight: '900' }}>{historySummary.production?.total_count || 0}</div></div>
+                        <div style={{ padding: 'clamp(8px, 2vw, 14px)', background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.2)', borderRadius: '10px', textAlign: 'center' }}><div style={{ fontSize: 'clamp(8px, 2vw, 10px)', color: isDark ? '#94a3b8' : 'var(--app-text-muted)', textTransform: 'uppercase' }}>Online Ideal</div><div style={{ fontSize: 'clamp(12px, 3vw, 16px)', color: isDark ? '#f59e0b' : 'var(--app-warning)', fontWeight: '900' }}>{historySummary.ideal?.online_ideal_display || '0 sec'}</div></div>
+                        <div style={{ padding: 'clamp(8px, 2vw, 14px)', background: 'rgba(100,116,139,0.12)', border: '1px solid rgba(100,116,139,0.25)', borderRadius: '10px', textAlign: 'center' }}><div style={{ fontSize: 'clamp(8px, 2vw, 10px)', color: isDark ? '#94a3b8' : 'var(--app-text-muted)', textTransform: 'uppercase' }}>Offline Ideal</div><div style={{ fontSize: 'clamp(12px, 3vw, 16px)', color: isDark ? '#cbd5e1' : 'var(--app-text-secondary)', fontWeight: '900' }}>{historySummary.ideal?.offline_ideal_display || '0 sec'}</div></div>
+                        <div style={{ padding: 'clamp(8px, 2vw, 14px)', background: 'rgba(59,130,246,0.08)', border: '1px solid rgba(59,130,246,0.2)', borderRadius: '10px', textAlign: 'center' }}><div style={{ fontSize: 'clamp(8px, 2vw, 10px)', color: isDark ? '#94a3b8' : 'var(--app-text-muted)', textTransform: 'uppercase' }}>Total Ideal</div><div style={{ fontSize: 'clamp(12px, 3vw, 16px)', color: isDark ? '#60a5fa' : 'var(--app-primary)', fontWeight: '900' }}>{historySummary.ideal?.total_ideal_display || '0 sec'}</div></div>
                       </div>
                     )}
 
                     {historyMachineMeta && (
-                      <div style={{ padding: 'clamp(10px, 2vw, 14px) clamp(12px, 2vw, 16px)', background: 'rgba(2,6,23,0.35)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '10px', marginBottom: '20px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '8px', fontSize: 'clamp(11px, 2.5vw, 13px)' }}>
-                        <div><span style={{ color: '#64748b', fontSize: 'clamp(9px, 2vw, 11px)' }}>Customer</span><div style={{ fontWeight: '800', color: '#fff' }}>{historyMachineMeta.customer_name || historyMachineMeta.customer || 'N/A'}</div></div>
-                        <div><span style={{ color: '#64748b', fontSize: 'clamp(9px, 2vw, 11px)' }}>Model</span><div style={{ fontWeight: '800', color: '#fff' }}>{historyMachineMeta.model_name || historyMachineMeta.model || 'N/A'}</div></div>
-                        <div><span style={{ color: '#64748b', fontSize: 'clamp(9px, 2vw, 11px)' }}>Part Name</span><div style={{ fontWeight: '800', color: '#fff' }}>{historyMachineMeta.part_name || 'N/A'}</div></div>
-                        <div><span style={{ color: '#64748b', fontSize: 'clamp(9px, 2vw, 11px)' }}>Part Number</span><div style={{ fontWeight: '800', color: '#fff' }}>{historyMachineMeta.part_number || 'N/A'}</div></div>
-                        <div><span style={{ color: '#64748b', fontSize: 'clamp(9px, 2vw, 11px)' }}>Tool Name</span><div style={{ fontWeight: '800', color: '#fff' }}>{historyMachineMeta.tool_name || 'N/A'}</div></div>
-                        <div><span style={{ color: '#64748b', fontSize: 'clamp(9px, 2vw, 11px)' }}>Tool ID</span><div style={{ fontWeight: '800', color: '#10b981', wordBreak: 'break-all' }}>{historyMachineMeta.tool_id || historyMachineMeta.epc || 'N/A'}</div></div>
-                        <div><span style={{ color: '#64748b', fontSize: 'clamp(9px, 2vw, 11px)' }}>Latest Shut Height</span><div style={{ fontWeight: '800', color: '#fbbf24' }}>{historyMachineMeta.shut_height || 'N/A'}</div></div>
+                      <div style={{ padding: 'clamp(10px, 2vw, 14px) clamp(12px, 2vw, 16px)', background: isDark ? 'rgba(2,6,23,0.35)' : 'var(--app-input)', border: '1px solid var(--app-border)', borderRadius: '10px', marginBottom: '20px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '8px', fontSize: 'clamp(11px, 2.5vw, 13px)' }}>
+                        <div><span style={{ color: isDark ? '#64748b' : 'var(--app-text-muted)', fontSize: 'clamp(9px, 2vw, 11px)' }}>Customer</span><div style={{ fontWeight: '800', color: 'var(--app-text)' }}>{historyMachineMeta.customer_name || historyMachineMeta.customer || 'N/A'}</div></div>
+                        <div><span style={{ color: isDark ? '#64748b' : 'var(--app-text-muted)', fontSize: 'clamp(9px, 2vw, 11px)' }}>Model</span><div style={{ fontWeight: '800', color: 'var(--app-text)' }}>{historyMachineMeta.model_name || historyMachineMeta.model || 'N/A'}</div></div>
+                        <div><span style={{ color: isDark ? '#64748b' : 'var(--app-text-muted)', fontSize: 'clamp(9px, 2vw, 11px)' }}>Part Name</span><div style={{ fontWeight: '800', color: 'var(--app-text)' }}>{historyMachineMeta.part_name || 'N/A'}</div></div>
+                        <div><span style={{ color: isDark ? '#64748b' : 'var(--app-text-muted)', fontSize: 'clamp(9px, 2vw, 11px)' }}>Part Number</span><div style={{ fontWeight: '800', color: 'var(--app-text)' }}>{historyMachineMeta.part_number || 'N/A'}</div></div>
+                        <div><span style={{ color: isDark ? '#64748b' : 'var(--app-text-muted)', fontSize: 'clamp(9px, 2vw, 11px)' }}>Tool Name</span><div style={{ fontWeight: '800', color: 'var(--app-text)' }}>{historyMachineMeta.tool_name || 'N/A'}</div></div>
+                        <div><span style={{ color: isDark ? '#64748b' : 'var(--app-text-muted)', fontSize: 'clamp(9px, 2vw, 11px)' }}>Tool ID</span><div style={{ fontWeight: '800', color: isDark ? '#10b981' : 'var(--app-success)', wordBreak: 'break-all' }}>{historyMachineMeta.tool_id || historyMachineMeta.epc || 'N/A'}</div></div>
+                        <div><span style={{ color: isDark ? '#64748b' : 'var(--app-text-muted)', fontSize: 'clamp(9px, 2vw, 11px)' }}>Latest Shut Height</span><div style={{ fontWeight: '800', color: isDark ? '#fbbf24' : 'var(--app-warning)' }}>{historyMachineMeta.shut_height || 'N/A'}</div></div>
                       </div>
                     )}
 
-                    <h3 style={{ margin: '0 0 12px 0', color: '#f8fafc', fontSize: 'clamp(14px, 3.5vw, 18px)' }}>Hourly Shift Story</h3>
+                    <h3 style={{ margin: '0 0 12px 0', color: isDark ? '#f8fafc' : 'var(--app-text)', fontSize: 'clamp(14px, 3.5vw, 18px)' }}>Hourly Shift Story</h3>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '24px' }}>
                       {historyHourlySummary.map((hour, index) => {
 
@@ -2071,13 +2116,13 @@ export default function Plant1Live() {
                         });
 
                         return (
-                          <div key={index} style={{ background: 'rgba(15,23,42,0.72)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: '12px', padding: 'clamp(10px, 2.5vw, 16px)' }}>
+                          <div key={index} style={{ background: isDark ? 'rgba(15,23,42,0.72)' : 'var(--app-input)', border: '1px solid var(--app-border)', borderRadius: '12px', padding: 'clamp(10px, 2.5vw, 16px)' }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap', marginBottom: '8px' }}>
-                              <div style={{ fontWeight: '900', color: '#f8fafc', fontSize: 'clamp(12px, 3vw, 16px)' }}>🕒 {hour.bucket_start_display} - {hour.bucket_end_display}</div>
+                              <div style={{ fontWeight: '900', color: isDark ? '#f8fafc' : 'var(--app-text)', fontSize: 'clamp(12px, 3vw, 16px)' }}>🕒 {hour.bucket_start_display} - {hour.bucket_end_display}</div>
                               <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', fontSize: 'clamp(9px, 2.5vw, 12px)', fontWeight: '800' }}>
-                                <span style={{ color: '#10b981', background: 'rgba(16,185,129,0.1)', padding: '4px 8px', borderRadius: '999px' }}>Count: {hour.count || 0}</span>
-                                <span style={{ color: '#f59e0b', background: 'rgba(245,158,11,0.1)', padding: '4px 8px', borderRadius: '999px' }}>Online: {hour.online_ideal_display || '0 sec'}</span>
-                                <span style={{ color: '#cbd5e1', background: 'rgba(100,116,139,0.18)', padding: '4px 8px', borderRadius: '999px' }}>Offline: {hour.offline_ideal_display || '0 sec'}</span>
+                                <span style={{ color: isDark ? '#10b981' : 'var(--app-success)', background: 'rgba(16,185,129,0.1)', padding: '4px 8px', borderRadius: '999px' }}>Count: {hour.count || 0}</span>
+                                <span style={{ color: isDark ? '#f59e0b' : 'var(--app-warning)', background: 'rgba(245,158,11,0.1)', padding: '4px 8px', borderRadius: '999px' }}>Online: {hour.online_ideal_display || '0 sec'}</span>
+                                <span style={{ color: isDark ? '#cbd5e1' : 'var(--app-text-secondary)', background: 'rgba(100,116,139,0.18)', padding: '4px 8px', borderRadius: '999px' }}>Offline: {hour.offline_ideal_display || '0 sec'}</span>
                               </div>
                             </div>
 
@@ -2087,21 +2132,21 @@ export default function Plant1Live() {
                                   const seg = item.data;
                                   return (
                                     <div key={i} style={{ padding: '8px', background: seg.mode === 'OFFLINE' ? 'rgba(100,116,139,0.12)' : 'rgba(245,158,11,0.08)', borderLeft: `3px solid ${seg.mode === 'OFFLINE' ? '#64748b' : '#f59e0b'}`, borderRadius: '6px' }}>
-                                      <div style={{ color: '#e2e8f0', fontWeight: '800', fontSize: 'clamp(11px, 2.5vw, 13px)' }}>{seg.mode} Ideal: {seg.start_time} → {seg.end_time} ({seg.bucket_overlap_display || seg.duration_display})</div>
-                                      <div style={{ color: '#94a3b8', fontSize: 'clamp(9px, 2vw, 12px)', marginTop: '2px' }}>Reason: {seg.reason || 'Uncategorized'} / {seg.specific_reason || 'Reason Not Provided'} {seg.remark ? ` | ${seg.remark}` : ''}</div>
+                                      <div style={{ color: isDark ? '#e2e8f0' : 'var(--app-text-secondary)', fontWeight: '800', fontSize: 'clamp(11px, 2.5vw, 13px)' }}>{seg.mode} Ideal: {seg.start_time} → {seg.end_time} ({seg.bucket_overlap_display || seg.duration_display})</div>
+                                      <div style={{ color: isDark ? '#94a3b8' : 'var(--app-text-muted)', fontSize: 'clamp(9px, 2vw, 12px)', marginTop: '2px' }}>Reason: {seg.reason || 'Uncategorized'} / {seg.specific_reason || 'Reason Not Provided'} {seg.remark ? ` | ${seg.remark}` : ''}</div>
                                     </div>
                                   );
                                 }
                                 if (item.type === 'ON_OFF') {
-                                  return <div key={i} style={{ color: '#cbd5e1', fontSize: 'clamp(10px, 2.5vw, 13px)', padding: '3px 0' }}>{eventIcons[item.data.type] || '📌'} {item.data.time} - {item.data.title}: {item.data.details}</div>;
+                                  return <div key={i} style={{ color: isDark ? '#cbd5e1' : 'var(--app-text-secondary)', fontSize: 'clamp(10px, 2.5vw, 13px)', padding: '3px 0' }}>{eventIcons[item.data.type] || '📌'} {item.data.time} - {item.data.title}: {item.data.details}</div>;
                                 }
                                 if (item.type === 'TOOL_CHANGE' || item.type === 'SHUT_HEIGHT_CHANGE') {
                                   const ev = item.data;
                                   return (
-                                    <div key={i} style={{ color: '#93c5fd', fontSize: 'clamp(10px, 2.5vw, 13px)', padding: '3px 0' }}>
+                                    <div key={i} style={{ color: isDark ? '#93c5fd' : 'var(--app-primary)', fontSize: 'clamp(10px, 2.5vw, 13px)', padding: '3px 0' }}>
                                       {item.type === 'TOOL_CHANGE' ? '⚙️' : '🔧'} {ev.time} - {ev.details}
                                       {(ev.part_name || ev.part_number || ev.model_name || ev.tool_name) && (
-                                        <div style={{ marginTop: '2px', color: '#cbd5e1', fontSize: 'clamp(9px, 2vw, 12px)' }}>
+                                        <div style={{ marginTop: '2px', color: isDark ? '#cbd5e1' : 'var(--app-text-secondary)', fontSize: 'clamp(9px, 2vw, 12px)' }}>
                                           {ev.customer_name || ev.customer || 'N/A'} | {ev.model_name || ev.model || 'N/A'} | {ev.part_name || 'N/A'} | Part No: {ev.part_number || 'N/A'} | Tool: {ev.tool_name || 'N/A'}
                                         </div>
                                       )}
@@ -2116,7 +2161,7 @@ export default function Plant1Live() {
                       })}
                     </div>
 
-                    <h3 style={{ margin: '0 0 12px 0', color: '#f8fafc', fontSize: 'clamp(14px, 3.5vw, 18px)' }}>Full Timeline</h3>
+                    <h3 style={{ margin: '0 0 12px 0', color: isDark ? '#f8fafc' : 'var(--app-text)', fontSize: 'clamp(14px, 3.5vw, 18px)' }}>Full Timeline</h3>
                     <div className="timeline-container">
                       <div className="timeline-line"></div>
                       {historyData.map((event, index) => {
@@ -2130,15 +2175,15 @@ export default function Plant1Live() {
                             <div className="timeline-content" style={{ borderLeft: `3px solid ${color}`, padding: 'clamp(8px, 2vw, 12px)' }}>
                               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px', flexWrap: 'wrap', gap: '5px' }}>
                                 <span style={{ fontWeight: 'bold', color: color, fontSize: 'clamp(12px, 3vw, 16px)' }}>{event.title || event.type.replace(/_/g, ' ')}</span>
-                                <span style={{ color: '#94a3b8', fontSize: 'clamp(10px, 2.5vw, 14px)', background: 'rgba(0,0,0,0.3)', padding: '2px 8px', borderRadius: '15px' }}>{event.time}</span>
+                                <span style={{ color: isDark ? '#94a3b8' : 'var(--app-text-muted)', fontSize: 'clamp(10px, 2.5vw, 14px)', background: isDark ? 'rgba(0,0,0,0.3)' : 'var(--app-input)', padding: '2px 8px', borderRadius: '15px' }}>{event.time}</span>
                               </div>
-                              <div style={{ color: '#e2e8f0', fontSize: 'clamp(11px, 2.5vw, 14px)', lineHeight: '1.4' }}>{event.details || (isOff ? 'Machine detected as Offline/No Signal' : 'Machine Power/Signal Restored')}</div>
+                              <div style={{ color: isDark ? '#e2e8f0' : 'var(--app-text-secondary)', fontSize: 'clamp(11px, 2.5vw, 14px)', lineHeight: '1.4' }}>{event.details || (isOff ? 'Machine detected as Offline/No Signal' : 'Machine Power/Signal Restored')}</div>
                               {(event.part_name || event.part_number || event.model_name || event.tool_name) && (
-                                <div style={{ marginTop: '6px', padding: '6px 8px', borderRadius: '6px', background: 'rgba(59,130,246,0.08)', color: '#cbd5e1', fontSize: 'clamp(9px, 2vw, 12px)' }}>
-                                  <b style={{ color: '#93c5fd' }}>TID Map:</b> {event.customer_name || event.customer || 'N/A'} | {event.model_name || event.model || 'N/A'} | {event.part_name || 'N/A'} | Part No: {event.part_number || 'N/A'} | Tool: {event.tool_name || 'N/A'}
+                                <div style={{ marginTop: '6px', padding: '6px 8px', borderRadius: '6px', background: 'rgba(59,130,246,0.08)', color: isDark ? '#cbd5e1' : 'var(--app-text-secondary)', fontSize: 'clamp(9px, 2vw, 12px)' }}>
+                                  <b style={{ color: isDark ? '#93c5fd' : 'var(--app-primary)' }}>TID Map:</b> {event.customer_name || event.customer || 'N/A'} | {event.model_name || event.model || 'N/A'} | {event.part_name || 'N/A'} | Part No: {event.part_number || 'N/A'} | Tool: {event.tool_name || 'N/A'}
                                 </div>
                               )}
-                              <div style={{ fontSize: 'clamp(9px, 2vw, 11px)', color: '#64748b', marginTop: '8px', display: 'flex', gap: '10px', flexWrap: 'wrap' }}><span>Shift: {event.shift}</span><span>System Time: {event.system_time || event.raw_time}</span></div>
+                              <div style={{ fontSize: 'clamp(9px, 2vw, 11px)', color: isDark ? '#64748b' : 'var(--app-text-muted)', marginTop: '8px', display: 'flex', gap: '10px', flexWrap: 'wrap' }}><span>Shift: {event.shift}</span><span>System Time: {event.system_time || event.raw_time}</span></div>
                             </div>
                           </div>
                         );
@@ -2151,8 +2196,8 @@ export default function Plant1Live() {
               <div style={{ padding: 'clamp(14px, 3vw, 30px)', display: 'flex', flexDirection: 'column', gap: 'clamp(12px, 3vw, 24px)' }}>
 
                 {!selectedMachine.is_producing && (
-                  <div style={{ background: 'linear-gradient(145deg, rgba(245, 158, 11, 0.08), rgba(2, 6, 23, 0.8))', padding: 'clamp(12px, 3vw, 24px)', borderRadius: '16px', border: '1px solid rgba(245, 158, 11, 0.2)', boxShadow: 'inset 0 0 20px rgba(245, 158, 11, 0.05)' }}>
-                    <h3 style={{ margin: '0 0 16px 0', color: '#fbbf24', display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '8px', fontSize: 'clamp(14px, 3.5vw, 20px)' }}>
+                  <div style={{ background: isDark ? 'linear-gradient(145deg, rgba(245, 158, 11, 0.08), rgba(2, 6, 23, 0.8))' : "var(--app-input)", padding: 'clamp(12px, 3vw, 24px)', borderRadius: '16px', border: '1px solid rgba(245, 158, 11, 0.2)', boxShadow: 'inset 0 0 20px rgba(245, 158, 11, 0.05)' }}>
+                    <h3 style={{ margin: '0 0 16px 0', color: isDark ? '#fbbf24' : 'var(--app-warning)', display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '8px', fontSize: 'clamp(14px, 3.5vw, 20px)' }}>
                       <div style={{ background: 'rgba(245, 158, 11, 0.2)', width: '28px', height: '28px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 0 10px rgba(245, 158, 11, 0.3)' }}><i className="bi bi-exclamation-triangle-fill" style={{ fontSize: '14px' }}></i></div>
                       Log Downtime Reason
                       <span style={{ fontSize: 'clamp(9px, 2vw, 12px)', padding: '3px 8px', borderRadius: '4px', background: selectedMachine.machine_on ? 'rgba(16, 185, 129, 0.2)' : 'rgba(239, 68, 68, 0.2)', color: selectedMachine.machine_on ? '#34d399' : '#fca5a5', border: `1px solid ${selectedMachine.machine_on ? 'rgba(16, 185, 129, 0.4)' : 'rgba(239, 68, 68, 0.4)'}`, marginLeft: 'auto' }}>
@@ -2163,61 +2208,61 @@ export default function Plant1Live() {
                     {!reasonLoggedStates[selectedMachine.machine_no] ? (
                       <>
                         <div style={{ marginBottom: '12px' }}>
-                          <label style={{ fontSize: 'clamp(9px, 2vw, 11px)', color: '#fcd34d', fontWeight: '800', textTransform: 'uppercase', marginBottom: '6px', display: 'block', letterSpacing: '1px' }}>1. Select Category</label>
+                          <label style={{ fontSize: 'clamp(9px, 2vw, 11px)', color: isDark ? '#fcd34d' : 'var(--app-warning)', fontWeight: '800', textTransform: 'uppercase', marginBottom: '6px', display: 'block', letterSpacing: '1px' }}>1. Select Category</label>
                           <CustomDropdown value={idleCategory} placeholder="-- Choose Category --" icon={true} options={Object.keys(IDLE_REASONS)} onChange={(val) => { setIdleCategory(val); if (val !== 'Other') setCustomCategory(''); if (val === 'Other') { setIdleSubReason('Other'); } else { setIdleSubReason(''); } setIdleRemarks(''); }} />
                         </div>
 
                         {idleCategory === 'Other' && (
                           <div style={{ marginBottom: '12px', animation: 'slideDownDropdown 0.3s ease-out forwards' }}>
-                            <label style={{ fontSize: 'clamp(9px, 2vw, 11px)', color: '#10b981', fontWeight: '800', textTransform: 'uppercase', marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '5px', letterSpacing: '1px' }}><i className="bi bi-pencil-square"></i> Please Specify Custom Category</label>
-                            <input type="text" placeholder="Type custom category name..." value={customCategory} onChange={(e) => setCustomCategory(e.target.value)} style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', background: 'rgba(16, 185, 129, 0.05)', color: '#fff', border: '1px solid rgba(16, 185, 129, 0.4)', fontSize: 'clamp(11px, 2.5vw, 14px)', outline: 'none' }} />
+                            <label style={{ fontSize: 'clamp(9px, 2vw, 11px)', color: isDark ? '#10b981' : 'var(--app-success)', fontWeight: '800', textTransform: 'uppercase', marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '5px', letterSpacing: '1px' }}><i className="bi bi-pencil-square"></i> Please Specify Custom Category</label>
+                            <input type="text" placeholder="Type custom category name..." value={customCategory} onChange={(e) => setCustomCategory(e.target.value)} style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', background: 'rgba(16, 185, 129, 0.05)', color: 'var(--app-text)', border: '1px solid rgba(16, 185, 129, 0.4)', fontSize: 'clamp(11px, 2.5vw, 14px)', outline: 'none' }} />
                           </div>
                         )}
 
                         {idleCategory && (
                           <div style={{ marginBottom: '12px', animation: 'slideDownDropdown 0.3s ease-out forwards' }}>
-                            <label style={{ fontSize: 'clamp(9px, 2vw, 11px)', color: '#fcd34d', fontWeight: '800', textTransform: 'uppercase', marginBottom: '6px', display: 'block', letterSpacing: '1px' }}>2. Specific Reason</label>
+                            <label style={{ fontSize: 'clamp(9px, 2vw, 11px)', color: isDark ? '#fcd34d' : 'var(--app-warning)', fontWeight: '800', textTransform: 'uppercase', marginBottom: '6px', display: 'block', letterSpacing: '1px' }}>2. Specific Reason</label>
                             <CustomDropdown value={idleSubReason} placeholder="-- Choose Reason --" icon={false} options={IDLE_REASONS[idleCategory]} onChange={(val) => { setIdleSubReason(val); if (val !== 'Other') setIdleRemarks(''); }} />
                           </div>
                         )}
 
                         {idleSubReason === 'Other' && (
                           <div style={{ marginBottom: '16px', animation: 'slideDownDropdown 0.3s ease-out forwards' }}>
-                            <label style={{ fontSize: 'clamp(9px, 2vw, 11px)', color: '#10b981', fontWeight: '800', textTransform: 'uppercase', marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '5px', letterSpacing: '1px' }}><i className="bi bi-pencil-square"></i> {idleCategory === 'Other' ? '3. Please Specify Exact Issue' : '3. Please Specify Reason'}</label>
-                            <textarea rows="2" placeholder="Type the exact issue here..." value={idleRemarks} onChange={(e) => setIdleRemarks(e.target.value)} style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', background: 'rgba(16, 185, 129, 0.05)', color: '#fff', border: '1px solid rgba(16, 185, 129, 0.4)', fontSize: 'clamp(11px, 2.5vw, 14px)', outline: 'none', resize: 'vertical' }} />
+                            <label style={{ fontSize: 'clamp(9px, 2vw, 11px)', color: isDark ? '#10b981' : 'var(--app-success)', fontWeight: '800', textTransform: 'uppercase', marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '5px', letterSpacing: '1px' }}><i className="bi bi-pencil-square"></i> {idleCategory === 'Other' ? '3. Please Specify Exact Issue' : '3. Please Specify Reason'}</label>
+                            <textarea rows="2" placeholder="Type the exact issue here..." value={idleRemarks} onChange={(e) => setIdleRemarks(e.target.value)} style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', background: 'rgba(16, 185, 129, 0.05)', color: 'var(--app-text)', border: '1px solid rgba(16, 185, 129, 0.4)', fontSize: 'clamp(11px, 2.5vw, 14px)', outline: 'none', resize: 'vertical' }} />
                           </div>
                         )}
 
                         <button onClick={handleReasonSubmit} disabled={isSubmittingReason || !isFormValid} style={{ width: '100%', padding: 'clamp(10px, 2.5vw, 16px)', borderRadius: '10px', marginTop: '6px', background: (!isFormValid) ? 'rgba(255,255,255,0.05)' : 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)', color: (!isFormValid) ? '#475569' : '#fff', border: (!isFormValid) ? '1px dashed rgba(255,255,255,0.1)' : 'none', fontWeight: '800', fontSize: 'clamp(12px, 3vw, 16px)', letterSpacing: '1px', textTransform: 'uppercase', cursor: (!isFormValid) ? 'not-allowed' : 'pointer', transition: 'all 0.3s ease', boxShadow: (isFormValid) ? '0 6px 15px rgba(245, 158, 11, 0.4)' : 'none', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px' }}>
-                          {isSubmittingReason ? <><div className="loader" style={{ width: '16px', height: '16px', border: '2px solid rgba(255,255,255,0.3)', borderTop: '2px solid #fff', borderRadius: '50%', animation: 'spin 1s linear infinite' }}></div> Submitting...</> : <><i className="bi bi-floppy-fill"></i> Save</>}
+                          {isSubmittingReason ? <><div className="loader" style={{ width: '16px', height: '16px', border: '2px solid var(--app-border)', borderTop: '2px solid #fff', borderRadius: '50%', animation: 'spin 1s linear infinite' }}></div> Submitting...</> : <><i className="bi bi-floppy-fill"></i> Save</>}
                         </button>
                       </>
                     ) : (
-                      <div style={{ textAlign: 'center', padding: '10px', color: '#10b981', fontWeight: 'bold', fontSize: 'clamp(10px, 2.5vw, 14px)' }}>✅ Reason has been successfully recorded for this session. It will reset when the machine starts running again.</div>
+                      <div style={{ textAlign: 'center', padding: '10px', color: isDark ? '#10b981' : 'var(--app-success)', fontWeight: 'bold', fontSize: 'clamp(10px, 2.5vw, 14px)' }}>✅ Reason has been successfully recorded for this session. It will reset when the machine starts running again.</div>
                     )}
                   </div>
                 )}
 
                 {isCurrentlyLunch && !selectedMachine.is_producing && (
-                  <div style={{ background: 'rgba(59, 130, 246, 0.15)', border: '1px solid rgba(96, 165, 250, 0.4)', color: '#93c5fd', padding: '12px', borderRadius: '10px', textAlign: 'center', fontWeight: '800', letterSpacing: '1px', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px', textTransform: 'uppercase', animation: 'lunchBannerPulse 3s infinite' }}>
+                  <div style={{ background: 'rgba(59, 130, 246, 0.15)', border: '1px solid rgba(96, 165, 250, 0.4)', color: isDark ? '#93c5fd' : 'var(--app-primary)', padding: '12px', borderRadius: '10px', textAlign: 'center', fontWeight: '800', letterSpacing: '1px', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px', textTransform: 'uppercase', animation: 'lunchBannerPulse 3s infinite' }}>
                     <span style={{ fontSize: 'clamp(16px, 4vw, 24px)' }}>🍽️</span> <span style={{ fontSize: 'clamp(12px, 3vw, 18px)' }}>LUNCH TIME BREAK</span>
                   </div>
                 )}
 
-                <div style={{ backgroundColor: '#1e293b', padding: 'clamp(12px, 3vw, 20px)', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.05)' }}>
-                  <h3 style={{ margin: '0 0 12px 0', color: '#10b981', display: 'flex', alignItems: 'center', gap: '6px', fontSize: 'clamp(14px, 3.5vw, 18px)' }}><span>⏱️</span> Live Session Timings</h3>
+                <div style={{ backgroundColor: "var(--app-card)", padding: 'clamp(12px, 3vw, 20px)', borderRadius: '12px', border: '1px solid var(--app-border)' }}>
+                  <h3 style={{ margin: '0 0 12px 0', color: isDark ? '#10b981' : 'var(--app-success)', display: 'flex', alignItems: 'center', gap: '6px', fontSize: 'clamp(14px, 3.5vw, 18px)' }}><span>⏱️</span> Live Session Timings</h3>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '10px' }}>
-                    <div style={{ padding: 'clamp(10px, 2.5vw, 16px)', background: 'rgba(16, 185, 129, 0.1)', borderRadius: '10px', display: 'flex', justifyContent: 'space-between' }}><div><div style={{ fontSize: 'clamp(9px, 2vw, 12px)', color: '#94a3b8' }}>Machine Turned ON</div><div style={{ fontSize: 'clamp(14px, 4vw, 20px)', fontWeight: '700', color: '#34d399' }}>{selectedMachine.on_since || '--:--'}</div></div><div style={{ textAlign: 'right' }}><div style={{ fontSize: 'clamp(14px, 4vw, 20px)', fontWeight: '700', color: '#34d399' }}>{selectedMachine.on_duration_minutes || 0}</div><div style={{ fontSize: 'clamp(8px, 2vw, 10px)', color: '#94a3b8' }}>minutes ago</div></div></div>
-                    <div style={{ padding: 'clamp(10px, 2.5vw, 16px)', background: 'rgba(59, 130, 246, 0.1)', borderRadius: '10px', display: 'flex', justifyContent: 'space-between' }}><div><div style={{ fontSize: 'clamp(9px, 2vw, 12px)', color: '#94a3b8' }}>First Count Received</div><div style={{ fontSize: 'clamp(14px, 4vw, 20px)', fontWeight: '700', color: '#60a5fa' }}>{selectedMachine.first_count_at || '--:--'}</div></div><div style={{ textAlign: 'right' }}><div style={{ fontSize: 'clamp(14px, 4vw, 20px)', fontWeight: '700', color: '#60a5fa' }}>{selectedMachine.time_to_first_count || 0}</div><div style={{ fontSize: 'clamp(8px, 2vw, 10px)', color: '#94a3b8' }}>min delay</div></div></div>
-                    <div style={{ padding: 'clamp(10px, 2.5vw, 16px)', background: 'rgba(245, 158, 11, 0.1)', borderRadius: '10px', display: 'flex', justifyContent: 'space-between' }}><div><div style={{ fontSize: 'clamp(9px, 2vw, 12px)', color: '#94a3b8' }}>Last Count This Hour</div><div style={{ fontSize: 'clamp(14px, 4vw, 20px)', fontWeight: '700', color: '#fbbf24' }}>{selectedMachine.last_activity || 'Never'}</div></div><div style={{ textAlign: 'right' }}><div style={{ fontSize: 'clamp(13px, 3.5vw, 16px)', fontWeight: '700', color: '#fbbf24' }}>{selectedMachine.current_hour_count} counts</div></div></div>
+                    <div style={{ padding: 'clamp(10px, 2.5vw, 16px)', background: 'rgba(16, 185, 129, 0.1)', borderRadius: '10px', display: 'flex', justifyContent: 'space-between' }}><div><div style={{ fontSize: 'clamp(9px, 2vw, 12px)', color: isDark ? '#94a3b8' : 'var(--app-text-muted)' }}>Machine Turned ON</div><div style={{ fontSize: 'clamp(14px, 4vw, 20px)', fontWeight: '700', color: isDark ? '#34d399' : 'var(--app-success)' }}>{selectedMachine.on_since || '--:--'}</div></div><div style={{ textAlign: 'right' }}><div style={{ fontSize: 'clamp(14px, 4vw, 20px)', fontWeight: '700', color: isDark ? '#34d399' : 'var(--app-success)' }}>{selectedMachine.on_duration_minutes || 0}</div><div style={{ fontSize: 'clamp(8px, 2vw, 10px)', color: isDark ? '#94a3b8' : 'var(--app-text-muted)' }}>minutes ago</div></div></div>
+                    <div style={{ padding: 'clamp(10px, 2.5vw, 16px)', background: 'rgba(59, 130, 246, 0.1)', borderRadius: '10px', display: 'flex', justifyContent: 'space-between' }}><div><div style={{ fontSize: 'clamp(9px, 2vw, 12px)', color: isDark ? '#94a3b8' : 'var(--app-text-muted)' }}>First Count Received</div><div style={{ fontSize: 'clamp(14px, 4vw, 20px)', fontWeight: '700', color: isDark ? '#60a5fa' : 'var(--app-primary)' }}>{selectedMachine.first_count_at || '--:--'}</div></div><div style={{ textAlign: 'right' }}><div style={{ fontSize: 'clamp(14px, 4vw, 20px)', fontWeight: '700', color: isDark ? '#60a5fa' : 'var(--app-primary)' }}>{selectedMachine.time_to_first_count || 0}</div><div style={{ fontSize: 'clamp(8px, 2vw, 10px)', color: isDark ? '#94a3b8' : 'var(--app-text-muted)' }}>min delay</div></div></div>
+                    <div style={{ padding: 'clamp(10px, 2.5vw, 16px)', background: 'rgba(245, 158, 11, 0.1)', borderRadius: '10px', display: 'flex', justifyContent: 'space-between' }}><div><div style={{ fontSize: 'clamp(9px, 2vw, 12px)', color: isDark ? '#94a3b8' : 'var(--app-text-muted)' }}>Last Count This Hour</div><div style={{ fontSize: 'clamp(14px, 4vw, 20px)', fontWeight: '700', color: isDark ? '#fbbf24' : 'var(--app-warning)' }}>{selectedMachine.last_activity || 'Never'}</div></div><div style={{ textAlign: 'right' }}><div style={{ fontSize: 'clamp(13px, 3.5vw, 16px)', fontWeight: '700', color: isDark ? '#fbbf24' : 'var(--app-warning)' }}>{selectedMachine.current_hour_count} counts</div></div></div>
                   </div>
-                  <div style={{ marginTop: '12px', padding: 'clamp(8px, 2vw, 16px)', background: 'rgba(2, 6, 23, 0.4)', borderRadius: '8px', display: 'flex', justifyContent: 'space-between', fontSize: 'clamp(11px, 2.5vw, 14px)' }}><span style={{ color: '#94a3b8' }}>Status</span><span style={{ fontWeight: 'bold', color: selectedMachine.is_producing ? '#10b981' : '#f59e0b' }}>{selectedMachine.is_producing ? '✅ Currently Producing' : '⚠️ Idle / Offline'}</span></div>
+                  <div style={{ marginTop: '12px', padding: 'clamp(8px, 2vw, 16px)', background: isDark ? 'rgba(2, 6, 23, 0.4)' : 'var(--app-input)', borderRadius: '8px', display: 'flex', justifyContent: 'space-between', fontSize: 'clamp(11px, 2.5vw, 14px)' }}><span style={{ color: isDark ? '#94a3b8' : 'var(--app-text-muted)' }}>Status</span><span style={{ fontWeight: 'bold', color: selectedMachine.is_producing ? '#10b981' : '#f59e0b' }}>{selectedMachine.is_producing ? '✅ Currently Producing' : '⚠️ Idle / Offline'}</span></div>
                 </div>
 
-                <div style={{ textAlign: 'center', padding: 'clamp(16px, 4vw, 30px)', background: 'linear-gradient(145deg, #1e293b, #0f172a)', borderRadius: '16px', border: `1px solid rgba(255,255,255,0.05)`, boxShadow: `inset 0 4px 20px rgba(0,0,0,0.5)` }}><div style={{ fontSize: 'clamp(10px, 2.5vw, 14px)', color: '#94a3b8', marginBottom: '4px', fontWeight: '700', textTransform: 'uppercase' }}>Current Hour Production</div><div style={{ fontSize: 'clamp(28px, 8vw, 72px)', fontWeight: '900', color: getMachineColor(selectedMachine), textShadow: `0 0 20px ${getMachineColor(selectedMachine)}40`, lineHeight: '1' }}>{selectedMachine.current_hour_count || 0}</div><div style={{ fontSize: 'clamp(9px, 2vw, 12px)', color: '#64748b', marginTop: '6px' }}>Resets every hour at XX:00:00</div></div>
+                <div style={{ textAlign: 'center', padding: 'clamp(16px, 4vw, 30px)', background: isDark ? 'linear-gradient(145deg, #1e293b, #0f172a)' : "var(--app-input)", borderRadius: '16px', border: "1px solid var(--app-border)", boxShadow: `inset 0 4px 20px rgba(0,0,0,0.5)` }}><div style={{ fontSize: 'clamp(10px, 2.5vw, 14px)', color: isDark ? '#94a3b8' : 'var(--app-text-muted)', marginBottom: '4px', fontWeight: '700', textTransform: 'uppercase' }}>Current Hour Production</div><div style={{ fontSize: 'clamp(28px, 8vw, 72px)', fontWeight: '900', color: getMachineColor(selectedMachine), textShadow: `0 0 20px ${getMachineColor(selectedMachine)}40`, lineHeight: '1' }}>{selectedMachine.current_hour_count || 0}</div><div style={{ fontSize: 'clamp(9px, 2vw, 12px)', color: isDark ? '#64748b' : 'var(--app-text-muted)', marginTop: '6px' }}>Resets every hour at XX:00:00</div></div>
 
-                <div style={{ backgroundColor: '#1e293b', padding: 'clamp(12px, 3vw, 20px)', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.05)' }}>
-                  <h3 style={{ margin: '0 0 12px 0', color: '#3b82f6', display: 'flex', alignItems: 'center', gap: '8px', fontSize: 'clamp(14px, 3.5vw, 18px)' }}>
+                <div style={{ backgroundColor: "var(--app-card)", padding: 'clamp(12px, 3vw, 20px)', borderRadius: '12px', border: '1px solid var(--app-border)' }}>
+                  <h3 style={{ margin: '0 0 12px 0', color: isDark ? '#3b82f6' : 'var(--app-primary)', display: 'flex', alignItems: 'center', gap: '8px', fontSize: 'clamp(14px, 3.5vw, 18px)' }}>
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                       <circle cx="12" cy="7" r="4"></circle>
@@ -2225,30 +2270,30 @@ export default function Plant1Live() {
                     <span>Customer Information</span>
                   </h3>
                   <div style={{ display: 'grid', gap: '8px', fontSize: 'clamp(11px, 2.5vw, 14px)' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', padding: 'clamp(8px, 2vw, 12px) clamp(10px, 2.5vw, 16px)', backgroundColor: 'rgba(2, 6, 23, 0.4)', borderRadius: '8px' }}><span style={{ color: '#94a3b8' }}>Customer</span><span style={{ fontWeight: 'bold', color: '#fff' }}>{selectedMachine.tool_customer || 'N/A'}</span></div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', padding: 'clamp(8px, 2vw, 12px) clamp(10px, 2.5vw, 16px)', backgroundColor: 'rgba(2, 6, 23, 0.4)', borderRadius: '8px' }}><span style={{ color: '#94a3b8' }}>Model</span><span style={{ fontWeight: 'bold', color: '#fff' }}>{selectedMachine.tool_model || 'N/A'}</span></div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', padding: 'clamp(8px, 2vw, 12px) clamp(10px, 2.5vw, 16px)', backgroundColor: isDark ? 'rgba(2, 6, 23, 0.4)' : 'var(--app-input)', borderRadius: '8px' }}><span style={{ color: isDark ? '#94a3b8' : 'var(--app-text-muted)' }}>Customer</span><span style={{ fontWeight: 'bold', color: 'var(--app-text)' }}>{selectedMachine.tool_customer || 'N/A'}</span></div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', padding: 'clamp(8px, 2vw, 12px) clamp(10px, 2.5vw, 16px)', backgroundColor: isDark ? 'rgba(2, 6, 23, 0.4)' : 'var(--app-input)', borderRadius: '8px' }}><span style={{ color: isDark ? '#94a3b8' : 'var(--app-text-muted)' }}>Model</span><span style={{ fontWeight: 'bold', color: 'var(--app-text)' }}>{selectedMachine.tool_model || 'N/A'}</span></div>
                   </div>
                 </div>
 
-                <div style={{ backgroundColor: '#1e293b', padding: 'clamp(12px, 3vw, 20px)', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.05)' }}>
-                  <h3 style={{ margin: '0 0 12px 0', color: '#10b981', display: 'flex', alignItems: 'center', gap: '8px', fontSize: 'clamp(14px, 3.5vw, 18px)' }}>
+                <div style={{ backgroundColor: "var(--app-card)", padding: 'clamp(12px, 3vw, 20px)', borderRadius: '12px', border: '1px solid var(--app-border)' }}>
+                  <h3 style={{ margin: '0 0 12px 0', color: isDark ? '#10b981' : 'var(--app-success)', display: 'flex', alignItems: 'center', gap: '8px', fontSize: 'clamp(14px, 3.5vw, 18px)' }}>
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
                     </svg>
                     <span>Tool Information</span>
                   </h3>
                   <div style={{ display: 'grid', gap: '8px', fontSize: 'clamp(11px, 2.5vw, 14px)' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', padding: 'clamp(8px, 2vw, 12px) clamp(10px, 2.5vw, 16px)', backgroundColor: 'rgba(2, 6, 23, 0.4)', borderRadius: '8px' }}><span style={{ color: '#94a3b8' }}>Part Name</span><span style={{ fontWeight: 'bold', color: '#fff', textAlign: 'right' }}>{selectedMachine.tool_part_name || 'N/A'}</span></div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', padding: 'clamp(8px, 2vw, 12px) clamp(10px, 2.5vw, 16px)', backgroundColor: 'rgba(2, 6, 23, 0.4)', borderRadius: '8px' }}><span style={{ color: '#94a3b8' }}>Tool Name</span><span style={{ fontWeight: 'bold', color: '#fff', textAlign: 'right' }}>{selectedMachine.tool_name || 'N/A'}</span></div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', padding: 'clamp(8px, 2vw, 12px) clamp(10px, 2.5vw, 16px)', backgroundColor: 'rgba(2, 6, 23, 0.4)', borderRadius: '8px' }}><span style={{ color: '#94a3b8' }}>Part Number</span><span style={{ fontWeight: 'bold', color: '#fff', textAlign: 'right' }}>{selectedMachine.tool_part_number || 'N/A'}</span></div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', padding: 'clamp(8px, 2vw, 12px) clamp(10px, 2.5vw, 16px)', backgroundColor: 'rgba(2, 6, 23, 0.4)', borderRadius: '8px' }}><span style={{ color: '#94a3b8' }}>Shut Height</span><span style={{ fontWeight: 'bold', color: '#fff' }}>{formatShutHeightDisplay(selectedMachine.shut_height)}</span></div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', padding: 'clamp(8px, 2vw, 12px) clamp(10px, 2.5vw, 16px)', backgroundColor: 'rgba(2, 6, 23, 0.4)', borderRadius: '8px' }}><span style={{ color: '#94a3b8' }}>Tool ID</span><span style={{ fontWeight: 'bold', color: '#10b981', wordBreak: 'break-all', textAlign: 'right', maxWidth: '60%' }}>{selectedMachine.tool_id || selectedMachine.current_tool_id || 'N/A'}</span></div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', padding: 'clamp(8px, 2vw, 12px) clamp(10px, 2.5vw, 16px)', backgroundColor: isDark ? 'rgba(2, 6, 23, 0.4)' : 'var(--app-input)', borderRadius: '8px' }}><span style={{ color: isDark ? '#94a3b8' : 'var(--app-text-muted)' }}>Part Name</span><span style={{ fontWeight: 'bold', color: 'var(--app-text)', textAlign: 'right' }}>{selectedMachine.tool_part_name || 'N/A'}</span></div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', padding: 'clamp(8px, 2vw, 12px) clamp(10px, 2.5vw, 16px)', backgroundColor: isDark ? 'rgba(2, 6, 23, 0.4)' : 'var(--app-input)', borderRadius: '8px' }}><span style={{ color: isDark ? '#94a3b8' : 'var(--app-text-muted)' }}>Tool Name</span><span style={{ fontWeight: 'bold', color: 'var(--app-text)', textAlign: 'right' }}>{selectedMachine.tool_name || 'N/A'}</span></div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', padding: 'clamp(8px, 2vw, 12px) clamp(10px, 2.5vw, 16px)', backgroundColor: isDark ? 'rgba(2, 6, 23, 0.4)' : 'var(--app-input)', borderRadius: '8px' }}><span style={{ color: isDark ? '#94a3b8' : 'var(--app-text-muted)' }}>Part Number</span><span style={{ fontWeight: 'bold', color: 'var(--app-text)', textAlign: 'right' }}>{selectedMachine.tool_part_number || 'N/A'}</span></div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', padding: 'clamp(8px, 2vw, 12px) clamp(10px, 2.5vw, 16px)', backgroundColor: isDark ? 'rgba(2, 6, 23, 0.4)' : 'var(--app-input)', borderRadius: '8px' }}><span style={{ color: isDark ? '#94a3b8' : 'var(--app-text-muted)' }}>Shut Height</span><span style={{ fontWeight: 'bold', color: 'var(--app-text)' }}>{formatShutHeightDisplay(selectedMachine.shut_height)}</span></div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', padding: 'clamp(8px, 2vw, 12px) clamp(10px, 2.5vw, 16px)', backgroundColor: isDark ? 'rgba(2, 6, 23, 0.4)' : 'var(--app-input)', borderRadius: '8px' }}><span style={{ color: isDark ? '#94a3b8' : 'var(--app-text-muted)' }}>Tool ID</span><span style={{ fontWeight: 'bold', color: isDark ? '#10b981' : 'var(--app-success)', wordBreak: 'break-all', textAlign: 'right', maxWidth: '60%' }}>{selectedMachine.tool_id || selectedMachine.current_tool_id || 'N/A'}</span></div>
                   </div>
                 </div>
 
                 {/* MACHINE INFORMATION SECTION WITH DYNAMIC MAP */}
-                <div style={{ backgroundColor: '#1e293b', padding: 'clamp(12px, 3vw, 20px)', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.05)' }}>
-                  <h3 style={{ margin: '0 0 12px 0', color: '#fcd34d', display: 'flex', alignItems: 'center', gap: '8px', fontSize: 'clamp(14px, 3.5vw, 18px)' }}>
+                <div style={{ backgroundColor: "var(--app-card)", padding: 'clamp(12px, 3vw, 20px)', borderRadius: '12px', border: '1px solid var(--app-border)' }}>
+                  <h3 style={{ margin: '0 0 12px 0', color: isDark ? '#fcd34d' : 'var(--app-warning)', display: 'flex', alignItems: 'center', gap: '8px', fontSize: 'clamp(14px, 3.5vw, 18px)' }}>
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
                       <path d="M17 18h1"></path>
@@ -2259,16 +2304,16 @@ export default function Plant1Live() {
                   </h3>
                   <div style={{ display: 'grid', gap: '8px', fontSize: 'clamp(11px, 2.5vw, 14px)' }}>
 
-                    <div style={{ display: 'flex', justifyContent: 'space-between', padding: 'clamp(8px, 2vw, 12px) clamp(10px, 2.5vw, 16px)', backgroundColor: 'rgba(2, 6, 23, 0.4)', borderRadius: '8px' }}>
-                      <span style={{ color: '#94a3b8' }}>Machine Company</span>
-                      <span style={{ fontWeight: 'bold', color: '#fff', textAlign: 'right' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', padding: 'clamp(8px, 2vw, 12px) clamp(10px, 2.5vw, 16px)', backgroundColor: isDark ? 'rgba(2, 6, 23, 0.4)' : 'var(--app-input)', borderRadius: '8px' }}>
+                      <span style={{ color: isDark ? '#94a3b8' : 'var(--app-text-muted)' }}>Machine Company</span>
+                      <span style={{ fontWeight: 'bold', color: 'var(--app-text)', textAlign: 'right' }}>
                         {getMachineSpec(selectedMachine.machine_no).company}
                       </span>
                     </div>
 
-                    <div style={{ display: 'flex', justifyContent: 'space-between', padding: 'clamp(8px, 2vw, 12px) clamp(10px, 2.5vw, 16px)', backgroundColor: 'rgba(2, 6, 23, 0.4)', borderRadius: '8px' }}>
-                      <span style={{ color: '#94a3b8' }}>Machine Capacity</span>
-                      <span style={{ fontWeight: 'bold', color: '#fcd34d', textAlign: 'right' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', padding: 'clamp(8px, 2vw, 12px) clamp(10px, 2.5vw, 16px)', backgroundColor: isDark ? 'rgba(2, 6, 23, 0.4)' : 'var(--app-input)', borderRadius: '8px' }}>
+                      <span style={{ color: isDark ? '#94a3b8' : 'var(--app-text-muted)' }}>Machine Capacity</span>
+                      <span style={{ fontWeight: 'bold', color: isDark ? '#fcd34d' : 'var(--app-warning)', textAlign: 'right' }}>
                         {getMachineSpec(selectedMachine.machine_no).capacity !== 'N/A' ? `${getMachineSpec(selectedMachine.machine_no).capacity} TON` : 'N/A TON'}
                       </span>
                     </div>
@@ -2278,9 +2323,9 @@ export default function Plant1Live() {
 
                 {/* FIXED RESPONSIVE BOTTOM GRID START */}
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(100px, 1fr))', gap: '10px' }}>
-                  <div style={{ padding: 'clamp(12px, 3vw, 20px) 10px', background: 'rgba(255,255,255,0.02)', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.05)', textAlign: 'center' }}><div style={{ fontSize: 'clamp(9px, 2vw, 11px)', color: '#64748b', letterSpacing: '1px', marginBottom: '6px' }}>LAST HOUR</div><div style={{ fontSize: 'clamp(16px, 4vw, 36px)', fontWeight: '800', color: '#f8fafc' }}>{selectedMachine.last_hour_count || 0}</div></div>
-                  <div style={{ padding: 'clamp(12px, 3vw, 20px) 10px', background: 'rgba(255,255,255,0.02)', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.05)', textAlign: 'center' }}><div style={{ fontSize: 'clamp(9px, 2vw, 11px)', color: '#64748b', letterSpacing: '1px', marginBottom: '6px' }}>CUMULATIVE</div><div style={{ fontSize: 'clamp(16px, 4vw, 36px)', fontWeight: '800', color: '#10b981', wordBreak: 'break-word' }}>{selectedMachine.cumulative_count || 0}</div></div>
-                  <div style={{ padding: 'clamp(12px, 3vw, 20px) 10px', background: 'rgba(255,255,255,0.02)', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.05)', textAlign: 'center' }}><div style={{ fontSize: 'clamp(9px, 2vw, 11px)', color: '#64748b', letterSpacing: '1px', marginBottom: '6px', whiteSpace: 'nowrap' }}>{getVisibleIdealMode(selectedMachine)} IDEAL</div><div style={{ fontSize: 'clamp(14px, 3.5vw, 30px)', fontWeight: '800', color: '#f59e0b' }}>{getVisibleIdealDisplay(selectedMachine, liveIdleSeconds[selectedMachine.machine_no] || 0)}</div></div>
+                  <div style={{ padding: 'clamp(12px, 3vw, 20px) 10px', background: isDark ? 'rgba(255,255,255,0.02)' : 'var(--app-input)', borderRadius: '12px', border: '1px solid var(--app-border)', textAlign: 'center' }}><div style={{ fontSize: 'clamp(9px, 2vw, 11px)', color: isDark ? '#64748b' : 'var(--app-text-muted)', letterSpacing: '1px', marginBottom: '6px' }}>LAST HOUR</div><div style={{ fontSize: 'clamp(16px, 4vw, 36px)', fontWeight: '800', color: isDark ? '#f8fafc' : 'var(--app-text)' }}>{selectedMachine.last_hour_count || 0}</div></div>
+                  <div style={{ padding: 'clamp(12px, 3vw, 20px) 10px', background: isDark ? 'rgba(255,255,255,0.02)' : 'var(--app-input)', borderRadius: '12px', border: '1px solid var(--app-border)', textAlign: 'center' }}><div style={{ fontSize: 'clamp(9px, 2vw, 11px)', color: isDark ? '#64748b' : 'var(--app-text-muted)', letterSpacing: '1px', marginBottom: '6px' }}>CUMULATIVE</div><div style={{ fontSize: 'clamp(16px, 4vw, 36px)', fontWeight: '800', color: isDark ? '#10b981' : 'var(--app-success)', wordBreak: 'break-word' }}>{selectedMachine.cumulative_count || 0}</div></div>
+                  <div style={{ padding: 'clamp(12px, 3vw, 20px) 10px', background: isDark ? 'rgba(255,255,255,0.02)' : 'var(--app-input)', borderRadius: '12px', border: '1px solid var(--app-border)', textAlign: 'center' }}><div style={{ fontSize: 'clamp(9px, 2vw, 11px)', color: isDark ? '#64748b' : 'var(--app-text-muted)', letterSpacing: '1px', marginBottom: '6px', whiteSpace: 'nowrap' }}>{getVisibleIdealMode(selectedMachine)} IDEAL</div><div style={{ fontSize: 'clamp(14px, 3.5vw, 30px)', fontWeight: '800', color: isDark ? '#f59e0b' : 'var(--app-warning)' }}>{getVisibleIdealDisplay(selectedMachine, liveIdleSeconds[selectedMachine.machine_no] || 0)}</div></div>
                 </div>
                 {/* FIXED RESPONSIVE BOTTOM GRID END */}
 

@@ -17,10 +17,10 @@ import { Button } from "./ui/button";
 import { Checkbox } from "./ui/checkbox";
 import { toast } from "react-toastify";
 import { useUser } from "../../src/context/UserContext";
-
+import { useTheme } from "./ThemeProvider";
 const THEME_VARS = `
   /* LIGHT — premium white + blue only (per instructor's spec) */
-  [data-theme="light"] {
+  .auth-page[data-theme="light"] {
     --bg: #ffffff;
     --bg-soft: #f8fafc;
     --bg-soft-2: #eef4ff;
@@ -53,7 +53,7 @@ const THEME_VARS = `
   }
 
   /* DARK — original AtomOne palette, unchanged: navy bg, cyan + gold + green */
-  [data-theme="dark"] {
+  .auth-page[data-theme="dark"] {
     --bg: #0f172a;
     --bg-soft: #1e293b;
     --bg-soft-2: #172554;
@@ -90,10 +90,7 @@ export default function Auth({ onLogin }) {
   const navigate = useNavigate();
 
   // Theme initialization
-  const [theme] = useState(() => {
-    if (typeof window === "undefined") return "light";
-    return window.localStorage.getItem("atomone-theme") || "light";
-  });
+  const { theme } = useTheme();
 
   // Login States
   const [showPassword, setShowPassword] = useState(false);
@@ -453,7 +450,7 @@ export default function Auth({ onLogin }) {
   return (
     <div
       data-theme={theme}
-      className="min-h-screen bg-[var(--bg)] relative overflow-hidden flex flex-col lg:flex-row transition-colors duration-300"
+      className="auth-page min-h-screen bg-[var(--bg)] relative overflow-hidden flex flex-col lg:flex-row transition-colors duration-300"
     >
       <style>{THEME_VARS}</style>
 
@@ -604,7 +601,7 @@ export default function Auth({ onLogin }) {
 
             {/* Error Banner */}
             {errorMessage && (
-             <div className="bg-[#ffebe9] custom-text border border-[rgba(255,129,130,0.4)] px-4 py-3 rounded-lg mb-6 flex justify-between items-center">
+              <div className="bg-[#ffebe9] custom-text border border-[rgba(255,129,130,0.4)] px-4 py-3 rounded-lg mb-6 flex justify-between items-center">
                 <span className="text-sm font-medium">{errorMessage}</span>
                 <button
                   type="button"

@@ -77,36 +77,20 @@
 /* ==========================================
    TYPOGRAPHY DEFAULT FIX (Prevents black text)
    ========================================== */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-p,
-span,
-strong {
-   color: var(--text-dark);
+.modern-container h1,
+.modern-container h2,
+.modern-container h3,
+.modern-container h4,
+.modern-container h5,
+.modern-container h6 {
+  color: var(--text-dark);
 }
 
 .custom-text span{
   color: #d32f2f !important;
 }
 
-/* THE ULTIMATE BACKGROUND FIX */
-html,
-body,
-#root,
-.App,
-[id^="root"],
-#root>div,
-.App>div {
-   background-color: var(--bg-color) !important;
-   color: var(--text-dark) !important;
-   min-height: 100vh;
-   margin: 0;
-   transition: background-color 0.3s ease, color 0.3s ease;
-}
+
 
 /* =========================================================
    GLOBAL LIGHT FORM FIX
@@ -218,11 +202,11 @@ body,
 /* ==========================================
    UTILITY CLASSES (Text Colors & Spacing)
    ========================================== */
-.text-2xl {
-   font-size: 28px;
-   font-weight: 700;
-   color: var(--text-dark);
-   margin: 0;
+.modern-container .text-2xl {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--app-text);
+  margin: 0;
 }
 
 .text-muted {

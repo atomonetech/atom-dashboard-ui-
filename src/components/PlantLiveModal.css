@@ -1,0 +1,485 @@
+
+/* src/components/PlantLiveModal.css */
+
+/* ==============================
+   MODAL OVERLAY
+============================== */
+
+.plant-live-modal.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--app-modal-overlay);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    animation: plantModalFadeIn 0.2s ease-in;
+    color: var(--app-text);
+}
+
+@keyframes plantModalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ==============================
+   MODAL CONTENT
+============================== */
+
+.plant-live-modal .modal-content {
+    background: var(--app-card);
+    color: var(--app-text);
+    border: 1px solid var(--app-border);
+    border-radius: 16px;
+    padding: 0;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--app-modal-shadow);
+    animation: plantModalSlideUp 0.3s ease-out;
+    transition: background-color 0.3s ease,
+                color 0.3s ease;
+}
+
+.plant-live-modal.plant1-modal .modal-content {
+    max-width: 800px;
+}
+
+.plant-live-modal.plant2-modal .modal-content {
+    max-width: 700px;
+}
+
+@keyframes plantModalSlideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ==============================
+   MODAL HEADER
+============================== */
+
+.plant-live-modal .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--app-border);
+    background: var(--app-modal-header);
+    color: var(--app-text);
+    border-radius: 16px 16px 0 0;
+}
+
+.plant-live-modal .header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.plant-live-modal .modal-header h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--app-text);
+}
+
+.plant-live-modal .notification-badge {
+    background: #ea580c;
+    color: #ffffff;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    animation: plantModalPulse 2s infinite;
+}
+
+@keyframes plantModalPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* ==============================
+   CLOSE BUTTON
+============================== */
+
+.plant-live-modal .close-btn {
+    background: var(--app-hover);
+    border: 1px solid var(--app-border);
+    color: var(--app-text);
+    font-size: 28px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.plant-live-modal .close-btn:hover {
+    background: var(--app-danger-soft);
+    color: var(--app-danger);
+    transform: rotate(90deg);
+}
+
+/* ==============================
+   MACHINE INFO GRID
+============================== */
+
+.plant-live-modal .machine-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding: 24px;
+    background: var(--app-bg);
+    border-bottom: 1px solid var(--app-border);
+}
+
+.plant-live-modal .info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.plant-live-modal .info-item.full-width {
+    grid-column: 1 / -1;
+}
+
+.plant-live-modal .info-item .label {
+    font-size: 12px;
+    color: var(--app-text-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.plant-live-modal .info-item .value {
+    font-size: 16px;
+    color: var(--app-text);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Machine status colors */
+
+.plant-live-modal .info-item .value.status-running {
+    color: var(--app-success);
+}
+
+.plant-live-modal .info-item .value.status-idle {
+    color: var(--app-warning);
+}
+
+.plant-live-modal .info-item .value.status-offline {
+    color: var(--app-text-muted);
+}
+
+/* ==============================
+   TIMELINE SECTION
+============================== */
+
+.plant-live-modal .timeline-section {
+    padding: 24px;
+    background: var(--app-bg);
+    border-bottom: 1px solid var(--app-border);
+}
+
+.plant-live-modal .timeline-section h3 {
+    margin: 0 0 16px 0;
+    font-size: 18px;
+    color: var(--app-text);
+    font-weight: 600;
+}
+
+.plant-live-modal .timeline-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.plant-live-modal .timeline-item {
+    padding: 12px 16px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.plant-live-modal .timeline-label {
+    font-size: 11px;
+    color: var(--app-text-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.plant-live-modal .timeline-value {
+    font-size: 18px;
+    color: var(--app-text);
+    font-weight: bold;
+}
+
+.plant-live-modal .timeline-duration {
+    font-size: 12px;
+    color: var(--app-text-muted);
+    font-style: italic;
+}
+
+/* ==============================
+   PRODUCTION SECTION
+============================== */
+
+.plant-live-modal .production-section {
+    padding: 30px 24px;
+    text-align: center;
+    background: var(--app-card);
+    border-bottom: 1px solid var(--app-border);
+}
+
+.plant-live-modal .production-label {
+    font-size: 12px;
+    color: var(--app-text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.plant-live-modal .production-value {
+    font-size: 64px;
+    font-weight: bold;
+    line-height: 1;
+    margin-bottom: 12px;
+    color: var(--app-text);
+}
+
+.plant-live-modal .production-status {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* ==============================
+   INFO SECTION
+============================== */
+
+.plant-live-modal .info-section {
+    padding: 24px;
+    background: var(--app-bg);
+    border-bottom: 1px solid var(--app-border);
+}
+
+.plant-live-modal .info-section h3 {
+    margin: 0 0 16px 0;
+    font-size: 18px;
+    color: var(--app-text);
+    font-weight: 600;
+}
+
+.plant-live-modal .info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+/* ==============================
+   STATS SECTION
+============================== */
+
+.plant-live-modal .stats-section {
+    padding: 24px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    background: var(--app-card);
+    border-bottom: 1px solid var(--app-border);
+}
+
+.plant-live-modal .stat-box {
+    text-align: center;
+    padding: 16px;
+    background: var(--app-input);
+    border: 1px solid var(--app-border);
+    border-radius: 8px;
+}
+
+.plant-live-modal .stat-label {
+    font-size: 11px;
+    color: var(--app-text-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.plant-live-modal .stat-value {
+    font-size: 28px;
+    color: var(--app-text);
+    font-weight: bold;
+}
+
+/* ==============================
+   CHANGES SECTION
+============================== */
+
+.plant-live-modal .changes-section {
+    padding: 24px;
+    background: var(--app-card);
+    color: var(--app-text);
+}
+
+.plant-live-modal .changes-section h3 {
+    margin: 0 0 20px 0;
+    font-size: 18px;
+    color: var(--app-text);
+    font-weight: 600;
+    border-bottom: 2px solid var(--app-primary);
+    padding-bottom: 8px;
+}
+
+.plant-live-modal .loading {
+    text-align: center;
+    padding: 40px;
+    color: var(--app-text-muted);
+    font-size: 16px;
+}
+
+.plant-live-modal .no-changes {
+    text-align: center;
+    padding: 40px;
+    background: var(--app-success-soft);
+    border: 1px solid var(--app-success);
+    border-radius: 12px;
+    color: var(--app-success);
+}
+
+.plant-live-modal .no-changes p {
+    color: var(--app-success);
+    margin: 0;
+}
+
+.plant-live-modal .changes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.plant-live-modal .change-item {
+    background: var(--app-input);
+    border: 1px solid var(--app-border);
+    border-left: 4px solid var(--app-primary);
+    border-radius: 8px;
+    padding: 16px;
+    transition: all 0.2s ease;
+}
+
+.plant-live-modal .change-item:hover {
+    box-shadow: var(--app-card-shadow);
+    transform: translateX(4px);
+}
+
+.plant-live-modal .change-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.plant-live-modal .time-badge {
+    background: var(--app-info-soft);
+    color: var(--app-primary);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.plant-live-modal .change-number {
+    background: var(--app-hover);
+    color: var(--app-text-secondary);
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.plant-live-modal .change-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.plant-live-modal .change-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    color: var(--app-text);
+}
+
+.plant-live-modal .change-row strong {
+    color: var(--app-text);
+}
+
+.plant-live-modal .height-change {
+    background: var(--app-info-soft);
+    border-left: 3px solid var(--app-primary);
+}
+
+.plant-live-modal .tool-change {
+    background: var(--app-warning-soft);
+    border-left: 3px solid var(--app-warning);
+}
+
+.plant-live-modal .change-values {
+    font-family: 'Courier New', monospace;
+    color: var(--app-text-secondary);
+    font-weight: 600;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.plant-live-modal .old-value {
+    color: var(--app-danger);
+    text-decoration: line-through;
+}
+
+.plant-live-modal .new-value {
+    color: var(--app-success);
+    font-weight: bold;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 768px) {
+
+    .plant-live-modal .machine-info-grid,
+    .plant-live-modal .info-grid,
+    .plant-live-modal .stats-section {
+        grid-template-columns: 1fr;
+    }
+
+    .plant-live-modal .modal-content {
+        width: 95%;
+        max-height: 90vh;
+    }
+
+    .plant-live-modal .modal-header,
+    .plant-live-modal .machine-info-grid,
+    .plant-live-modal .changes-section {
+        padding: 16px;
+    }
+
+    .plant-live-modal .change-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

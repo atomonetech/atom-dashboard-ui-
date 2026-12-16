@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Line, Bar, Doughnut } from 'react-chartjs-2';
+import { useTheme } from "./ThemeProvider";
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -67,6 +68,7 @@ const Separator = ({ orientation = "vertical", className = "" }) => {
 
 const Dashboard = ({ onLogout }) => {
   const navigate = useNavigate();
+  const { theme, isLight } = useTheme();
   const [loading, setLoading] = useState(true);
   const [isPageVisible, setIsPageVisible] = useState(false);
   const [screenSize, setScreenSize] = useState({
@@ -445,6 +447,13 @@ const Dashboard = ({ onLogout }) => {
 
   // Responsive chart options
   const getChartOptions = () => {
+    const chartTextColor = isLight
+      ? "#475569"
+      : "#94a3b8";
+
+    const chartGridColor = isLight
+      ? "rgba(15, 23, 42, 0.10)"
+      : "rgba(255, 255, 255, 0.08)";
     const baseOptions = {
       responsive: true,
       maintainAspectRatio: false,
@@ -452,7 +461,7 @@ const Dashboard = ({ onLogout }) => {
         legend: {
           position: screenSize.isMobile ? 'bottom' : 'top',
           labels: {
-            color: '#94a3b8',
+            color: chartTextColor,
             font: { size: screenSize.isMobile ? 10 : 12 },
             padding: screenSize.isMobile ? 8 : 15,
             usePointStyle: true,
@@ -467,19 +476,19 @@ const Dashboard = ({ onLogout }) => {
       scales: {
         x: {
           ticks: {
-            color: '#94a3b8',
+            color: chartTextColor,
             font: { size: screenSize.isMobile ? 8 : 11 },
             maxRotation: screenSize.isMobile ? 45 : 0,
             minRotation: screenSize.isMobile ? 45 : 0
           },
-          grid: { color: 'rgba(255,255,255,0.08)' }
+          grid: { color: chartGridColor }
         },
         y: {
           ticks: {
-            color: '#94a3b8',
+            color: chartTextColor,
             font: { size: screenSize.isMobile ? 8 : 11 }
           },
-          grid: { color: 'rgba(255,255,255,0.08)' }
+          grid: { color: chartGridColor }
         }
       }
     };
@@ -671,7 +680,7 @@ const Dashboard = ({ onLogout }) => {
           animate="visible"
           exit="hidden"
           variants={containerVariants}
-          className="min-h-screen bg-[#0f172a] flex relative overflow-hidden"
+          className="atom-dashboard min-h-screen bg-[var(--app-bg)] text-[var(--app-text)] flex relative overflow-hidden transition-colors duration-300"
         >
           {/* Animated Background */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -732,7 +741,12 @@ const Dashboard = ({ onLogout }) => {
                       <Sparkles className={`${screenSize.isMobile ? 'w-5 h-5' : 'w-6 h-6'} text-white justify-center align-items-center`} />
                     </motion.div>
                     <div>
-                      <h1 className={`${getTitleSize()} font-bold bg-gradient-to-r from-cyan-400 via-white to-yellow-400 bg-clip-text text-transparent relative inline-block`}>
+                      <h1 
+                        className={`${getTitleSize()} font-bold relative inline-block bg-gradient-to-r bg-clip-text text-transparent ${isLight
+                            ? "from-blue-600 via-slate-800 to-blue-500"
+                            : "from-cyan-400 via-white to-yellow-400"
+                          }`}
+                      >
                         AtomOne Analytics Hub
                         <motion.div
                           className="absolute -bottom-2 left-0 h-1 bg-gradient-to-r from-cyan-500 to-yellow-500 rounded-full"
@@ -745,7 +759,7 @@ const Dashboard = ({ onLogout }) => {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.6 }}
-                        className={`${screenSize.isMobile ? 'text-xs' : 'text-sm'} text-slate-400 mt-1`}
+                        className={`${screenSize.isMobile ? 'text-xs' : 'text-sm'} text-[var(--app-text-muted)] mt-1`}
                       >
                         Next-Generation Industrial Intelligence Platform
                       </motion.p>
@@ -756,14 +770,14 @@ const Dashboard = ({ onLogout }) => {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.7 }}
-                    className="flex flex-wrap items-center gap-2 md:gap-3 text-slate-400 text-xs md:text-sm"
+                    className="flex flex-wrap items-center gap-2 md:gap-3 text-[var(--app-text-muted)] text-xs md:text-sm"
                   >
                     <motion.div
                       whileHover={{ scale: 1.05 }}
                       className="flex items-center gap-1 md:gap-2 px-2 md:px-3 py-1 rounded-full bg-green-500/10 border border-green-500/30"
                     >
                       <div className="w-1.5 h-1.5 md:w-2 md:h-2 bg-green-500 rounded-full animate-pulse" />
-                      <span className="text-green-400 font-semibold">Live</span>
+                      <span className="text-[var(--app-success)] font-semibold">Live</span>
                     </motion.div>
                     <Separator orientation="vertical" className="h-4 md:h-6" />
                     <motion.div
@@ -771,7 +785,7 @@ const Dashboard = ({ onLogout }) => {
                       className="flex items-center gap-1 md:gap-2"
                     >
                       <Clock className="w-3 h-3 md:w-4 md:h-4" />
-                      <span className="font-mono text-cyan-400 text-xs md:text-sm">{currentTime.toLocaleTimeString()}</span>
+                      <span className="font-mono text-[var(--app-primary)] text-xs md:text-sm">{currentTime.toLocaleTimeString()}</span>
                     </motion.div>
                     <Separator orientation="vertical" className="h-4 md:h-6" />
                     <motion.div
@@ -786,16 +800,16 @@ const Dashboard = ({ onLogout }) => {
                       whileHover={{ scale: 1.05 }}
                       className="flex items-center gap-1 md:gap-2"
                     >
-                      <Radio className="w-3 h-3 md:w-4 md:h-4 text-cyan-400" />
-                      <span className="text-cyan-400 font-semibold text-xs md:text-sm">{selectedPlant === 'plant1_data' ? 'Plant 1' : 'Plant 2'}</span>
+                      <Radio className="w-3 h-3 md:w-4 md:h-4 text-[var(--app-primary)]" />
+                      <span className="text-[var(--app-primary)] font-semibold text-xs md:text-sm">{selectedPlant === 'plant1_data' ? 'Plant 1' : 'Plant 2'}</span>
                     </motion.div>
                     <Separator orientation="vertical" className="h-4 md:h-6" />
                     <motion.div
                       whileHover={{ scale: 1.05 }}
                       className="flex items-center gap-1 md:gap-2 px-2 md:px-3 py-1 bg-gradient-to-r from-yellow-500/20 to-orange-500/20 border border-yellow-500/30 rounded-full"
                     >
-                      <RefreshCw className="w-3 h-3 md:w-4 md:h-4 text-yellow-400 animate-spin-slow" />
-                      <span className="text-yellow-400 text-[10px] md:text-xs font-mono">Next: {nextRefresh}</span>
+                      <RefreshCw className="w-3 h-3 md:w-4 md:h-4 text-[var(--app-warning)] animate-spin-slow" />
+                      <span className="text-[var(--app-warning)] text-[10px] md:text-xs font-mono">Next: {nextRefresh}</span>
                     </motion.div>
                   </motion.div>
                 </motion.div>
@@ -829,7 +843,7 @@ const Dashboard = ({ onLogout }) => {
                     whileTap="tap"
                     variants={buttonVariants}
                   >
-                    <Button size={screenSize.isMobile ? "sm" : "sm"} className="bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 border border-slate-700">
+                    <Button size={screenSize.isMobile ? "sm" : "sm"} className="bg-[var(--app-card)] hover:bg-[var(--app-hover)] text-[var(--app-text)] border border-[var(--app-border)]">
                       <Settings className={`${screenSize.isMobile ? 'w-3 h-3' : 'w-4 h-4'} mr-1 md:mr-2`} />
                       <span className="text-xs md:text-sm">{screenSize.isMobile ? '' : 'Settings'}</span>
                     </Button>
@@ -842,13 +856,18 @@ const Dashboard = ({ onLogout }) => {
                 variants={filterVariants}
                 className="mb-6 md:mb-8"
               >
-                <Card className="backdrop-blur-xl bg-gradient-to-br from-[#1e293b]/80 to-[#1e293b]/60 border-cyan-500/30 p-4 md:p-6">
+                <Card
+                  className={`backdrop-blur-xl p-4 md:p-6 transition-colors duration-300 ${isLight
+                    ? "bg-white border-slate-200 shadow-sm"
+                    : "bg-gradient-to-br from-[#1e293b]/80 to-[#1e293b]/60 border-cyan-500/30"
+                    }`}
+                >
                   <div className="flex items-center gap-2 mb-3 md:mb-4">
                     <motion.h3
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.4 }}
-                      className="text-cyan-400 font-semibold text-sm md:text-base"
+                      className="text-[var(--app-primary)] font-semibold text-sm md:text-base"
                     >
                       Data Filters
                     </motion.h3>
@@ -869,7 +888,7 @@ const Dashboard = ({ onLogout }) => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.6 + idx * 0.05 }}
                       >
-                        <label className="text-slate-300 text-xs md:text-sm block mb-1 md:mb-2">{label}</label>
+                        <label className="text-[var(--app-text-secondary)] text-xs md:text-sm block mb-1 md:mb-2">{label}</label>
                         <select
                           value={label === 'Plant' ? selectedPlant :
                             label === 'Date' ? selectedDate :
@@ -882,7 +901,7 @@ const Dashboard = ({ onLogout }) => {
                             else if (label === 'Hour') setSelectedHour(e.target.value);
                             else setSelectedMachine(e.target.value);
                           }}
-                          className="w-full bg-[#0f172a]/50 border border-slate-700 rounded-lg px-3 md:px-4 py-2 md:py-2.5 text-white text-sm focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/50 transition-all"
+                          className="w-full bg-[var(--app-input)] border border-[var(--app-border)] rounded-lg px-3 md:px-4 py-2 md:py-2.5 text-[var(--app-text)] text-sm focus:outline-none focus:border-[var(--app-primary)] focus:ring-2 focus:ring-blue-500/20 transition-all"
                         >
                           {label === 'Plant' && (
                             <>
@@ -928,12 +947,17 @@ const Dashboard = ({ onLogout }) => {
                   variants={metricCardVariants}
                   whileHover="hover"
                 >
-                  <Card className="backdrop-blur-xl bg-gradient-to-br from-cyan-500/10 to-[#1e293b]/60 border-cyan-500/30 p-4 md:p-6 hover:border-cyan-500/50 transition-all">
+                  <Card
+                    className={`backdrop-blur-xl p-4 md:p-6 transition-colors duration-300 ${isLight
+                      ? "bg-white border-slate-200 shadow-sm"
+                      : "bg-gradient-to-br from-[#1e293b]/80 to-[#1e293b]/60 border-cyan-500/30"
+                      }`}
+                  >
                     <div className="flex items-start justify-between mb-3 md:mb-4">
                       <div>
-                        <p className="text-slate-400 text-xs md:text-sm mb-1">Total Machines</p>
+                        <p className="text-[var(--app-text-muted)] text-xs md:text-sm mb-1">Total Machines</p>
                         <motion.span
-                          className="text-2xl md:text-3xl font-bold text-cyan-400"
+                          className="dashboard-metric-value text-2xl md:text-3xl font-bold"
                           initial={{ opacity: 0, scale: 0.5 }}
                           animate={{ opacity: 1, scale: 1 }}
                           transition={{ delay: 0.8, type: "spring" }}
@@ -946,10 +970,10 @@ const Dashboard = ({ onLogout }) => {
                         className={`${screenSize.isMobile ? 'w-10 h-10' : 'w-12 h-12'} rounded-xl bg-cyan-500/20 flex items-center justify-center relative`}
                       >
                         <div className="absolute inset-0 bg-cyan-500 rounded-xl blur-md opacity-30" />
-                        <Factory className={`${screenSize.isMobile ? 'w-5 h-5' : 'w-6 h-6'} text-cyan-400 relative z-10`} />
+                        <Factory className={`${screenSize.isMobile ? 'w-5 h-5' : 'w-6 h-6'} text-[var(--app-primary)] relative z-10`} />
                       </motion.div>
                     </div>
-                    <p className="text-slate-500 text-xs md:text-sm">Manufacturing Units</p>
+                    <p className="text-[var(--app-text-muted)] text-xs md:text-sm">Manufacturing Units</p>
                   </Card>
                 </motion.div>
 
@@ -958,15 +982,20 @@ const Dashboard = ({ onLogout }) => {
                   variants={metricCardVariants}
                   whileHover="hover"
                 >
-                  <Card className="backdrop-blur-xl bg-gradient-to-br from-green-500/10 to-[#1e293b]/60 border-green-500/30 p-4 md:p-6 hover:border-green-500/50 transition-all">
+                  <Card
+                    className={`backdrop-blur-xl p-4 md:p-6 transition-colors duration-300 ${isLight
+                      ? "bg-white border-slate-200 shadow-sm"
+                      : "bg-gradient-to-br from-[#1e293b]/80 to-[#1e293b]/60 border-cyan-500/30"
+                      }`}
+                  >
                     <div className="flex items-start justify-between mb-3 md:mb-4">
                       <div>
-                        <p className="text-slate-400 text-xs md:text-sm mb-1 flex items-center gap-1 md:gap-2">
+                        <p className="text-[var(--app-text-muted)] text-xs md:text-sm mb-1 flex items-center gap-1 md:gap-2">
                           Running Machines
                           <span className="w-1.5 h-1.5 md:w-2 md:h-2 bg-green-500 rounded-full animate-pulse"></span>
                         </p>
                         <motion.span
-                          className="text-2xl md:text-3xl font-bold text-green-400"
+                          className="text-2xl md:text-3xl font-bold text-[var(--app-success)]"
                           key={runningMachines}
                           initial={{ opacity: 0, scale: 0.5 }}
                           animate={{ opacity: 1, scale: 1 }}
@@ -980,10 +1009,10 @@ const Dashboard = ({ onLogout }) => {
                         className={`${screenSize.isMobile ? 'w-10 h-10' : 'w-12 h-12'} rounded-xl bg-green-500/20 flex items-center justify-center relative`}
                       >
                         <div className="absolute inset-0 bg-green-500 rounded-xl blur-md opacity-30" />
-                        <Activity className={`${screenSize.isMobile ? 'w-5 h-5' : 'w-6 h-6'} text-green-400 relative z-10`} />
+                        <Activity className={`${screenSize.isMobile ? 'w-5 h-5' : 'w-6 h-6'} text-[var(--app-success)] relative z-10`} />
                       </motion.div>
                     </div>
-                    <div className="h-1.5 md:h-2 bg-[#0f172a]/50 rounded-full overflow-hidden">
+                    <div className="h-1.5 md:h-2 bg-[var(--app-hover)] rounded-full overflow-hidden">
                       <motion.div
                         className="h-full bg-gradient-to-r from-green-500 to-green-400"
                         initial={{ width: 0 }}
@@ -999,12 +1028,17 @@ const Dashboard = ({ onLogout }) => {
                   variants={metricCardVariants}
                   whileHover="hover"
                 >
-                  <Card className="backdrop-blur-xl bg-gradient-to-br from-cyan-500/10 to-[#1e293b]/60 border-cyan-500/30 p-4 md:p-6 hover:border-cyan-500/50 transition-all">
+                  <Card
+                    className={`backdrop-blur-xl p-4 md:p-6 transition-colors duration-300 ${isLight
+                      ? "bg-white border-slate-200 shadow-sm"
+                      : "bg-gradient-to-br from-[#1e293b]/80 to-[#1e293b]/60 border-cyan-500/30"
+                      }`}
+                  >
                     <div className="flex items-start justify-between mb-3 md:mb-4">
                       <div>
-                        <p className="text-slate-400 text-xs md:text-sm mb-1">Production</p>
+                        <p className="text-[var(--app-text-muted)] text-xs md:text-sm mb-1">Production</p>
                         <motion.span
-                          className="text-2xl md:text-3xl font-bold text-cyan-400"
+                          className="dashboard-metric-value text-2xl md:text-3xl font-bold"
                           initial={{ opacity: 0, scale: 0.5 }}
                           animate={{ opacity: 1, scale: 1 }}
                           transition={{ delay: 1, type: "spring" }}
@@ -1017,10 +1051,10 @@ const Dashboard = ({ onLogout }) => {
                         className={`${screenSize.isMobile ? 'w-10 h-10' : 'w-12 h-12'} rounded-xl bg-cyan-500/20 flex items-center justify-center relative`}
                       >
                         <div className="absolute inset-0 bg-cyan-500 rounded-xl blur-md opacity-30" />
-                        <TrendingUp className={`${screenSize.isMobile ? 'w-5 h-5' : 'w-6 h-6'} text-cyan-400 relative z-10`} />
+                        <TrendingUp className={`${screenSize.isMobile ? 'w-5 h-5' : 'w-6 h-6'} text-[var(--app-primary)] relative z-10`} />
                       </motion.div>
                     </div>
-                    <p className="text-slate-500 text-xs md:text-sm">Units Produced</p>
+                    <p className="text-[var(--app-text-muted)] text-xs md:text-sm">Units Produced</p>
                   </Card>
                 </motion.div>
               </div>
@@ -1032,8 +1066,13 @@ const Dashboard = ({ onLogout }) => {
                   variants={chartVariants}
                   whileHover={{ y: -5, transition: { duration: 0.2 } }}
                 >
-                  <Card className="backdrop-blur-xl bg-gradient-to-br from-[#1e293b]/80 to-[#1e293b]/60 border-cyan-500/30 p-4 md:p-6">
-                    <h3 className="text-cyan-400 mb-3 md:mb-6 font-semibold flex items-center gap-2 text-sm md:text-base">
+                  <Card
+                    className={`backdrop-blur-xl p-4 md:p-6 transition-colors duration-300 ${isLight
+                      ? "bg-white border-slate-200 shadow-sm"
+                      : "bg-gradient-to-br from-[#1e293b]/80 to-[#1e293b]/60 border-cyan-500/30"
+                      }`}
+                  >
+                    <h3 className="text-[var(--app-primary)] mb-3 md:mb-6 font-semibold flex items-center gap-2 text-sm md:text-base">
                       <span>📈</span>
                       Hourly Production
                     </h3>
@@ -1041,7 +1080,7 @@ const Dashboard = ({ onLogout }) => {
                       {hourlyProductionData.labels.length > 0 ? (
                         <Line data={hourlyProductionData} options={chartOptions} />
                       ) : (
-                        <div className="flex items-center justify-center h-full text-slate-500 text-sm">Loading chart data...</div>
+                        <div className="flex items-center justify-center h-full text-[var(--app-text-muted)] text-sm">Loading chart data...</div>
                       )}
                     </div>
                   </Card>
@@ -1052,8 +1091,13 @@ const Dashboard = ({ onLogout }) => {
                   variants={chartVariants}
                   whileHover={{ y: -5, transition: { duration: 0.2 } }}
                 >
-                  <Card className="backdrop-blur-xl bg-gradient-to-br from-[#1e293b]/80 to-[#1e293b]/60 border-yellow-500/30 p-4 md:p-6">
-                    <h3 className="text-yellow-400 mb-3 md:mb-6 font-semibold flex items-center gap-2 text-sm md:text-base">
+                  <Card
+                    className={`backdrop-blur-xl p-4 md:p-6 transition-colors duration-300 ${isLight
+                      ? "bg-white border-slate-200 shadow-sm"
+                      : "bg-gradient-to-br from-[#1e293b]/80 to-[#1e293b]/60 border-cyan-500/30"
+                      }`}
+                  >
+                    <h3 className="text-[var(--app-warning)] mb-3 md:mb-6 font-semibold flex items-center gap-2 text-sm md:text-base">
                       <span>📊</span>
                       Machine Status
                     </h3>
@@ -1070,7 +1114,7 @@ const Dashboard = ({ onLogout }) => {
                           }}
                         />
                       ) : (
-                        <div className="flex items-center justify-center h-full text-slate-500 text-sm">Loading chart data...</div>
+                        <div className="flex items-center justify-center h-full text-[var(--app-text-muted)] text-sm">Loading chart data...</div>
                       )}
                     </div>
                   </Card>
@@ -1082,8 +1126,13 @@ const Dashboard = ({ onLogout }) => {
                   whileHover={{ y: -5, transition: { duration: 0.2 } }}
                   className="lg:col-span-2"
                 >
-                  <Card className="backdrop-blur-xl bg-gradient-to-br from-[#1e293b]/80 to-[#1e293b]/60 border-cyan-500/30 p-4 md:p-6">
-                    <h3 className="text-cyan-400 mb-3 md:mb-6 font-semibold flex items-center gap-2 text-sm md:text-base">
+                  <Card
+                    className={`backdrop-blur-xl p-4 md:p-6 transition-colors duration-300 ${isLight
+                      ? "bg-white border-slate-200 shadow-sm"
+                      : "bg-gradient-to-br from-[#1e293b]/80 to-[#1e293b]/60 border-cyan-500/30"
+                      }`}
+                  >
+                    <h3 className="text-[var(--app-primary)] mb-3 md:mb-6 font-semibold flex items-center gap-2 text-sm md:text-base">
                       <span>📊</span>
                       Machine-wise Production
                     </h3>
@@ -1091,7 +1140,7 @@ const Dashboard = ({ onLogout }) => {
                       {machineWiseData.labels.length > 0 ? (
                         <Bar data={machineWiseData} options={chartOptions} />
                       ) : (
-                        <div className="flex items-center justify-center h-full text-slate-500 text-sm">Loading chart data...</div>
+                        <div className="flex items-center justify-center h-full text-[var(--app-text-muted)] text-sm">Loading chart data...</div>
                       )}
                     </div>
                   </Card>
