@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useMemo, useState, useRef } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { motion } from 'framer-motion';
 import { useTheme } from "./ThemeProvider";
@@ -306,11 +306,26 @@ const CustomDropdown = ({ value, onChange, options, placeholder, icon }) => {
 export default function Plant1Live() {
   const navigate = useNavigate();
   const location = useLocation();
+  const fetchInProgressRef = useRef(false);
+  const fetchFailuresRef = useRef(0);
+  const nextFetchAtRef = useRef(0);
 
   const { isDark } = useTheme();
-  const [machines, setMachines] = useState([]);
+  const [machines, setMachines] = useState(() => {
+    try {
+      const cached = JSON.parse(
+        sessionStorage.getItem("plant1-live-cache") || "null",
+      );
+      return cached && Date.now() - cached.savedAt < 10 * 60 * 1000 &&
+        Array.isArray(cached.machines)
+        ? cached.machines
+        : [];
+    } catch {
+      return [];
+    }
+  });
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => machines.length === 0);
 
   const [selectedMachine, setSelectedMachine] = useState(null);
   const [machineChanges, setMachineChanges] = useState([]);
@@ -533,26 +548,52 @@ export default function Plant1Live() {
 
   const fetchData = async () => {
     if (!isMounted) return;
+    if (fetchInProgressRef.current) return;
+    if (Date.now() < nextFetchAtRef.current) return;
+    fetchInProgressRef.current = true;
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 20000);
     try {
       const response = await fetch(`${API_BASE}/api/plant1-live/`, {
         method: "GET",
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/json",
-          "Cache-Control": "no-cache",
-          "ngrok-skip-browser-warning": "true",
-        },
+        signal: controller.signal,
       });
       if (!response.ok)
         throw new Error(`HTTP error! status: ${response.status}`);
       const data = await response.json();
+      if (!data.success || !Array.isArray(data.machines)) {
+        throw new Error(data.error || "The live API returned invalid data.");
+      }
+      fetchFailuresRef.current = 0;
+      nextFetchAtRef.current = 0;
+      try {
+        sessionStorage.setItem(
+          "plant1-live-cache",
+          JSON.stringify({ savedAt: Date.now(), machines: data.machines }),
+        );
+      } catch {
+        // The live dashboard still works if browser storage is unavailable.
+      }
 
       if (data.success && Array.isArray(data.machines)) {
         if (isMounted) {
+          const newMachinesByNumber = new Map(
+            data.machines.map((machine) => [
+              String(machine.machine_no),
+              machine,
+            ]),
+          );
+
           setMachines((prevMachines) => {
+            const previousMachinesByNumber = new Map(
+              prevMachines.map((machine) => [
+                String(machine.machine_no),
+                machine,
+              ]),
+            );
             return data.machines.map((newMachine) => {
-              const oldMachine = prevMachines.find((m) =>
-                sameMachine(m.machine_no, newMachine.machine_no),
+              const oldMachine = previousMachinesByNumber.get(
+                String(newMachine.machine_no),
               );
 
               if (!oldMachine) {
@@ -582,9 +623,7 @@ export default function Plant1Live() {
           setSelectedMachine((prev) => {
             if (!prev) return null;
 
-            const updated = data.machines.find((m) =>
-              sameMachine(m.machine_no, prev.machine_no),
-            );
+            const updated = newMachinesByNumber.get(String(prev.machine_no));
 
             if (!updated) return prev;
 
@@ -623,8 +662,22 @@ export default function Plant1Live() {
         }
       }
     } catch (err) {
-      if (isMounted) setError(`Failed: ${err.message}`);
+      fetchFailuresRef.current += 1;
+      const retryDelay = Math.min(
+        15000 * 2 ** Math.min(fetchFailuresRef.current - 1, 3),
+        60000,
+      );
+      nextFetchAtRef.current = Date.now() + retryDelay;
+      if (isMounted) {
+        setError(
+          err.name === "AbortError"
+            ? "Plant 1 live data timed out after 20 seconds. Retrying shortly."
+            : `Failed: ${err.message}`,
+        );
+      }
     } finally {
+      window.clearTimeout(timeoutId);
+      fetchInProgressRef.current = false;
       if (isMounted) setLoading(false);
     }
   };
@@ -632,7 +685,7 @@ export default function Plant1Live() {
   useEffect(() => {
     if (!isMounted) return;
     fetchData();
-    const refreshInterval = setInterval(fetchData, 5000);
+    const refreshInterval = setInterval(fetchData, 15000);
     return () => clearInterval(refreshInterval);
   }, [isMounted]);
 
@@ -642,13 +695,17 @@ export default function Plant1Live() {
   useEffect(() => {
     let ws;
     let reconnectTimer;
+    let reconnectDelay = 3000;
+    let active = true;
 
     const connectWebSocket = () => {
+      if (!active) return;
       const ws_scheme = window.location.protocol === "https:" ? "wss" : "ws";
       const ws_base = API_BASE.replace(/^http/, ws_scheme).replace(/\/$/, "");
       ws = new WebSocket(`${ws_base}/ws/plant1/live/`);
 
       ws.onopen = () => {
+        reconnectDelay = 3000;
         console.log("✅ WebSocket Connected for Plant 1!");
       };
 
@@ -809,13 +866,16 @@ export default function Plant1Live() {
       };
 
       ws.onclose = () => {
-        reconnectTimer = setTimeout(connectWebSocket, 3000);
+        if (!active) return;
+        reconnectTimer = setTimeout(connectWebSocket, reconnectDelay);
+        reconnectDelay = Math.min(reconnectDelay * 2, 30000);
       };
     };
 
     connectWebSocket();
 
     return () => {
+      active = false;
       clearTimeout(reconnectTimer);
       if (ws) {
         ws.onclose = null;
@@ -947,7 +1007,9 @@ export default function Plant1Live() {
     setIdleSubReason("");
     setIdleRemarks("");
 
-    fetch(`${API_BASE}/api/machine-changes/?machine_no=${machine.machine_no}`)
+    fetch(
+      `${API_BASE}/api/machine-changes/?plant_no=1&machine_no=${machine.machine_no}`,
+    )
       .then((res) => res.json())
       .then((data) => {
         if (data.success) setMachineChanges(data.changes);
@@ -1304,17 +1366,33 @@ export default function Plant1Live() {
     IDEAL_OFFLINE: "⚫",
   };
 
-  const totalMachines = machines.length;
-  const onMachines = machines.filter((m) => m.machine_on).length;
-  const runningMachines = machines.filter((m) => m.is_producing).length;
-  const idleMachines = onMachines - runningMachines;
-  const offlineMachines = totalMachines - onMachines;
-  const sortedMachines = [...machines].sort(
-    (a, b) => a.machine_no - b.machine_no,
+  const machineSummary = useMemo(() => {
+    const onMachines = machines.filter((machine) => machine.machine_on).length;
+    const runningMachines = machines.filter(
+      (machine) => machine.is_producing,
+    ).length;
+    return {
+      totalMachines: machines.length,
+      onMachines,
+      runningMachines,
+      idleMachines: onMachines - runningMachines,
+      offlineMachines: machines.length - onMachines,
+    };
+  }, [machines]);
+  const {
+    totalMachines,
+    onMachines,
+    runningMachines,
+    idleMachines,
+    offlineMachines,
+  } = machineSummary;
+  const sortedMachines = useMemo(
+    () => [...machines].sort((a, b) => a.machine_no - b.machine_no),
+    [machines],
   );
   const isCurrentlyLunch = checkLunchTime();
 
-  if (loading && machines.length === 0) {
+  if ((loading || error) && machines.length === 0) {
     return (
       <div
         style={{
@@ -1329,19 +1407,27 @@ export default function Plant1Live() {
           fontWeight: "bold",
         }}
       >
-        <div
-          className="loader"
-          style={{
-            marginBottom: "20px",
-            border: "4px solid var(--app-border)",
-            borderTop: "4px solid #10b981",
-            borderRadius: "50%",
-            width: "50px",
-            height: "50px",
-            animation: "spin 1s linear infinite",
-          }}
-        ></div>
-        Loading Plant Dashboard...
+        {error ? (
+          <div role="alert" style={{ maxWidth: 560, textAlign: "center" }}>
+            Plant 1 data is unavailable: {error}
+          </div>
+        ) : (
+          <>
+            <div
+              className="loader"
+              style={{
+                marginBottom: "20px",
+                border: "4px solid var(--app-border)",
+                borderTop: "4px solid #10b981",
+                borderRadius: "50%",
+                width: "50px",
+                height: "50px",
+                animation: "spin 1s linear infinite",
+              }}
+            ></div>
+            Loading Plant Dashboard...
+          </>
+        )}
         <style>{`@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }`}</style>
       </div>
     );
@@ -1361,6 +1447,11 @@ export default function Plant1Live() {
         transition: "background 0.3s ease, color 0.3s ease",
       }}
     >
+      {error && machines.length > 0 && (
+        <div role="status" style={{ marginBottom: 12, color: "#f59e0b" }}>
+          Live refresh delayed; showing the last available data. {error}
+        </div>
+      )}
       <style>{`
         @keyframes hardPulse { 0%, 100% { opacity: 1; background-color: #9a3412; } 50% { opacity: 0.9; background-color: #7c2d12; box-shadow: 0 0 20px rgba(249, 115, 22, 0.6); } }
         @keyframes offlinePulse { 0%, 100% { background-color: rgba(71, 85, 105, 0.1); border-color: rgba(71, 85, 105, 0.3); } 50% { background-color: rgba(71, 85, 105, 0.3); box-shadow: 0 0 15px rgba(71, 85, 105, 0.4); border-color: rgba(100, 116, 139, 0.6); } }
